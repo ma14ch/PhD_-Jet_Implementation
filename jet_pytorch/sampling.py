@@ -12,10 +12,10 @@ from . import Jet
 from .utils import postprocess
 
 
-def save_grid(images: torch.Tensor, output: str | Path) -> Path:
+def save_grid(images: torch.Tensor, output: str | Path, columns: int | None = None) -> Path:
     images = postprocess(images).clamp(0, 1).mul(255).byte().cpu().permute(0, 3, 1, 2)
     count, channels, height, width = images.shape
-    columns = min(8, count)
+    columns = min(columns or 8, count)
     rows = (count + columns - 1) // columns
     grid = torch.zeros((channels, rows * height, columns * width), dtype=torch.uint8)
     for index, image in enumerate(images):

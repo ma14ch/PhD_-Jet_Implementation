@@ -65,7 +65,7 @@ ImageDataset = ImageFolderDataset
 
 def preprocess(x):
     x = x * 2 - 1  # 0,1 -> -1,1
-    x = x + t.empty(x.shape).uniform_(0.0, 1 / 127.5)
+    x = x + t.empty_like(x).uniform_(0.0, 1 / 127.5)
     return x.permute(0, 2, 3, 1)
 
 

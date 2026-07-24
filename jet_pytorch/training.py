@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from contextlib import nullcontext
+import json
 from pathlib import Path
 
 import torch
@@ -12,6 +13,7 @@ from tqdm import tqdm
 
 from . import Jet
 from .data import ImageFolderDataset, MNISTDataset, MNISTMDataset
+from .sampling import save_grid
 from .utils import bits_per_dim, cosine_schedule, preprocess
 
 
@@ -34,6 +36,54 @@ def _autocast(device: torch.device, enabled: bool):
     if enabled and device.type == "cuda":
         return torch.autocast("cuda", dtype=torch.bfloat16)
     return nullcontext()
+
+
+def _write_evaluation_report(history: list[dict], output_dir: Path) -> None:
+    (output_dir / "metrics.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
+    try:
+        import matplotlib
+
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return
+
+    figure, axes = plt.subplots(1, 3, figsize=(15, 4))
+    epochs = [item["epoch"] for item in history]
+    for axis, metric, title in zip(axes, ("bpd", "nll", "logdet"), ("Bits per dimension", "NLL", "Log determinant")):
+        axis.plot(epochs, [item[f"train_{metric}"] for item in history], label="train")
+        axis.plot(epochs, [item[f"validation_{metric}"] for item in history], label="validation")
+        axis.set(title=title, xlabel="epoch")
+        axis.grid(alpha=0.25)
+        axis.legend()
+    figure.tight_layout()
+    figure.savefig(output_dir / "metrics.png", dpi=160)
+    plt.close(figure)
+
+
+def _write_visual_examples(
+    model: Jet,
+    images: torch.Tensor,
+    model_config: dict,
+    output_dir: Path,
+    epoch: int,
+    sample_count: int,
+) -> None:
+    """Save alternating original/reconstruction pairs and independent samples."""
+    model.eval()
+    with torch.no_grad():
+        latent, _ = model(images)
+        reconstructions, _ = model.inverse(latent)
+        generated_latent = torch.randn(
+            sample_count,
+            model_config["n_patches"],
+            model_config["patch_dim"],
+            device=images.device,
+        )
+        generated, _ = model.inverse(generated_latent)
+    pairs = torch.stack((images, reconstructions), dim=1).flatten(0, 1)
+    save_grid(pairs, output_dir / f"reconstructions_epoch_{epoch:03d}.png", columns=2)
+    save_grid(generated, output_dir / f"samples_epoch_{epoch:03d}.png")
 
 
 def train_experiment(config: dict, checkpoint_path: str | Path | None = None) -> Path:
@@ -88,6 +138,13 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
     checkpoint = Path(checkpoint_path or train_spec.get("checkpoint_path", "checkpoints/jet.pt"))
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
     autocast_enabled = train_spec.get("mixed_precision", True)
+    evaluation_spec = config.get("evaluation", {})
+    output_dir = Path(evaluation_spec.get("output_dir", f"outputs/{config['dataset']['name']}"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    visual_interval = evaluation_spec.get("visual_interval", 1)
+    visual_count = evaluation_spec.get("visual_count", 16)
+    sample_count = evaluation_spec.get("sample_count", 64)
+    history: list[dict] = []
 
     for epoch in range(epochs):
         model.train()
@@ -121,9 +178,12 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
 
         model.eval()
         validation = {"bpd": 0.0, "nll": 0.0, "logdet": 0.0}
+        visual_batch = None
         with torch.no_grad():
             for images in tqdm(valid_loader, desc="validate", leave=False):
                 images = preprocess(_normalise_images(images).to(device, non_blocking=True))
+                if visual_batch is None:
+                    visual_batch = images[:visual_count]
                 with _autocast(device, autocast_enabled):
                     latent, logdet = model(images)
                     bpd, nll, layer_logdet = bits_per_dim(latent, logdet, dim_count)
@@ -131,6 +191,25 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
                 validation["nll"] += nll.item()
                 validation["logdet"] += layer_logdet.item()
         validation = {key: value / len(valid_loader) for key, value in validation.items()}
+        train_metrics = {key: value / len(train_loader) for key, value in totals.items()}
+        history.append(
+            {
+                "epoch": epoch + 1,
+                **{f"train_{key}": value for key, value in train_metrics.items()},
+                **{f"validation_{key}": value for key, value in validation.items()},
+                "learning_rate": scheduler.get_last_lr()[0],
+            }
+        )
+        _write_evaluation_report(history, output_dir)
+        if visual_interval and (epoch + 1) % visual_interval == 0:
+            _write_visual_examples(
+                original_model,
+                visual_batch,
+                config["model"],
+                output_dir,
+                epoch + 1,
+                sample_count,
+            )
         print(f"epoch={epoch + 1} validation_bpd={validation['bpd']:.4f}")
         torch.save(
             {
@@ -142,6 +221,7 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
                 "dataset_config": config["dataset"],
                 "train_config": train_spec,
                 "validation": validation,
+                "history": history,
             },
             checkpoint,
         )

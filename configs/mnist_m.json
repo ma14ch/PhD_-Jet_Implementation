@@ -25,5 +25,11 @@
     "mixed_precision": true,
     "compile": true,
     "checkpoint_path": "checkpoints/mnist_m/jet.pt"
+  },
+  "evaluation": {
+    "output_dir": "outputs/mnist_m",
+    "visual_interval": 1,
+    "visual_count": 16,
+    "sample_count": 64
   }
 }

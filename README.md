@@ -34,5 +34,10 @@ from a checkpoint without manually repeating the latent shape:
 python sample.py --checkpoint checkpoints/mnist/jet.pt --output outputs/mnist_samples.png
 ```
 
+During training, `outputs/mnist/` (or `outputs/mnist_m/`) receives a
+`metrics.png` chart, `metrics.json` history, generated-sample grids, and paired
+reconstruction grids. In a reconstruction grid, the left image is the validation
+input and the right image is its exact inverse reconstruction.
+
 The raw archives in `datasets/` are sufficient for the MNIST loaders; the PNG
 exports exist for inspection and for the generic image-folder loader.
