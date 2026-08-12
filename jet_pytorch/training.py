@@ -68,22 +68,37 @@ def _write_visual_examples(
     output_dir: Path,
     epoch: int,
     sample_count: int,
+    sample_seed: int,
 ) -> None:
-    """Save alternating original/reconstruction pairs and independent samples."""
+    """Save reconstruction pairs and a reproducible, recoverable sample batch."""
     model.eval()
     with torch.no_grad():
         latent, _ = model(images)
         reconstructions, _ = model.inverse(latent)
+        generator = torch.Generator(device=images.device)
+        epoch_seed = sample_seed + epoch
+        generator.manual_seed(epoch_seed)
         generated_latent = torch.randn(
             sample_count,
             model_config["n_patches"],
             model_config["patch_dim"],
             device=images.device,
+            generator=generator,
         )
         generated, _ = model.inverse(generated_latent)
     pairs = torch.stack((images, reconstructions), dim=1).flatten(0, 1)
     save_grid(pairs, output_dir / f"reconstructions_epoch_{epoch:03d}.png", columns=2)
     save_grid(generated, output_dir / f"samples_epoch_{epoch:03d}.png")
+    torch.save(
+        {
+            "latent": generated_latent.cpu(),
+            "seed": epoch_seed,
+            "epoch": epoch,
+            "model_config": model_config,
+            "grid_columns": min(8, sample_count),
+        },
+        output_dir / f"sample_latents_epoch_{epoch:03d}.pt",
+    )
 
 
 def train_experiment(config: dict, checkpoint_path: str | Path | None = None) -> Path:
@@ -144,6 +159,7 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
     visual_interval = evaluation_spec.get("visual_interval", 1)
     visual_count = evaluation_spec.get("visual_count", 16)
     sample_count = evaluation_spec.get("sample_count", 64)
+    sample_seed = evaluation_spec.get("sample_seed", 0)
     history: list[dict] = []
 
     for epoch in range(epochs):
@@ -209,6 +225,7 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
                 output_dir,
                 epoch + 1,
                 sample_count,
+                sample_seed,
             )
         print(f"epoch={epoch + 1} validation_bpd={validation['bpd']:.4f}")
         torch.save(

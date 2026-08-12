@@ -28,7 +28,20 @@ def save_grid(images: torch.Tensor, output: str | Path, columns: int | None = No
     return output
 
 
-def sample_checkpoint(checkpoint_path: str | Path, output: str | Path, count: int = 64, device: str = "cuda") -> Path:
+def sample_checkpoint(
+    checkpoint_path: str | Path,
+    output: str | Path,
+    count: int = 64,
+    device: str = "cuda",
+    seed: int | None = None,
+    latent_output: str | Path | None = None,
+) -> Path:
+    """Sample a checkpoint, optionally making the exact latent batch persistent.
+
+    ``seed`` makes a sampling run repeatable.  When ``latent_output`` is set,
+    the pre-image latent tensor is saved too, so a notebook can show the same
+    samples without attempting to recover them from an 8-bit PNG.
+    """
     device_obj = torch.device(device)
     if device_obj.type == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but is not available")
@@ -39,7 +52,30 @@ def sample_checkpoint(checkpoint_path: str | Path, output: str | Path, count: in
     model = Jet(**model_config).to(device_obj)
     model.load_state_dict(checkpoint["model"])
     model.eval()
-    latent = torch.randn(count, model_config["n_patches"], model_config["patch_dim"], device=device_obj)
+    generator = None
+    if seed is not None:
+        generator = torch.Generator(device=device_obj)
+        generator.manual_seed(seed)
+    latent = torch.randn(
+        count,
+        model_config["n_patches"],
+        model_config["patch_dim"],
+        device=device_obj,
+        generator=generator,
+    )
     with torch.no_grad():
         images, _ = model.inverse(latent)
-    return save_grid(images, output)
+    output_path = save_grid(images, output)
+    if latent_output is not None:
+        latent_path = Path(latent_output)
+        latent_path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(
+            {
+                "latent": latent.cpu(),
+                "seed": seed,
+                "model_config": model_config,
+                "grid_columns": min(8, count),
+            },
+            latent_path,
+        )
+    return output_path

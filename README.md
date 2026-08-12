@@ -31,11 +31,12 @@ Every checkpoint records its model, dataset, and training configurations. Sample
 from a checkpoint without manually repeating the latent shape:
 
 ```bash
-python sample.py --checkpoint checkpoints/mnist/jet.pt --output outputs/mnist_samples.png
+python sample.py --checkpoint checkpoints/mnist/jet.pt --output outputs/mnist_samples.png --seed 50 --latents-output outputs/mnist_sample_latents.pt
 ```
 
 During training, `outputs/mnist/` (or `outputs/mnist_m/`) receives a
-`metrics.png` chart, `metrics.json` history, generated-sample grids, and paired
+`metrics.png` chart, `metrics.json` history, generated-sample grids, their
+matching `sample_latents_epoch_*.pt` tensors, and paired
 reconstruction grids. In a reconstruction grid, the left image is the validation
 input and the right image is its exact inverse reconstruction.
 
