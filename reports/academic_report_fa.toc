@@ -1,0 +1,21 @@
+\contentsline {section}{چکیده}{1}{Doc-Start}%
+\contentsline {section}{\numberline {1}مقدمه}{2}{section.1}%
+\contentsline {section}{\numberline {2}هدف و دامنهٔ مطالعه}{2}{section.2}%
+\contentsline {section}{\numberline {3}مجموعه‌داده‌ها}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}مجموعه‌دادهٔ \lr {MNIST}}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}مجموعه‌دادهٔ \lr {MNIST-M}}{2}{subsection.3.2}%
+\contentsline {section}{\numberline {4}روش پیشنهادی}{2}{section.4}%
+\contentsline {subsection}{\numberline {4.1}جریان نرمال‌ساز}{2}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}تقسیم‌بندی تصویر به patch}{3}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}لایه‌های coupling و Transformer}{3}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}پیش‌پردازش و پروتکل آموزش}{3}{subsection.4.4}%
+\contentsline {section}{\numberline {5}طراحی ارزیابی}{3}{section.5}%
+\contentsline {section}{\numberline {6}نتایج کمی}{3}{section.6}%
+\contentsline {section}{\numberline {7}نتایج کیفی}{4}{section.7}%
+\contentsline {subsection}{\numberline {7.1}نمونه‌های تولیدشده و بازسازی در \lr {MNIST}}{4}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}نمونه‌های تولیدشده در \lr {MNIST-M}}{5}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}آزمایش تبدیل تصویر به latent و بازسازی}{6}{subsection.7.3}%
+\contentsline {section}{\numberline {8}بحث}{7}{section.8}%
+\contentsline {section}{\numberline {9}محدودیت‌ها}{7}{section.9}%
+\contentsline {section}{\numberline {10}نتیجه‌گیری}{8}{section.10}%
+\contentsline {section}{مراجع}{8}{section.10}%

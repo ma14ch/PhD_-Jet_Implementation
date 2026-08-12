@@ -1,0 +1,299 @@
+\documentclass[12pt,a4paper,onecolumn]{IEEEtran}
+
+\usepackage[a4paper,top=2.35cm,bottom=2.35cm,left=2.35cm,right=2.35cm]{geometry}
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{XB Niloofar}
+\setlatintextfont{TeX Gyre Termes}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+
+\definecolor{ModaresBlue}{HTML}{17365D}
+\definecolor{AccentGold}{HTML}{B8872B}
+\definecolor{SoftGray}{HTML}{F4F6F8}
+\hypersetup{colorlinks=true,linkcolor=ModaresBlue,urlcolor=ModaresBlue,citecolor=ModaresBlue,pdftitle={گزارش علمی پیاده‌سازی مدل مولد Jet},pdfauthor={محمد عباسی}}
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{7pt}
+% IEEEtran به‌طور پیش‌فرض از شماره‌گذاری رومی استفاده می‌کند؛ در این گزارش شماره‌گذاری فارسی/عربی به‌کار می‌رود.
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
+% واژهٔ انگلیسی به‌همراه پسوند فارسی: جداسازی با نیم‌فاصله و حفظ جهت درست متن.
+\newcommand{\enfa}[2]{\lr{#1}‌#2}
+\setlist[enumerate]{itemsep=3pt,topsep=3pt}
+\setlist[itemize]{itemsep=3pt,topsep=3pt}
+\titleformat{\section}{\Large\bfseries\color{ModaresBlue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ModaresBlue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\pagestyle{fancy}
+\setlength{\headheight}{40pt}
+\fancyhf{}
+\fancyhead[R]{\small گزارش علمی مدل مولد \lr{Jet}}
+\fancyhead[L]{\small دانشگاه تربیت مدرس}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{AccentGold}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries دانشگاه تربیت مدرس}\par\vspace{5pt}
+{\large دانشکده ریاضی}\par\vspace{22pt}
+\textcolor{AccentGold}{\rule{0.78\textwidth}{1.1pt}}\par\vspace{18pt}
+{\Huge\bfseries گزارش علمی پروژه}\par\vspace{13pt}
+{\LARGE\bfseries\color{ModaresBlue} مدل‌سازی مولد و بازسازی‌پذیر ارقام دست‌نویس}\par\vspace{6pt}
+{\Large با جریان نرمال‌ساز مبتنی بر \lr{Transformer}}\par\vspace{18pt}
+\textcolor{AccentGold}{\rule{0.78\textwidth}{1.1pt}}\par\vspace{28pt}
+
+\begin{tabular}{rl}
+\textbf{تهیه‌کننده:} & محمد عباسی \\
+\textbf{رایانامه:} & \lr{abbasi.mohammad@modares.ac.ir} \\[8pt]
+\textbf{استاد:} & منصور رزقی \\
+\textbf{دانشکده:} & دانشکده ریاضی، دانشگاه تربیت مدرس \\
+\textbf{رایانامهٔ استاد:} & \lr{rezghi@modares.ac.ir} \\[8pt]
+\textbf{تاریخ:} & ۳ خرداد ۱۴۰۵
+\end{tabular}
+
+\vfill
+{\large\color{ModaresBlue} گزارش حاضر به‌صورت مستقل، روش، نتایج و محدودیت‌های آزمایش را ارائه می‌کند.}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section*{چکیده}
+\addcontentsline{toc}{section}{چکیده}
+در این پروژه، یک مدل مولد مبتنی بر جریان نرمال‌ساز برای یادگیری توزیع تصاویر ارقام دست‌نویس پیاده‌سازی و ارزیابی شده است. مدل مورد استفاده، \lr{Jet}، تصاویر را به قطعه‌های کوچک تبدیل می‌کند و با ترکیب لایه‌های \lr{coupling} معکوس‌پذیر و \lr{Transformer}، میان فضای تصویر و فضای نهان یک نگاشت دوسویه می‌آموزد. دوسویه بودن نگاشت، محاسبهٔ نمایش نهان یک تصویر، بازسازی آن از همان نمایش و تولید خروجی از \enfa{latent}{های} تصادفی را ممکن می‌کند.
+
+آزمایش‌ها روی دو مجموعه‌داده انجام شده‌اند: \lr{MNIST} تک‌کاناله و \lr{MNIST-M} سه‌کاناله. هر مدل با ۵۰ دورهٔ آموزشی یاد گرفته است. مقدار نهایی \lr{Bits per Dimension} در دادهٔ اعتبارسنجی برای \lr{MNIST} برابر با \lr{4.8152} و برای \lr{MNIST-M} برابر با \lr{4.6704} به‌دست آمد. نسبت به دورهٔ نخست، این معیار به‌ترتیب حدود ۲۰٫۵ و ۲۱٫۶ درصد کاهش یافت. علاوه بر نتایج آموزشی، مسیر تبدیل یک تصویر ورودی به فضای نهان و بازسازی آن برای هر دو حالت خاکستری و رنگی اجرا و تأیید شد.
+
+\noindent\textbf{کلیدواژه‌ها:} مدل مولد، جریان نرمال‌ساز، \lr{Transformer}، \lr{MNIST}، \lr{MNIST-M}، فضای نهان، بازسازی تصویر.
+
+\tableofcontents
+\newpage
+
+\section{مقدمه}
+مدل‌های مولد، به‌جای پیش‌بینی برچسب برای هر ورودی، ساختار آماری خودِ داده را یاد می‌گیرند. هدف این پروژه ساخت مدلی است که بتواند تصاویر رقم‌های دست‌نویس را بازسازی و تولید کند. در چنین مدلی، هر تصویر به یک نمایش عددی در فضای نهان تبدیل می‌شود و همان نمایش باید بتواند دوباره تصویر را تولید کند.
+
+جریان‌های نرمال‌ساز خانواده‌ای از مدل‌های مولد هستند که بر پایهٔ تبدیل‌های معکوس‌پذیر عمل می‌کنند. مزیت اصلی این رویکرد، امکان محاسبهٔ مستقیم نگاشت داده به latent، نگاشت latent به داده و likelihood نمونه‌ها است \cite{realnvp}. در این پروژه، معماری \lr{Jet} با استفاده از شبکه‌های شرطی‌کنندهٔ مبتنی بر \lr{Transformer} به‌کار گرفته شده است. مکانیزم توجه در Transformer به مدل اجازه می‌دهد وابستگی میان بخش‌های مختلف تصویر را مدل‌سازی کند \cite{transformer}.
+
+\section{هدف و دامنهٔ مطالعه}
+هدف اصلی، بررسی عملی قابلیت یک جریان نرمال‌ساز مبتنی بر Transformer برای مدل‌سازی تصاویر سادهٔ تک‌کاناله و سه‌کاناله است. پرسش‌های اصلی عبارت‌اند از:
+
+\begin{enumerate}
+\item آیا مدل در طول آموزش، توزیع تصاویر \lr{MNIST} و \lr{MNIST-M} را بر اساس معیار likelihood بهتر یاد می‌گیرد؟
+\item آیا نگاشت تصویر به فضای نهان و بازگرداندن آن به فضای تصویر برای هر دو نوع داده عملیاتی است؟
+\item آیا نگاشت معکوس مدل از \enfa{latent}{های} تصادفی، تصاویر جدید تولید می‌کند؟
+\end{enumerate}
+
+این پروژه مسئلهٔ طبقه‌بندی رقم نیست. تمرکز آن بر یادگیری توزیع تصویر و تولید یا بازسازی نمونه است. دامنهٔ داده‌ها به تصاویر \lr{28×28} محدود می‌شود.
+
+\section{مجموعه‌داده‌ها}
+\subsection{مجموعه‌دادهٔ \lr{MNIST}}
+\lr{MNIST} شامل ۶۰٬۰۰۰ تصویر آموزشی و ۱۰٬۰۰۰ تصویر آزمون از ارقام دست‌نویس است \cite{mnist}. هر تصویر در این آزمایش تک‌کاناله و با ابعاد \lr{28×28} پیکسل است. این مجموعه‌داده، محیطی کنترل‌شده برای ارزیابی اولیهٔ مدل‌های مولد فراهم می‌کند.
+
+\subsection{مجموعه‌دادهٔ \lr{MNIST-M}}
+\lr{MNIST-M} نسخه‌ای سه‌کاناله از تصاویر رقم است که برای مطالعات تغییر دامنه معرفی شده است \cite{dann}. در این آزمایش، هر نمونه یک تصویر \lr{RGB} با ابعاد \lr{28×28} است. افزوده شدن رنگ و بافت پس‌زمینه، مدل‌سازی را پیچیده‌تر می‌کند؛ زیرا مدل باید علاوه بر شکل رقم، وابستگی‌های رنگی را نیز بیاموزد.
+
+\section{روش پیشنهادی}
+\subsection{جریان نرمال‌ساز}
+فرض کنید \lr{$x$} تصویر ورودی و \lr{$z$} نمایش نهان آن باشد. مدل تبدیل معکوس‌پذیر \lr{$f_\theta$} را یاد می‌گیرد:
+
+\begin{center}
+\lr{$z = f_\theta(x)$}\qquad\qquad\lr{$x = f_\theta^{-1}(z)$}
+\end{center}
+
+در آموزش، مدل \enfa{latent}{ها} را با توزیع ساده‌ای مانند Gaussian استاندارد منطبق می‌کند. به دلیل معکوس‌پذیری، likelihood تصویر از likelihood latent و دترمینان ژاکوبین به‌دست می‌آید:
+
+\begin{center}
+\lr{$\log p(x) = \log p(z) + \log |\det J_{f}(x)|$}
+\end{center}
+
+این ساختار سه کاربرد مستقیم دارد: استخراج latent از تصویر، بازسازی تصویر از latent خودش و تولید تصویر از latent تصادفی.
+
+\subsection{تقسیم‌بندی تصویر به patch}
+هر تصویر به \enfa{patch}{های} \lr{2×2} تقسیم می‌شود. از این رو، شبکهٔ \enfa{patch}{ها} \lr{14×14} و شامل ۱۹۶ patch است. ویژگی‌های دو مسیر آزمایشی در جدول \ref{tab:latent} آمده‌اند.
+
+\begin{table}[H]
+\centering
+\caption{شکل فضای نهان در دو آزمایش}
+\label{tab:latent}
+\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}X c c c c}
+\toprule
+مجموعه‌داده & کانال تصویر & ابعاد هر patch & بعد feature هر patch & شکل latent \\
+\midrule
+\lr{MNIST} & 1 & \lr{2×2×1} & 4 & \lr{(196, 4)} \\
+\lr{MNIST-M} & 3 & \lr{2×2×3} & 12 & \lr{(196, 12)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+فضای نهان در این مدل فشرده‌سازی ابعادی نیست. برای \lr{MNIST}، تعداد مقادیر در هر دو فضا ۷۸۴ و برای \lr{MNIST-M}، ۲۳۵۲ است. این ویژگی، بازسازی مستقیم و دقیق نگاشت را ممکن می‌کند.
+
+\subsection{لایه‌های coupling و Transformer}
+مدل از ۸ لایهٔ coupling تشکیل شده است. در هر لایه، بخشی از \enfa{feature}{ها} یا \enfa{patch}{ها} نقش شرط را بازی می‌کند. شبکهٔ Transformer از این بخش، دو کمیت \lr{bias} و \lr{scale} تولید می‌کند تا بخش دیگر با تبدیل affine تغییر کند:
+
+\begin{center}
+\lr{$y_2 = (x_2 + \mathrm{bias}) \times \mathrm{scale}$}
+\end{center}
+
+مثبت بودن \lr{scale} تضمین می‌کند که تبدیل وارون‌پذیر باقی بماند. مدل از \enfa{coupling}{های} کانالی و مکانی استفاده می‌کند تا هم روابط درون هر patch و هم روابط مکانی میان \enfa{patch}{ها} را بیاموزد. Transformer هر coupling یک block، عرض ۱۲۸، چهار head توجه و یک MLP با عرض پنهان ۵۱۲ دارد.
+
+\subsection{پیش‌پردازش و پروتکل آموزش}
+مقادیر pixel ابتدا از بازهٔ \lr{[0,255]} به \lr{[0,1]} و سپس به \lr{[-1,1]} تبدیل شدند. برای مدل‌سازی پیوسته، نویز یکنواخت بسیار کوچکی به ورودی افزوده شد. مدل‌ها با AdamW، batch size برابر ۱۲۸، نرخ یادگیری اولیهٔ \lr{$3\times10^{-4}$} و ۵۰ دورهٔ آموزشی یاد گرفتند. نرخ یادگیری در ده درصد ابتدایی warm-up دارد و سپس با زمان‌بندی cosine کاهش می‌یابد. norm گرادیان نیز به ۱ محدود شده است.
+
+\section{طراحی ارزیابی}
+ارزیابی شامل دو لایه است:
+\begin{enumerate}
+\item \textbf{ارزیابی کمی:} مقدار \lr{Bits per Dimension} یا \lr{BPD} روی دادهٔ اعتبارسنجی ثبت شد. BPD معیار مبتنی بر likelihood است و مقدار کمتر آن نشان می‌دهد مدل توزیع داده را بهتر توضیح می‌دهد.
+\item \textbf{ارزیابی کیفی:} تصاویر تولیدشده از \enfa{latent}{های} تصادفی و بازسازی تصاویر اعتبارسنجی بررسی شدند. در هر دوره، ۶۴ نمونه برای تولید و ۱۶ تصویر برای بازسازی انتخاب شد.
+\end{enumerate}
+
+\section{نتایج کمی}
+جدول \ref{tab:bpd} مقایسهٔ آغاز و پایان آموزش را نشان می‌دهد. مقدار BPD کمتر مطلوب‌تر است.
+
+\begin{table}[H]
+\centering
+\caption{نتایج BPD اعتبارسنجی}
+\label{tab:bpd}
+\begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}X c c c c}
+\toprule
+مجموعه‌داده & دورهٔ ۱ & دورهٔ ۵۰ & کاهش مطلق & کاهش نسبی \\
+\midrule
+\lr{MNIST} & 6.0580 & 4.8152 & 1.2428 & 20.5\% \\
+\lr{MNIST-M} & 5.9605 & 4.6704 & 1.2901 & 21.6\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+برای بررسی فاصلهٔ آموزش و اعتبارسنجی، نتایج دورهٔ نهایی در جدول \ref{tab:gap} ارائه شده‌اند.
+
+\begin{table}[H]
+\centering
+\caption{مقایسهٔ BPD آموزش و اعتبارسنجی در دورهٔ نهایی}
+\label{tab:gap}
+\begin{tabularx}{0.82\textwidth}{>{\raggedleft\arraybackslash}X c c c}
+\toprule
+مجموعه‌داده & BPD آموزش & BPD اعتبارسنجی & اختلاف \\
+\midrule
+\lr{MNIST} & 4.8096 & 4.8152 & 0.0056 \\
+\lr{MNIST-M} & 4.6633 & 4.6704 & 0.0071 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+کاهش BPD در هر دو آزمایش و کوچک بودن فاصلهٔ BPD آموزش و اعتبارسنجی در دورهٔ نهایی، نشان می‌دهد مدل‌ها در معیار likelihood ثبت‌شده همگرا شده‌اند. بااین‌حال، این معیار به‌تنهایی تضمین کیفیت بصری یا تعمیم‌پذیری کامل نیست.
+
+\section{نتایج کیفی}
+\subsection{نمونه‌های تولیدشده و بازسازی در \lr{MNIST}}
+شکل \ref{fig:mnist-samples} شبکه‌ای از خروجی‌های تولیدی را نشان می‌دهد. این تصاویر از \enfa{latent}{های} تصادفی ساخته شده‌اند و بازسازی تصویر ورودی نیستند. از نظر کیفی، در این \lr{checkpoint} خروجی‌ها عمدتاً ساختارهای بافت‌مانند و نویزی‌اند و شکل رقم‌ها را به‌طور پایدار نشان نمی‌دهند. بنابراین، شکل ۱ شاهد اجرای مسیر نمونه‌گیری است، نه شاهد کیفیت بصری مطلوبِ نمونه‌های تصادفی.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../outputs/mnist/samples_epoch_050.png}
+\caption{نمونه‌های تولیدشده توسط مدل \lr{MNIST} در دورهٔ ۵۰.}
+\label{fig:mnist-samples}
+\end{figure}
+
+بازسازی‌های ذخیره‌شده به‌صورت جفت‌های ورودی و خروجی ارائه شده‌اند و آزمون مستقیم روی یک تصویر منفرد نیز در شکل \ref{fig:mnist-inference} نمایش داده شده است. این بخش از ارزیابی، قابلیت نگاشت رفت‌وبرگشت مدل را از کیفیت نمونه‌گیری تصادفی جدا می‌کند.
+
+\subsection{نمونه‌های تولیدشده در \lr{MNIST-M}}
+شکل \ref{fig:mnistm-samples} خروجی‌های رنگی نمونه‌گیری تصادفی را نمایش می‌دهد. در این مسیر، مدل باید هم ساختار رقم و هم توزیع رنگ سه کانال را مدل‌سازی کند. مشابه حالت خاکستری، خروجی‌های تصادفی این checkpoint بیشتر بافت و نویز رنگی‌اند تا رقم‌های خوانا؛ بنابراین کیفیت نمونه‌گیری تصادفی هنوز محدود است.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../outputs/mnist_m/samples_epoch_050.png}
+\caption{نمونه‌های تولیدشده توسط مدل \lr{MNIST-M} در دورهٔ ۵۰.}
+\label{fig:mnistm-samples}
+\end{figure}
+
+\subsection{آزمایش تبدیل تصویر به latent و بازسازی}
+برای ارزیابی عملی مسیر استنتاج، یک تصویر تک‌کاناله و یک تصویر سه‌کاناله به مدل داده شدند. در هر مورد، مدل ابتدا latent را محاسبه کرد و سپس همان latent را به تصویر بازگرداند. شکل‌های \ref{fig:mnist-inference} و \ref{fig:mnistm-inference} به‌ترتیب نتایج حالت خاکستری و رنگی را نشان می‌دهند. پنل میانی در هر شکل صرفاً نمایش عددی latent است و نباید به‌عنوان تصویر مولد تفسیر شود؛ خروجی اصلی پنل سوم است.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.30\textwidth}
+\centering
+\includegraphics[width=\linewidth,interpolate=false]{../outputs/mnist/notebook/input_prepared.png}\par\vspace{4pt}
+\small (الف) تصویر ورودی
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\textwidth}
+\centering
+\includegraphics[width=\linewidth,interpolate=false]{../outputs/mnist/notebook/latent_raw_visualization.png}\par\vspace{4pt}
+\small (ب) نمایش خام \lr{latent}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\textwidth}
+\centering
+\includegraphics[width=\linewidth,interpolate=false]{../outputs/mnist/notebook/decoded_from_latent.png}\par\vspace{4pt}
+\small (پ) خروجی بازسازی‌شده
+\end{minipage}
+\caption{تبدیل و بازسازی یک نمونهٔ \lr{MNIST}. عنوان‌های پنل‌ها مستقیماً در سند حروف‌چینی شده‌اند.}
+\label{fig:mnist-inference}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.30\textwidth}
+\centering
+\includegraphics[width=\linewidth,interpolate=false]{../outputs/mnist_m/notebook/input_prepared.png}\par\vspace{4pt}
+\small (الف) تصویر ورودی رنگی
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\textwidth}
+\centering
+\includegraphics[width=\linewidth,interpolate=false]{../outputs/mnist_m/notebook/latent_raw_visualization.png}\par\vspace{4pt}
+\small (ب) نمایش خام \lr{latent}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\textwidth}
+\centering
+\includegraphics[width=\linewidth,interpolate=false]{../outputs/mnist_m/notebook/decoded_from_latent.png}\par\vspace{4pt}
+\small (پ) خروجی \lr{RGB} بازسازی‌شده
+\end{minipage}
+\caption{تبدیل و بازسازی یک نمونهٔ \lr{MNIST-M}. عنوان‌های پنل‌ها مستقیماً در سند حروف‌چینی شده‌اند.}
+\label{fig:mnistm-inference}
+\end{figure}
+
+این آزمایش‌ها تولید latent با شکل \lr{(196,4)} برای \lr{MNIST} و \lr{(196,12)} برای \lr{MNIST-M} و همچنین بازسازی خروجی‌های تک‌کاناله و RGB را تأیید کردند.
+
+\section{بحث}
+نتایج کمی نشان می‌دهند که مدل در هر دو مجموعه‌داده طی آموزش بهتر شده است. کاهش BPD هم‌زمان با افزایش سهم log-determinant نشان می‌دهد لایه‌های coupling به‌تدریج نگاشت مناسب‌تری میان فضای تصویر و prior Gaussian آموخته‌اند. نزدیک بودن نتایج آموزش و اعتبارسنجی در دورهٔ نهایی، در چارچوب سنجهٔ ثبت‌شده، نشانه‌ای از شکاف محدود میان این دو مجموعه است.
+
+از دید کیفی، بازسازی‌ها و آزمون روی تصویر منفرد نشان می‌دهند که نگاشت معکوس برای بازگرداندن latent یک ورودی به تصویر قابل استفاده است. در مقابل، خروجی‌های latent تصادفی هنوز کیفیت بصری یکسانی با بازسازی‌ها ندارند و در هر دو مجموعه‌داده عمدتاً نویزی‌اند. بنابراین، نتیجهٔ معتبر این پروژه «عملیاتی بودن بازسازی و کاهش likelihood» است، نه ادعای تولید رقم‌های تصادفی با کیفیت نهایی.
+
+\section{محدودیت‌ها}
+\begin{enumerate}
+\item ارزیابی کمی موجود به BPD محدود است؛ معیارهای مکمل مانند FID، تنوع نمونه و ارزیابی انسانی محاسبه نشده‌اند.
+\item آزمایش تصویر منفرد روی نمونه‌هایی هم‌توزیع با دادهٔ آموزشی انجام شده است. عملکرد روی تصاویر واقعی خارج از توزیع، مانند عکس موبایل از دست‌نوشته، سنجیده نشده است.
+\item رزولوشن آموزش \lr{28×28} است؛ بنابراین نتیجه‌گیری برای تصاویر بزرگ‌تر یا پیچیده‌تر مستقیم نیست.
+\item خطای بازسازی کل مجموعهٔ آزمون با معیارهایی مانند MAE یا MSE ثبت نشده است.
+\item گزارش حاضر بر شواهد آموزش موجود و اجرای مسیر استنتاج تکیه دارد؛ آموزش ۵۰ دوره‌ای از ابتدا تکرار نشده است.
+\item کیفیت بصری نمونه‌های تصادفی در \enfa{checkpoint}{های} فعلی محدود است؛ بهبود prior، زمان/پایداری آموزش و ارزیابی نمونه‌گیری باید در مرحلهٔ بعد بررسی شود.
+\end{enumerate}
+
+\section{نتیجه‌گیری}
+در این پروژه، یک جریان نرمال‌ساز مبتنی بر Transformer برای مدل‌سازی تصاویر \lr{MNIST} و \lr{MNIST-M} پیاده‌سازی و اجرا شده است. هر دو مدل پس از ۵۰ دوره به کاهش محسوس BPD اعتبارسنجی رسیده‌اند و چک‌پوینت‌های نهایی قابلیت تبدیل تصویر به latent، بازسازی تصویر از latent و اجرای نمونه‌گیری از \enfa{latent}{های} تصادفی را فراهم می‌کنند.
+
+نتیجهٔ اصلی آن است که معماری معکوس‌پذیر انتخاب‌شده برای داده‌های تک‌کاناله و سه‌کاناله عملیاتی است و چارچوبی برای مطالعهٔ رابطهٔ فضای تصویر و فضای نهان فراهم می‌کند. بااین‌حال، خروجی‌های تصادفی فعلی هنوز کیفیت بصری مطلوبی ندارند. گام بعدی مناسب، افزودن سنجه‌های کیفیت بصری و خطای بازسازی، بررسی علت شکاف بازسازی و نمونه‌گیری، و سپس آزمایش مدل روی داده‌های پیچیده‌تر یا رزولوشن بالاتر است.
+
+\begin{thebibliography}{9}
+\bibitem{mnist} LeCun, Y., Cortes, C., \& Burges, C. J. C. (1998). \textit{The MNIST database of handwritten digits}. \url{http://yann.lecun.com/exdb/mnist/}
+\bibitem{dann} Ganin, Y., Ustinova, E., Ajakan, H., Germain, P., Larochelle, H., Laviolette, F., Marchand, M., \& Lempitsky, V. (2016). Domain-Adversarial Training of Neural Networks. \textit{Journal of Machine Learning Research, 17}(59), 1--35. \url{https://jmlr.org/papers/v17/15-239.html}
+\bibitem{realnvp} Dinh, L., Sohl-Dickstein, J., \& Bengio, S. (2017). Density Estimation Using Real NVP. \textit{International Conference on Learning Representations}. \url{https://arxiv.org/abs/1605.08803}
+\bibitem{transformer} Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., \& Polosukhin, I. (2017). Attention Is All You Need. \textit{Advances in Neural Information Processing Systems, 30}. \url{https://arxiv.org/abs/1706.03762}
+\end{thebibliography}
+
+\end{document}
