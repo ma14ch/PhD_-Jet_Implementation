@@ -22,7 +22,8 @@
     "warmup_percentage": 0.1,
     "max_grad_norm": 1.0,
     "num_workers": 4,
-    "mixed_precision": true,
+    "mixed_precision": false,
+    "matmul_precision": "highest",
     "compile": true,
     "checkpoint_path": "checkpoints/mnist/jet.pt"
   },
@@ -31,6 +32,7 @@
     "visual_interval": 1,
     "visual_count": 16,
     "sample_count": 64,
-    "sample_seed": 0
+    "sample_seed": 0,
+    "checkpoint_epochs": [25, 50]
   }
 }

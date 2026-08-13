@@ -14,7 +14,7 @@ from tqdm import tqdm
 from . import Jet
 from .data import ImageFolderDataset, MNISTDataset, MNISTMDataset
 from .sampling import save_grid
-from .utils import bits_per_dim, cosine_schedule, preprocess
+from .utils import cosine_schedule, likelihood_terms, preprocess
 
 
 def create_dataset(spec: dict, split: str):
@@ -48,14 +48,24 @@ def _write_evaluation_report(history: list[dict], output_dir: Path) -> None:
     except ImportError:
         return
 
-    figure, axes = plt.subplots(1, 3, figsize=(15, 4))
+    figure, axes = plt.subplots(1, 4, figsize=(20, 4))
     epochs = [item["epoch"] for item in history]
-    for axis, metric, title in zip(axes, ("bpd", "nll", "logdet"), ("Bits per dimension", "NLL", "Log determinant")):
+    for axis, metric, title in zip(
+        axes[:3],
+        ("bpd", "nll", "logdet"),
+        ("Bits per dimension", "NLL (BPD units)", "Log determinant (BPD units)"),
+    ):
         axis.plot(epochs, [item[f"train_{metric}"] for item in history], label="train")
         axis.plot(epochs, [item[f"validation_{metric}"] for item in history], label="validation")
         axis.set(title=title, xlabel="epoch")
         axis.grid(alpha=0.25)
         axis.legend()
+    axes[3].plot(epochs, [item["validation_latent_std_avg"] for item in history], label="mean std(z)")
+    axes[3].plot(epochs, [item["validation_latent_energy"] for item in history], label="E[z²]")
+    axes[3].axhline(1.0, color="black", linewidth=1, linestyle="--", label="N(0, I)")
+    axes[3].set(title="Latent Gaussianity", xlabel="epoch")
+    axes[3].grid(alpha=0.25)
+    axes[3].legend()
     figure.tight_layout()
     figure.savefig(output_dir / "metrics.png", dpi=160)
     plt.close(figure)
@@ -76,8 +86,9 @@ def _write_visual_examples(
         latent, _ = model(images)
         reconstructions, _ = model.inverse(latent)
         generator = torch.Generator(device=images.device)
-        epoch_seed = sample_seed + epoch
-        generator.manual_seed(epoch_seed)
+        # Always use the same Gaussian inputs, so grids across epochs reflect
+        # learning rather than a different noise draw.
+        generator.manual_seed(sample_seed)
         generated_latent = torch.randn(
             sample_count,
             model_config["n_patches"],
@@ -92,13 +103,58 @@ def _write_visual_examples(
     torch.save(
         {
             "latent": generated_latent.cpu(),
-            "seed": epoch_seed,
+            "seed": sample_seed,
             "epoch": epoch,
             "model_config": model_config,
             "grid_columns": min(8, sample_count),
         },
         output_dir / f"sample_latents_epoch_{epoch:03d}.pt",
     )
+
+
+def _init_latent_moments(dim_count: int, device: torch.device) -> dict[str, torch.Tensor | int]:
+    return {
+        "count": 0,
+        "sum1": torch.zeros(dim_count, device=device),
+        "sum2": torch.zeros(dim_count, device=device),
+        "sum3": torch.zeros(dim_count, device=device),
+        "sum4": torch.zeros(dim_count, device=device),
+    }
+
+
+def _update_latent_moments(moments: dict[str, torch.Tensor | int], latent: torch.Tensor) -> None:
+    values = latent.detach().float().reshape(latent.shape[0], -1)
+    moments["count"] += values.shape[0]
+    for power, key in ((1, "sum1"), (2, "sum2"), (3, "sum3"), (4, "sum4")):
+        moments[key].add_((values ** power).sum(dim=0))
+
+
+def _finalise_latent_moments(moments: dict[str, torch.Tensor | int]) -> dict[str, float]:
+    count = moments["count"]
+    if not count:
+        raise ValueError("cannot calculate latent diagnostics from an empty validation set")
+    raw1, raw2, raw3, raw4 = (moments[f"sum{i}"] / count for i in range(1, 5))
+    variance = (raw2 - raw1.square()).clamp_min(1e-12)
+    std = variance.sqrt()
+    central3 = raw3 - 3 * raw1 * raw2 + 2 * raw1.pow(3)
+    central4 = raw4 - 4 * raw1 * raw3 + 6 * raw1.square() * raw2 - 3 * raw1.pow(4)
+    skew = central3 / std.pow(3)
+    excess_kurtosis = central4 / variance.square() - 3.0
+    mean_abs = raw1.abs().mean()
+    std_gap = (std - 1.0).abs().mean()
+    energy_gap = (raw2.mean() - 1.0).abs()
+    return {
+        "latent_mean_abs": mean_abs.item(),
+        "latent_std_avg": std.mean().item(),
+        "latent_energy": raw2.mean().item(),
+        "latent_skew_avg": skew.mean().item(),
+        "latent_skew_abs_avg": skew.abs().mean().item(),
+        "latent_excess_kurtosis_avg": excess_kurtosis.mean().item(),
+        "gaussianity_mean_gap": mean_abs.item(),
+        "gaussianity_std_gap": std_gap.item(),
+        "gaussianity_energy_gap": energy_gap.item(),
+        "gaussianity_score": (mean_abs + std_gap + energy_gap).item(),
+    }
 
 
 def train_experiment(config: dict, checkpoint_path: str | Path | None = None) -> Path:
@@ -161,23 +217,38 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
     sample_count = evaluation_spec.get("sample_count", 64)
     sample_seed = evaluation_spec.get("sample_seed", 0)
     history: list[dict] = []
+    best_val_bpd = float("inf")
+    best_gaussianity = float("inf")
+    best_bpd_checkpoint = checkpoint.with_name(f"{checkpoint.stem}_best_val_bpd{checkpoint.suffix}")
+    best_gaussianity_checkpoint = checkpoint.with_name(
+        f"{checkpoint.stem}_best_latent_gaussianity{checkpoint.suffix}"
+    )
+    checkpoint_epochs = set(evaluation_spec.get("checkpoint_epochs", []))
 
     for epoch in range(epochs):
         model.train()
         optimizer.zero_grad(set_to_none=True)
-        totals = {"bpd": 0.0, "nll": 0.0, "logdet": 0.0}
+        totals = {
+            "bpd": 0.0,
+            "nll": 0.0,
+            "logdet": 0.0,
+            "gaussian_nll_per_dim": 0.0,
+            "neg_logdet_per_dim": 0.0,
+            "total_nll_per_dim": 0.0,
+        }
         window_size = 0
         progress = tqdm(train_loader, desc=f"train {epoch + 1}/{epochs}")
         for batch_index, images in enumerate(progress):
             images = preprocess(_normalise_images(images).to(device, non_blocking=True))
             with _autocast(device, autocast_enabled):
                 latent, logdet = model(images)
-                bpd, nll, layer_logdet = bits_per_dim(latent, logdet, dim_count)
+            # Likelihood numerics stay float32 even when the model uses AMP.
+            terms = likelihood_terms(latent.float(), logdet.float(), dim_count)
+            bpd = terms["bpd"]
             (bpd / accumulation).backward()
             window_size += 1
-            totals["bpd"] += bpd.detach().item()
-            totals["nll"] += nll.detach().item()
-            totals["logdet"] += layer_logdet.detach().item()
+            for key in totals:
+                totals[key] += terms[key].detach().item()
             is_last = batch_index + 1 == len(train_loader)
             if window_size == accumulation or is_last:
                 if window_size < accumulation:
@@ -193,7 +264,8 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
                 progress.set_postfix(bpd=f"{totals['bpd'] / (batch_index + 1):.3f}")
 
         model.eval()
-        validation = {"bpd": 0.0, "nll": 0.0, "logdet": 0.0}
+        validation = {key: 0.0 for key in totals}
+        latent_moments = _init_latent_moments(dim_count, device)
         visual_batch = None
         with torch.no_grad():
             for images in tqdm(valid_loader, desc="validate", leave=False):
@@ -202,20 +274,20 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
                     visual_batch = images[:visual_count]
                 with _autocast(device, autocast_enabled):
                     latent, logdet = model(images)
-                    bpd, nll, layer_logdet = bits_per_dim(latent, logdet, dim_count)
-                validation["bpd"] += bpd.item()
-                validation["nll"] += nll.item()
-                validation["logdet"] += layer_logdet.item()
+                terms = likelihood_terms(latent.float(), logdet.float(), dim_count)
+                _update_latent_moments(latent_moments, latent)
+                for key in validation:
+                    validation[key] += terms[key].item()
         validation = {key: value / len(valid_loader) for key, value in validation.items()}
+        validation.update(_finalise_latent_moments(latent_moments))
         train_metrics = {key: value / len(train_loader) for key, value in totals.items()}
-        history.append(
-            {
-                "epoch": epoch + 1,
-                **{f"train_{key}": value for key, value in train_metrics.items()},
-                **{f"validation_{key}": value for key, value in validation.items()},
-                "learning_rate": scheduler.get_last_lr()[0],
-            }
-        )
+        entry = {
+            "epoch": epoch + 1,
+            **{f"train_{key}": value for key, value in train_metrics.items()},
+            **{f"validation_{key}": value for key, value in validation.items()},
+            "learning_rate": scheduler.get_last_lr()[0],
+        }
+        history.append(entry)
         _write_evaluation_report(history, output_dir)
         if visual_interval and (epoch + 1) % visual_interval == 0:
             _write_visual_examples(
@@ -227,19 +299,28 @@ def train_experiment(config: dict, checkpoint_path: str | Path | None = None) ->
                 sample_count,
                 sample_seed,
             )
-        print(f"epoch={epoch + 1} validation_bpd={validation['bpd']:.4f}")
-        torch.save(
-            {
-                "model": original_model.state_dict(),
-                "optimizer": optimizer.state_dict(),
-                "scheduler": scheduler.state_dict(),
-                "epoch": epoch + 1,
-                "model_config": config["model"],
-                "dataset_config": config["dataset"],
-                "train_config": train_spec,
-                "validation": validation,
-                "history": history,
-            },
-            checkpoint,
+        print(
+            f"epoch={epoch + 1} validation_bpd={validation['bpd']:.4f} "
+            f"std(z)={validation['latent_std_avg']:.3f} E[z²]={validation['latent_energy']:.3f}"
         )
+        payload = {
+            "model": original_model.state_dict(),
+            "optimizer": optimizer.state_dict(),
+            "scheduler": scheduler.state_dict(),
+            "epoch": epoch + 1,
+            "model_config": config["model"],
+            "dataset_config": config["dataset"],
+            "train_config": train_spec,
+            "validation": validation,
+            "history": history,
+        }
+        torch.save(payload, checkpoint)
+        if validation["bpd"] < best_val_bpd:
+            best_val_bpd = validation["bpd"]
+            torch.save(payload, best_bpd_checkpoint)
+        if validation["gaussianity_score"] < best_gaussianity:
+            best_gaussianity = validation["gaussianity_score"]
+            torch.save(payload, best_gaussianity_checkpoint)
+        if epoch + 1 in checkpoint_epochs:
+            torch.save(payload, checkpoint.with_name(f"{checkpoint.stem}_epoch_{epoch + 1:03d}{checkpoint.suffix}"))
     return checkpoint

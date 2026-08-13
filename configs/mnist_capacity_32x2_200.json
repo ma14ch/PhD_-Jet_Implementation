@@ -1,0 +1,38 @@
+{
+  "dataset": {"name": "mnist", "root": "datasets"},
+  "model": {
+    "patch_size": 2,
+    "patch_dim": 4,
+    "n_patches": 196,
+    "img_dims": [28, 28],
+    "coupling_layers": 32,
+    "block_depth": 2,
+    "block_width": 128,
+    "num_heads": 4,
+    "scale_factor": 2.0
+  },
+  "train": {
+    "device": "cuda",
+    "batch_size": 32,
+    "accumulate_steps": 4,
+    "epochs": 50,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.00001,
+    "adam_betas": [0.9, 0.95],
+    "warmup_percentage": 0.1,
+    "max_grad_norm": 1.0,
+    "num_workers": 4,
+    "mixed_precision": false,
+    "matmul_precision": "highest",
+    "compile": true,
+    "checkpoint_path": "checkpoints/mnist_capacity/C_32x2/jet.pt"
+  },
+  "evaluation": {
+    "output_dir": "outputs/mnist_capacity/C_32x2",
+    "visual_interval": 25,
+    "visual_count": 16,
+    "sample_count": 64,
+    "sample_seed": 0,
+    "checkpoint_epochs": [25, 50]
+  }
+}
