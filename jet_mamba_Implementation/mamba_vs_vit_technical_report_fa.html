@@ -1,0 +1,647 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<title>تحلیل فنی کندی JET-Mamba نسبت به JET-ViT</title>
+<style>
+  @page {
+    size: A4;
+    margin: 17mm 16mm 18mm 16mm;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #1b1b1b;
+    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "DejaVu Sans", sans-serif;
+    font-size: 10.6pt;
+    line-height: 1.9;
+    direction: rtl;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  p { margin: 0 0 7px 0; text-align: justify; }
+  h1, h2, h3 {
+    color: #12395c;
+    line-height: 1.45;
+    margin: 0;
+    page-break-after: avoid;
+  }
+  h1 { font-size: 23pt; font-weight: 700; }
+  h2 {
+    font-size: 14.5pt;
+    margin: 18px 0 7px 0;
+    border-bottom: 1.5px solid #c9d8e6;
+    padding-bottom: 3px;
+  }
+  h3 { font-size: 11.8pt; margin: 12px 0 4px 0; }
+  .kicker {
+    color: #5b738a;
+    font-size: 9.5pt;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+  }
+  .titleblock {
+    border-top: 6px solid #12395c;
+    padding-top: 14px;
+    margin-bottom: 16px;
+  }
+  .subtitle {
+    color: #3b556d;
+    font-size: 12.5pt;
+    margin-top: 7px;
+  }
+  .meta {
+    color: #5b738a;
+    font-size: 9.5pt;
+    margin-top: 14px;
+    line-height: 1.8;
+  }
+  .abstract {
+    background: #f2f6fa;
+    border-right: 4px solid #12395c;
+    padding: 10px 13px;
+    margin: 12px 0 18px 0;
+    font-size: 10.2pt;
+  }
+  .abstract b { color: #12395c; }
+  .note {
+    background: #fff8e6;
+    border: 1px solid #e8d39a;
+    padding: 8px 11px;
+    margin: 10px 0;
+    font-size: 9.8pt;
+  }
+  .eq {
+    direction: ltr;
+    text-align: center;
+    font-family: "DejaVu Serif", serif;
+    font-size: 10.8pt;
+    margin: 7px 0 9px 0;
+    page-break-inside: avoid;
+  }
+  .m {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: "DejaVu Serif", serif;
+    white-space: nowrap;
+  }
+  code, .code {
+    direction: ltr;
+    unicode-bidi: embed;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 8.6pt;
+    background: #f4f4f4;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  pre {
+    direction: ltr;
+    text-align: left;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 8.3pt;
+    background: #f6f7f9;
+    border: 1px solid #dde3e9;
+    padding: 7px 9px;
+    white-space: pre-wrap;
+    line-height: 1.55;
+    page-break-inside: avoid;
+    margin: 7px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 11px 0;
+    font-size: 8.9pt;
+    line-height: 1.55;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #e8f0f7;
+    color: #12395c;
+    border: 1px solid #b9c9d8;
+    padding: 4px 5px;
+    text-align: center;
+    font-weight: 700;
+  }
+  td {
+    border: 1px solid #cfd9e2;
+    padding: 4px 5px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  td.r, th.r { text-align: right; }
+  td.ltr, th.ltr { direction: ltr; unicode-bidi: embed; text-align: center; }
+  .caption {
+    color: #4d647a;
+    font-size: 8.8pt;
+    text-align: right;
+    margin: -5px 0 11px 0;
+  }
+  .small { font-size: 9.2pt; }
+  .pagebreak { page-break-before: always; }
+  ul, ol { margin: 3px 0 8px 22px; padding: 0; }
+  li { margin: 0 0 3px 0; text-align: justify; }
+  .refs { font-size: 9.2pt; }
+  .refs li { margin-bottom: 5px; direction: ltr; text-align: left; }
+  .footerline {
+    border-top: 1px solid #d6dee6;
+    margin-top: 14px;
+    padding-top: 5px;
+    color: #6a7d8f;
+    font-size: 8.5pt;
+  }
+  .twocol {
+    display: flex;
+    gap: 12px;
+  }
+  .twocol > div { flex: 1; }
+  .box {
+    border: 1px solid #cfd9e2;
+    background: #fafcfe;
+    padding: 8px 10px;
+    margin: 8px 0;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <div class="kicker">گزارش فنی · ارزیابی معماری و هزینهٔ محاسباتی</div>
+  <h1>چرا JET-Mamba از JET-ViT کندتر است؟</h1>
+  <div class="subtitle">روش اندازه‌گیری، تحلیل ریاضی پیچیدگی، و تفکیک گلوگاه‌های پیاده‌سازی</div>
+  <div class="meta">
+    نسخهٔ ۱٫۰ · ۳ دسامبر ۲۰۲۶<br>
+    مخاطب: استاد راهنما / ارزیابی فنی<br>
+    مبنای داده: اجراهای Tiny-ImageNet روی RTX 3070
+  </div>
+</div>
+
+<div class="abstract">
+  <b>چکیده.</b>
+  در این گزارش توضیح می‌دهیم چرا جایگزینی شبکهٔ ViT داخل couplingهای JET با یک
+  backbone از خانوادهٔ Mamba، با اینکه تعداد پارامترها را از ۵۱٬۹۰۱٬۱۸۴ به
+  ۲۹٬۴۰۵٬۹۵۲ کاهش می‌دهد، زمان آموزش را روی RTX 3070 از حدود ۱۲٫۸ دقیقه به
+  ۳۰٫۲۹ ساعت در هر epoch می‌رساند. استدلال اصلی این است که «خطی بودن» Mamba یک
+  خاصیت <i>asymptotical</i> نسبت به طول دنباله است، نه یک نسبت خطی بین زمان و
+  پارامترها. در طول دنبالهٔ کوچک این مسئله (<span class="m">L = 256</span>)،
+  جملهٔ درجه‌دوم attention هنوز غالب نیست؛ در عوض، هزینهٔ پیاده‌سازی مرجع
+  (حل مثلثی چانک‌شده، هزاران launch کوچک، وابستگی ترتیبی و memory-bound بودن)
+  تعیین‌کننده می‌شود. این گزارش با تفکیک صریح «measured» و «extrapolated» ارائه می‌شود.
+</div>
+
+<h2>۱. پرسش و دامنهٔ گزارش</h2>
+<p>
+  پرسش این است: چرا یک flow با couplingهای Mamba، با پارامتر کمتر، از flow
+  هم‌خانواده با couplingهای ViT کندتر است؟ این گزارش به <b>کیفیت مدل</b> یا
+  BPD کاری ندارد و فقط <b>هزینهٔ محاسباتی و زمان آموزش</b> را تحلیل می‌کند.
+</p>
+<p>
+  منظور از <b>JET-ViT</b>، نسخهٔ ۵۱٫۹M پارامتری در
+  <code>jet_tinyimagenet_52m/</code> است: ۱۶ لایهٔ coupling، ViT با عمق ۴،
+  عرض ۲۵۶ و ۴ head. منظور از <b>JET-Mamba</b> نسخهٔ ۲۹٫۴M پارامتری در
+  <code>jet_mamba_Implementation/</code> است: ۱۶ لایهٔ coupling، ۴ بلوک Mamba،
+  عرض ۲۵۶، <span class="m">d_state = 16</span>، <span class="m">expand = 2</span>
+  و اسکن دوطرفه. هر دو روی Tiny-ImageNet با تصاویر
+  <span class="m">64×64</span> و batch مؤثر ۱۰۲۴ آموزش می‌بینند.
+</p>
+
+<h2>۲. روش اندازه‌گیری و پیکربندی‌ها</h2>
+
+<h3>۲.۱ سخت‌افزار و نرم‌افزار</h3>
+<ul>
+  <li>GPU: <b>NVIDIA RTX 3070, 8 GB</b> (در PyTorch با <code>--device cuda:0</code>).</li>
+  <li>نرم‌افزار: <code>torch 2.15.0+cu134</code>، <code>einops</code>، محیط conda <code>main</code>.</li>
+  <li>دقت: <code>bf16</code> autocast برای projectionها؛ اسکن selective در
+      <code>float32</code> اجرا می‌شود تا حل مثلثی پایدار بماند.</li>
+  <li>داده: Tiny-ImageNet با ۱۰۰٬۰۰۰ تصویر train و ۱۰٬۰۰۰ تصویر validation،
+      بدون augmentation، با dequantization <span class="m">U(0, 1/127.5)</span>.</li>
+</ul>
+
+<h3>۲.۲ پیکربندی مدل‌ها</h3>
+<table>
+  <tr>
+    <th class="r">مشخصه</th>
+    <th>JET-ViT 52M</th>
+    <th>JET-Mamba 29.4M</th>
+  </tr>
+  <tr><td class="r">تعداد coupling layer</td><td class="ltr">16</td><td class="ltr">16</td></tr>
+  <tr><td class="r">شبکهٔ داخل coupling</td><td>ViT encoder</td><td>Mamba (bidirectional)</td></tr>
+  <tr><td class="r">عمق / عرض</td><td class="ltr">depth 4 / width 256</td><td class="ltr">4 blocks / width 256</td></tr>
+  <tr><td class="r">heads / state</td><td class="ltr">4 heads</td><td class="ltr">d_state 16, expand 2</td></tr>
+  <tr><td class="r">پارامترها</td><td class="ltr">51,901,184</td><td class="ltr">29,405,952</td></tr>
+  <tr><td class="r">micro-batch / accum</td><td class="ltr">32 / 32</td><td class="ltr">4 / 256</td></tr>
+  <tr><td class="r">batch مؤثر</td><td class="ltr">1024</td><td class="ltr">1024</td></tr>
+</table>
+<div class="caption">جدول ۱. پیکربندی دو مدل. تفاوت اصلی در backbone و اندازهٔ micro-batch است.</div>
+
+<h3>۲.۳ پروتکل زمان‌گیری</h3>
+<p>
+  برای هر پیکربندی، یک گام warm-up و سپس یک گام اندازه‌گیری‌شده با
+  <code>AdamW</code> و <code>torch.cuda.synchronize()</code> اجرا شد. زمان
+  گزارش‌شده برای <b>micro-step</b> است؛ یعنی یک forward و backward روی
+  <span class="m">B</span> تصویر. زمان epoch از رابطهٔ زیر به‌دست می‌آید:
+</p>
+<div class="eq">
+  T<sub>epoch</sub> = (N / B) · T<sub>micro</sub>,
+</div>
+<p>
+  که در آن <span class="m">N = 100,000</span> تعداد تصاویر train و
+  <span class="m">B</span> اندازهٔ micro-batch است. برای ViT، زمان epoch از
+  لاگ واقعی run هم خوانده شد (۲۸ epoch در ۶ ساعت و ۲۲ دقیقه). برای Mamba،
+  عدد epoch و ۲۸ epoch از micro-step <b>extrapolated</b> است. در همهٔ اعداد،
+  زمان validation لحاظ نشده است.
+</p>
+
+<h3>۲.۴ نتایج اندازه‌گیری</h3>
+<table>
+  <tr>
+    <th class="r">مدل</th>
+    <th>GPU</th>
+    <th>micro-batch</th>
+    <th>T<sub>micro</sub> (s)</th>
+    <th>s / image</th>
+    <th>T<sub>epoch</sub></th>
+    <th>۲۸ epoch</th>
+  </tr>
+  <tr>
+    <td class="r">JET-ViT 52M</td><td>3070</td><td class="ltr">32</td>
+    <td class="ltr">0.244*</td><td class="ltr">0.0076</td>
+    <td class="ltr">12.8 min (measured)</td><td class="ltr">6h22m (measured)</td>
+  </tr>
+  <tr>
+    <td class="r">JET-Mamba 29.4M</td><td>3070</td><td class="ltr">4</td>
+    <td class="ltr">4.362</td><td class="ltr">1.09</td>
+    <td class="ltr">30.29 h</td><td class="ltr">~35 days</td>
+  </tr>
+  <tr>
+    <td class="r">Mamba 16L/d1/w128/uni</td><td>3070</td><td class="ltr">16</td>
+    <td class="ltr">0.962</td><td class="ltr">0.060</td>
+    <td class="ltr">1.67 h</td><td class="ltr">~47 h</td>
+  </tr>
+  <tr>
+    <td class="r">Mamba 8L/d1/w128/uni</td><td>3070</td><td class="ltr">16</td>
+    <td class="ltr">0.348</td><td class="ltr">0.022</td>
+    <td class="ltr">0.60 h</td><td class="ltr">~17 h</td>
+  </tr>
+</table>
+<div class="caption">
+  جدول ۲. زمان‌های اندازه‌گیری‌شده روی RTX 3070 با <code>bf16</code>. ستون
+  <span class="m">T<sub>micro</sub></span> measured است؛ epoch و ۲۸ epoch
+  extrapolated هستند (به‌جز ViT که epoch آن از لاگ واقعی است). زمان validation
+  لحاظ نشده است.
+</div>
+<p class="small">
+  * عدد ViT از لاگ واقعی run است: ۷٫۸ ثانیه برای هر optimizer step با
+  <code>grad_accum=32</code>، یعنی تقریباً ۰٫۲۴۴ ثانیه برای هر micro-step
+  ۳۲تایی. نسبت سرعت ViT به Mamba در هر تصویر حدود <b>۱۴۳ برابر</b> است.
+</p>
+
+<div class="pagebreak"></div>
+
+<h2>۳. مبنای ریاضی: چرا «خطی بودن» به‌تنهایی کافی نیست</h2>
+
+<h3>۳.۱ بازگشت SSM</h3>
+<p>
+  Mamba یک SSM گسسته با حالت <span class="m">h<sub>t</sub> ∈ R<sup>N</sup></span>
+  و ورودی/خروجی اسکالر برای هر کانال است. پس از گسسته‌سازی با گام
+  <span class="m">Δ<sub>t</sub></span>:
+</p>
+<div class="eq">
+  h<sub>t</sub> = <span style="text-decoration: overline">A</span><sub>t</sub> h<sub>t−1</sub> + <span style="text-decoration: overline">B</span><sub>t</sub> x<sub>t</sub>,
+  &nbsp;&nbsp; y<sub>t</sub> = C<sub>t</sub> h<sub>t</sub>,
+</div>
+<div class="eq">
+  <span style="text-decoration: overline">A</span><sub>t</sub> = exp(Δ<sub>t</sub> A),
+  &nbsp;&nbsp; <span style="text-decoration: overline">B</span><sub>t</sub> ≈ Δ<sub>t</sub> B<sub>t</sub>.
+</div>
+<p>
+  برای <span class="m">D</span> کانال و <span class="m">L</span> توکن،
+  هزینهٔ محاسباتی حداقلی اسکن:
+</p>
+<div class="eq">
+  T<sub>scan</sub> = Θ(L · D · N).
+</div>
+<p>
+  این همان «خطی بودن در L» است که مقالهٔ Mamba بر آن تأکید دارد. اما این عبارت
+  فقط <b>مرتبهٔ رشد</b> را می‌گوید، نه ضریب ثابت و نه هزینهٔ memory/launch.
+</p>
+
+<h3>۳.۲ attention در برابر SSM</h3>
+<p>
+  در یک بلوک ViT با عرض <span class="m">W</span>، هزینهٔ غالب شامل جملهٔ
+  درجه‌دوم attention و جملهٔ خطی MLP است:
+</p>
+<div class="eq">
+  T<sub>attn</sub> = Θ(L<sup>2</sup> W) + Θ(L W<sup>2</sup>).
+</div>
+<p>
+  در مسئلهٔ ما <span class="m">L = 256</span> و <span class="m">W = 256</span>؛
+  بنابراین:
+</p>
+<div class="eq">
+  L<sup>2</sup> W = 16.8 × 10<sup>6</sup>,
+  &nbsp;&nbsp; L W<sup>2</sup> = 16.8 × 10<sup>6</sup>.
+</div>
+<p>
+  یعنی در این طول، جملهٔ درجه‌دوم attention و جملهٔ خطی MLP <b>هم‌مرتبه</b>
+  هستند. برتری asymptotical Mamba زمانی ظاهر می‌شود که
+  <span class="m">L ≫ W</span> باشد؛ در <span class="m">L = 256</span> هنوز
+  در ناحیهٔ کوچک هستیم. به همین دلیل «O(L) بودن» Mamba در این مسئله به
+  «سریع‌تر بودن» ترجمه نمی‌شود.
+</p>
+
+<h2>۴. چرا implementation فعلی خطی رفتار نمی‌کند</h2>
+
+<h3>۴.۱ روش اسکن: حل مثلثی چانک‌شده</h3>
+<p>
+  در این پروژه، به‌دلیل نبود <code>mamba_ssm</code> و <code>nvcc</code>،
+  selective scan با یک حل مثلثی چانک‌شده پیاده شده است. بازگشت
+  <span class="m">h<sub>t</sub> = a<sub>t</sub> h<sub>t−1</sub> + b<sub>t</sub></span>
+  به دستگاه پایین‌مثلثی زیر تبدیل می‌شود:
+</p>
+<div class="eq">
+  h<sub>t</sub> − a<sub>t</sub> h<sub>t−1</sub> = b<sub>t</sub>,
+  &nbsp;&nbsp; a<sub>t</sub> = exp(Δ<sub>t</sub> A),
+  &nbsp;&nbsp; b<sub>t</sub> = Δ<sub>t</sub> B<sub>t</sub> x<sub>t</sub>.
+</div>
+<p>
+  برای هر chunk به طول <span class="m">C</span>، یک دستگاه
+  <span class="m">C×C</span> با <code>torch.linalg.solve_triangular</code>
+  حل می‌شود. اگر حل مثلثی عمومی را <span class="m">O(C<sup>2</sup>)</span>
+  در نظر بگیریم، هزینهٔ کل:
+</p>
+<div class="eq">
+  T<sub>tri</sub>(L; C) = (L / C) · Θ(C<sup>2</sup> · D · N)
+  = Θ(L · C · D · N).
+</div>
+<p>
+  این عبارت برای <span class="m">C</span> ثابت، در <span class="m">L</span>
+  خطی است، اما یک <b>ضریب C</b> نسبت به اسکن حداقلی
+  <span class="m">Θ(LDN)</span> دارد. اگر <span class="m">C</span> با
+  <span class="m">L</span> رشد کند (مثلاً <span class="m">C = L</span>)،
+  هزینه به <span class="m">Θ(L<sup>2</sup> D N)</span> تبدیل می‌شود.
+  در این پروژه <span class="m">C = 8</span> است؛ بنابراین هزینه از نظر
+  مجانبی خطی می‌ماند، ولی با ضریب ۸ و با memory traffic
+  <span class="m">Θ(C D N)</span> برای هر chunk.
+</p>
+<div class="note">
+  <b>تفکیک دو معنای «خطی بودن»:</b> (الف) اسکن نظری
+  <span class="m">Θ(LDN)</span> در <span class="m">L</span> خطی است؛
+  implementation با <span class="m">C</span> ثابت هم
+  <span class="m">Θ(LCDN)</span> است، یعنی هنوز در <span class="m">L</span>
+  خطی، ولی با ضریب <span class="m">C</span> و هزینهٔ ثابت launch. (ب) اگر
+  مقصود این باشد که زمان با پارامترها یا با <span class="m">Θ(LDN)</span>
+  نظری متناسب باشد، برقرار نیست. اگر <span class="m">C</span> با
+  <span class="m">L</span> رشد کند، رفتار به
+  <span class="m">Θ(L<sup>2</sup>DN)</span> می‌رسد.
+</div>
+<div class="note">
+  <b>نکتهٔ ریاضی مهم:</b> ماتریس سیستم در واقع <i>دو‌قطری</i> است، اما
+  <code>solve_triangular</code> آن را به‌صورت مثلثی عمومی حل می‌کند و
+  ساختار دو‌قطری را exploit نمی‌کند. به همین دلیل هزینهٔ عملی از
+  <span class="m">Θ(LDN)</span> فاصله می‌گیرد.
+</div>
+
+<h3>۴.۲ تعداد launchها و مدل زمان wall-clock</h3>
+<p>
+  برای هر mixer، طول ۲۵۶ به ۳۲ chunk تقسیم می‌شود. با ۱۶ لایه، ۴ بلوک و
+  دو جهت اسکن:
+</p>
+<div class="eq">
+  K = N<sub>layers</sub> · N<sub>blocks</sub> · N<sub>dirs</sub> · (L / C)
+  = 16 · 4 · 2 · (256 / 8) = 4096.
+</div>
+<p>
+  یعنی در هر forward حدود ۴۰۹۶ solve (و به‌همراه backward) داریم. یک مدل
+  سادهٔ زمان:
+</p>
+<div class="eq">
+  T<sub>wall</sub> ≈ α · K + β · F + γ · M,
+</div>
+<p>
+  که <span class="m">F</span> تعداد عملیات و <span class="m">M</span> حجم
+  حافظهٔ جابه‌جاشده است. در <span class="m">L</span> کوچک، جملهٔ
+  <span class="m">αK</span> (هزینهٔ ثابت هر launch) غالب می‌شود؛ این جمله در
+  تحلیل <span class="m">O(LDN)</span> وجود ندارد. به همین دلیل زمان
+  wall-clock یک تابع affine با عرض از مبدأ است، نه یک نسبت خطی خالص.
+</p>
+
+<h3>۴.۳ وابستگی ترتیبی، حافظه و bidirectional</h3>
+<ul>
+  <li>
+    <b>وابستگی ترتیبی:</b> <span class="m">h<sub>t</sub></span> به
+    <span class="m">h<sub>t−1</sub></span> وابسته است؛ موازی‌سازی کامل روی
+    طول دنباله ممکن نیست. attention این وابستگی را ندارد.
+  </li>
+  <li>
+    <b>memory-bound بودن:</b> نسبت arithmetic intensity در scan پایین است؛
+    به ازای هر بار خواندن/نوشتن state، محاسبهٔ کمی انجام می‌شود.
+  </li>
+  <li>
+    <b>bidirectional:</b> برای context دوطرفه، اسکن جلو و عقب انجام می‌شود؛
+    ضریب ۲ در تعداد mixer callها.
+  </li>
+  <li>
+    <b>checkpointing:</b> برای کنترل حافظه، در backward هر بلوک دوباره
+    forward می‌شود؛ این حدود ۳۰–۵۰٪ زمان اضافه می‌کند.
+  </li>
+  <li>
+    <b>micro-batch کوچک:</b> Mamba فعلی با batch=4 اجرا می‌شود، ViT با
+    batch=32؛ در batch کوچک GPU کمتر اشباع می‌شود و overhead نسبی بیشتر است.
+  </li>
+</ul>
+
+<h3>۴.۴ پارامتر کمتر، زمان بیشتر</h3>
+<p>
+  تعداد پارامترهای یک mixer Mamba تقریباً با <span class="m">W<sup>2</sup></span>
+  رشد می‌کند (projectionهای خطی)، و یک بلوک ViT هم تقریباً با
+  <span class="m">12W<sup>2</sup></span>. به‌طور تقریبی:
+</p>
+<div class="eq">
+  P<sub>Mamba</sub> ≈ 6W<sup>2</sup> + O(W),
+  &nbsp;&nbsp; P<sub>ViT</sub> ≈ 12W<sup>2</sup> + O(W).
+</div>
+<p>
+  نسبت پارامترها حدود ۰٫۵ است (۲۹٫۴M در برابر ۵۱٫۹M)، اما نسبت زمان حدود
+  ۱۴۳ است. بنابراین رابطهٔ <span class="m">T = kP</span> برقرار نیست؛ زمان
+  تابع شکل محاسبه، تعداد launch و پهنای باند حافظه است، نه تعداد پارامتر.
+</p>
+
+<h3>۴.۵ برآورد مرتبهٔ عملیات</h3>
+<p>
+  برای نشان دادن اینکه اختلاف ۱۴۳برابری از FLOPs نمی‌آید، یک برآورد
+  order-of-magnitude می‌کنیم (به ازای هر تصویر، بدون batch):
+</p>
+<table>
+  <tr>
+    <th class="r">مؤلفه</th>
+    <th>عبارت غالب</th>
+    <th>مقدار تقریبی در L=W=256</th>
+  </tr>
+  <tr>
+    <td class="r">ViT، هر بلوک</td>
+    <td class="ltr">2L²W + 12LW²</td>
+    <td class="ltr">≈ 0.235 GMAC</td>
+  </tr>
+  <tr>
+    <td class="r">ViT، ۶۴ بلوک</td>
+    <td class="ltr">64 ×</td>
+    <td class="ltr">≈ 15.0 GMAC</td>
+  </tr>
+  <tr>
+    <td class="r">Mamba، هر جهت</td>
+    <td class="ltr">6LW² + O(LW)</td>
+    <td class="ltr">≈ 0.10 GMAC</td>
+  </tr>
+  <tr>
+    <td class="r">Mamba، ۱۲۸ جهت</td>
+    <td class="ltr">128 ×</td>
+    <td class="ltr">≈ 12.9 GMAC</td>
+  </tr>
+  <tr>
+    <td class="r">Mamba، حل مثلثی اضافه</td>
+    <td class="ltr">128 × L·C·D·N</td>
+    <td class="ltr">≈ 2.1 GMAC</td>
+  </tr>
+</table>
+<div class="caption">
+  جدول ۳. برآورد MAC به ازای هر تصویر. اعداد order-of-magnitude هستند و
+  صرفاً برای مقایسهٔ مرتبه‌اند؛ جزئیات پیاده‌سازی و بهینه‌سازی‌های cuBLAS
+  لحاظ نشده است.
+</div>
+<p>
+  هر دو مدل در حدود <span class="m">10<sup>10</sup></span> MAC به ازای هر
+  تصویر هستند. پس ۱۴۳ برابر کندی از تعداد عملیات نمی‌آید؛ از
+  <b>نحوهٔ اجرا</b> می‌آید: هزاران solve کوچک، memory traffic، وابستگی
+  ترتیبی و batch کوچک.
+</p>
+
+<h2>۵. گزینه‌های عملی برای ۲۸ epoch</h2>
+<p>
+  برای مقایسه با run فعلی ViT (۲۸ epoch در ۶h22m)، دو پیکربندی سبک‌تر
+  Mamba ساخته و اندازه‌گیری شد. هر دو با batch مؤثر ۱۰۲۴ و
+  <code>bf16</code> روی RTX 3070 اجرا شده‌اند؛ زمان‌های epoch از micro-step
+  extrapolated شده‌اند.
+</p>
+<table>
+  <tr>
+    <th class="r">پیکربندی</th>
+    <th>شکل</th>
+    <th>پارامتر</th>
+    <th>T<sub>micro</sub></th>
+    <th>T<sub>epoch</sub></th>
+    <th>۲۸ epoch</th>
+  </tr>
+  <tr>
+    <td class="r"><code>28ep_fast</code></td>
+    <td class="ltr">8L, d1, w128, uni</td>
+    <td class="ltr">1,273,216</td>
+    <td class="ltr">0.348 s</td>
+    <td class="ltr">0.60 h</td>
+    <td class="ltr">~17 h</td>
+  </tr>
+  <tr>
+    <td class="r"><code>28ep_16l</code></td>
+    <td class="ltr">16L, d1, w128, uni + ckpt</td>
+    <td class="ltr">2,546,432</td>
+    <td class="ltr">0.962 s</td>
+    <td class="ltr">1.67 h</td>
+    <td class="ltr">~47 h</td>
+  </tr>
+</table>
+<div class="caption">
+  جدول ۴. گزینه‌های ۲۸ epoch. اعداد micro-step measured؛ epoch و ۲۸ epoch
+  extrapolated؛ validation لحاظ نشده است.
+</div>
+<p>
+  <b>هشدار مقایسه:</b> این دو مدل هم‌ظرفیت ViT 52M نیستند (۱٫۲۷M و ۲٫۵M در
+  برابر ۵۱٫۹M). `28ep_fast` برای بررسی رفتار Mamba در همان pipeline مناسب
+  است، اما برای ادعای «Mamba در برابر ViT» یک مقایسهٔ کنترل‌شده نیست. برای
+  مقایسهٔ منصفانه باید مدل ۲۹٫۴M را با kernel کامپایل‌شدهٔ
+  <code>mamba_ssm</code> آموزش داد.
+</p>
+
+<h2>۶. نتیجه‌گیری</h2>
+<ol>
+  <li>
+    <b>خطی بودن Mamba مجانبی است.</b> اسکن حداقلی
+    <span class="m">Θ(LDN)</span> است، اما در <span class="m">L=256</span>
+    جملهٔ attention هنوز غالب نیست و مزیت مجانبی ظاهر نمی‌شود.
+  </li>
+  <li>
+    <b>پیاده‌سازی فعلی از <span class="m">Θ(LDN)</span> فاصله دارد.</b>
+    حل مثلثی چانک‌شده <span class="m">Θ(LCDN)</span> است؛ با
+    <span class="m">C=8</span> ضریب ۸ و با <span class="m">C=L</span>
+    رفتار درجه‌دوم می‌دهد.
+  </li>
+  <li>
+    <b>هزینهٔ ثابت launchها غالب است.</b> ۴۰۹۶ solve در هر forward، به‌همراه
+    memory traffic و backward، مدل <span class="m">T=αK+βF+γM</span> را
+    تعیین می‌کند؛ این جمله‌ها در <span class="m">O(LDN)</span> پنهان‌اند.
+  </li>
+  <li>
+    <b>پارامتر کمتر به معنای زمان کمتر نیست.</b> نسبت پارامتر ۰٫۵ است،
+    نسبت زمان ۱۴۳؛ زمان تابع شکل محاسبه و کیفیت kernel است.
+  </li>
+  <li>
+    <b>راه‌حل واقعی:</b> kernel fused رسمی Mamba (یا کاهش آگاهانهٔ
+    depth/width/bidirectional و token pooling). گزینه‌های سبک فعلی
+    ۱۷ و ۴۷ ساعت برای ۲۸ epoch هستند، اما capacity کمتری دارند.
+  </li>
+</ol>
+
+<h2>منابع</h2>
+<ol class="refs">
+  <li>Kolesnikov, A., Susano Pinto, A., Tschannen, M. <i>Jet: A Modern Transformer-Based Normalizing Flow.</i> arXiv:2412.15129, 2024.</li>
+  <li>Gu, A., Dao, T. <i>Mamba: Linear-Time Sequence Modeling with Selective State Spaces.</i> arXiv:2312.00752, 2023.</li>
+  <li>PyTorch documentation, <code>torch.linalg.solve_triangular</code> (batched triangular solve).</li>
+  <li>Official Mamba implementation, <code>mamba_ssm</code> selective scan CUDA kernel (reference for the fused implementation).</li>
+</ol>
+
+<div class="footerline">
+  این گزارش فقط هزینهٔ محاسباتی را تحلیل می‌کند. کیفیت density، BPD و کیفیت
+  نمونه‌ها موضوع گزارش نیستند. همهٔ زمان‌ها با تفکیک variant، GPU، batch و
+  وضعیت measured/extrapolated گزارش شده‌اند.
+</div>
+
+<h2>پیوست A. استخراج دستگاه مثلثی</h2>
+<p>
+  برای هر کانال و هر بُعد state، بازگشت خطی زیر را برای یک chunk به طول
+  <span class="m">C</span> بنویسید:
+</p>
+<div class="eq">
+  h<sub>t</sub> = a<sub>t</sub> h<sub>t−1</sub> + b<sub>t</sub>
+</div>
+<div class="eq">
+  h<sub>0</sub> − a<sub>0</sub> h<sub>−1</sub> = b<sub>0</sub>,<br>
+  h<sub>1</sub> − a<sub>1</sub> h<sub>0</sub> = b<sub>1</sub>,<br>
+  ⋮<br>
+  h<sub>C−1</sub> − a<sub>C−1</sub> h<sub>C−2</sub> = b<sub>C−1</sub>.
+</div>
+<p>
+  با تعریف <span class="m">h<sub>−1</sub></span> به‌عنوان state حمل‌شده از
+  chunk قبلی، ماتریس ضرایب یک ماتریس واحد-پایین‌دو‌قطری است و حل آن
+  <span class="m">h</span> را می‌دهد. سپس
+  <span class="m">y<sub>t</sub> = ⟨C<sub>t</sub>, h<sub>t</sub>⟩ + D x<sub>t</sub></span>
+  محاسبه می‌شود و آخرین <span class="m">h</span> به chunk بعدی منتقل می‌شود.
+</p>
+
+<h2>پیوست B. بازتولید</h2>
+<pre>python jet_mamba_Implementation/train.py \
+  --config jet_mamba_Implementation/configs/tinyimagenet_mamba.json \
+  --device cuda:0
+
+python jet_mamba_Implementation/train.py \
+  --config jet_mamba_Implementation/configs/tinyimagenet_mamba_28ep_fast.json \
+  --device cuda:0</pre>
+<p class="small">
+  لاگ‌های مربوطه در <code>outputs/</code> و checkpointها در
+  <code>checkpoints/</code> ساخته می‌شوند. برای جزئیات پیاده‌سازی،
+  <code>mamba.py</code> و <code>why_mamba_slower_than_jet.md</code> را ببینید.
+</p>
+
+</body>
+</html>
