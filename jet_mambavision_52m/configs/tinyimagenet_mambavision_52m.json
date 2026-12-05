@@ -1,0 +1,68 @@
+{
+  "model": {
+    "patch_size": 4,
+    "patch_dim": 48,
+    "n_patches": 256,
+    "img_dims": [64, 64],
+    "coupling_layers": 16,
+    "scale_factor": 2.0,
+    "coupling_types": ["channels", "channels", "channels", "channels", "spatial"],
+    "spatial_coupling_projs": [
+      "checkerboard", "checkerboard-inv",
+      "vstripes", "vstripes-inv",
+      "hstripes", "hstripes-inv"
+    ],
+    "backbone_kwargs": {
+      "dims": [46, 71, 124, 264],
+      "stage1_blocks": 1,
+      "stage2_blocks": 3,
+      "stage3_mv": 1,
+      "stage3_sa": 1,
+      "stage4_mv": 1,
+      "stage4_sa": 1,
+      "d_state": 16,
+      "conv_kernel": 3,
+      "mlp_ratio": 4.0,
+      "heads_stage3": 4,
+      "heads_stage4": 8,
+      "pos_emb": true,
+      "norm_type": "bn"
+    }
+  },
+  "data": {
+    "root": "datasets/tiny-imagenet-200",
+    "split": "train",
+    "val_split": "val",
+    "image_size": 64,
+    "batch_size": 64,
+    "grad_accum": 16,
+    "num_workers": 8,
+    "pin_memory": true,
+    "max_train_images": null,
+    "max_val_images": null
+  },
+  "train": {
+    "epochs": 28,
+    "lr": 0.0003,
+    "betas": [0.9, 0.95],
+    "weight_decay": 0.00001,
+    "grad_clip": 1.0,
+    "warmup_percent": 0.1,
+    "amp": true,
+    "seed": 0,
+    "ckpt_every_steps": 500,
+    "ckpt_every_epochs": 7,
+    "eval_max_images": 10000,
+    "eval_batch_size": 64,
+    "eval_seed": 1234,
+    "sample_every_epochs": 7,
+    "sample_count": 16,
+    "sample_seed": 0,
+    "output_dir": "outputs/jet_mambavision_52m",
+    "checkpoint_dir": "checkpoints/jet_mambavision_52m",
+    "resume": "auto"
+  },
+  "loss": {
+    "dequant_scale": 127.5
+  }
+}

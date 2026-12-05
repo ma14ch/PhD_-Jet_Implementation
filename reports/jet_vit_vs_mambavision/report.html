@@ -1,0 +1,368 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<title>مقایسهٔ JET-ViT 52M و JET-MambaVision 46.5M روی Tiny-ImageNet</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: #fff; color: #1b1b1b;
+    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "DejaVu Sans", sans-serif;
+    font-size: 10.5pt; line-height: 1.88; direction: rtl;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  p { margin: 0 0 7px 0; text-align: justify; }
+  h1, h2, h3 { color: #12395c; line-height: 1.45; margin: 0; page-break-after: avoid; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 14.5pt; margin: 18px 0 7px 0; border-bottom: 1.5px solid #c9d8e6; padding-bottom: 3px; }
+  h3 { font-size: 11.7pt; margin: 12px 0 4px 0; }
+  .kicker { color: #5b738a; font-size: 9.4pt; letter-spacing: .4px; margin-bottom: 5px; }
+  .titleblock { border-top: 6px solid #12395c; padding-top: 13px; margin-bottom: 14px; }
+  .subtitle { color: #3b556d; font-size: 12.2pt; margin-top: 7px; }
+  .meta { color: #5b738a; font-size: 9.3pt; margin-top: 12px; line-height: 1.8; }
+  .abstract { background: #f2f6fa; border-right: 4px solid #12395c; padding: 10px 13px; margin: 12px 0 16px 0; font-size: 10.1pt; }
+  .abstract b { color: #12395c; }
+  .note { background: #fff8e6; border: 1px solid #e8d39a; padding: 8px 11px; margin: 10px 0; font-size: 9.7pt; page-break-inside: avoid; }
+  .eq { direction: ltr; text-align: center; font-family: "DejaVu Serif", serif; font-size: 10.6pt; margin: 7px 0 9px 0; page-break-inside: avoid; }
+  .m { direction: ltr; unicode-bidi: isolate; font-family: "DejaVu Serif", serif; white-space: nowrap; }
+  code { direction: ltr; unicode-bidi: embed; font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #f4f4f4; padding: 0 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 10px 0; font-size: 8.8pt; line-height: 1.55; page-break-inside: avoid; }
+  th { background: #e8f0f7; color: #12395c; border: 1px solid #b9c9d8; padding: 4px 5px; text-align: center; }
+  td { border: 1px solid #cfd9e2; padding: 4px 5px; text-align: center; vertical-align: middle; }
+  td.r, th.r { text-align: right; }
+  td.ltr, th.ltr { direction: ltr; unicode-bidi: embed; text-align: center; }
+  .caption { color: #4d647a; font-size: 8.8pt; text-align: right; margin: -5px 0 11px 0; }
+  .small { font-size: 9.1pt; }
+  .pagebreak { page-break-before: always; }
+  ul, ol { margin: 3px 0 8px 22px; padding: 0; }
+  li { margin: 0 0 3px 0; text-align: justify; }
+  .refs { font-size: 9.1pt; }
+  .refs li { margin-bottom: 5px; direction: ltr; text-align: left; }
+  .figrow { display: flex; gap: 10px; align-items: flex-start; page-break-inside: avoid; }
+  .fig { flex: 1; text-align: center; }
+  .fig img { width: 100%; max-width: 100%; border: 1px solid #d6dee6; }
+  .figcap { color: #4d647a; font-size: 8.6pt; margin-top: 4px; }
+  .footerline { border-top: 1px solid #d6dee6; margin-top: 14px; padding-top: 5px; color: #6a7d8f; font-size: 8.4pt; }
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <div class="kicker">گزارش فنی-آکادمیک · مقایسهٔ معماری و دقت چگالی</div>
+  <h1>مقایسهٔ JET-ViT 52M و JET-MambaVision 46.5M</h1>
+  <div class="subtitle">مقایسهٔ BPD، هزینهٔ محاسباتی، و نمونه‌های تولیدی روی Tiny-ImageNet در ۲۸ epoch</div>
+  <div class="meta">
+    نسخهٔ ۱٫۰ · ۴ دسامبر ۲۰۲۶<br>
+    داده‌ها: اجراهای واقعی روی RTX 3070 (CUDA device 0)<br>
+    مدل‌ها: <code>jet_tinyimagenet_52m/</code> و <code>jet_mambavision_fast/</code>
+  </div>
+</div>
+
+<div class="abstract">
+  <b>چکیده.</b>
+  دو flow از خانوادهٔ JET روی Tiny-ImageNet و با ۲۸ epoch آموزش داده شدند: یکی با
+  couplingهای ViT (۵۱٬۹۰۱٬۱۸۴ پارامتر) و دیگری با backbone سلسله‌مراتبی
+  MambaVision (۴۶٬۴۹۷٬۵۳۶ پارامتر). مدل ViT به
+  <span class="m">val BPD = 3.9955</span> رسید و مدل MambaVision به
+  <span class="m">4.6625</span>؛ یعنی ViT حدود <b>۰٫۶۶۷ BPD</b> بهتر است
+  (۱۶٫۷٪ نسبی). در عوض MambaVision کل ۲۸ epoch را در
+  <b>۲ ساعت و ۳۸ دقیقه</b> طی کرد، در برابر <b>۶ ساعت و ۲۲ دقیقه</b> برای ViT
+  (≈<b>۲٫۴۲ برابر</b> سریع‌تر) و ۱۰٫۴٪ پارامتر کمتر دارد. یک نکتهٔ روش‌شناختی
+  مهم: اجرای ViT در epoch 28 از یک schedule ۲۰۰-epochه متوقف شده و
+  نرخ یادگیری آن هنوز نزدیک مقدار اولیه است، در حالی که MambaVision
+  schedule ۲۸-epoch خود را کامل کرده و به <span class="m">lr = 0</span> رسیده است.
+  بنابراین مقایسه «۲۸ epoch مساوی» است، نه «schedule مساوی»؛ برتری ViT
+  احتمالاً دست‌کم‌گرفته‌شده است. نمونه‌های نهایی هر دو مدل نیز ارائه می‌شوند،
+  اما هیچ‌کدام کیفیت شیءگونه ندارند و بدون FID/IS نباید مبنای رتبه‌بندی قرار گیرند.
+</div>
+
+<h2>۱. مقدمه</h2>
+<p>
+  JET یک normalizing flow مبتنی بر پچ است که تصویر را به
+  <span class="m">K = 256</span> توکن ۴۸بُعدی تبدیل می‌کند و با
+  <span class="m">N</span> لایهٔ coupling affine، چگالی آن را مدل می‌کند.
+  در نسخهٔ مرجع، شبکهٔ داخل هر coupling یک ViT است؛ در نسخهٔ اخیر، این شبکه با
+  یک backbone سلسله‌مراتبی از خانوادهٔ MambaVision جایگزین شده است.
+  پرسش این گزارش ساده است: <b>این جایگزینی چه تأثیری بر دقت چگالی، زمان آموزش،
+  و نمونه‌های تولیدی دارد؟</b>
+</p>
+<p>
+  هر دو اجرا روی یک کارت، یک دیتاست، یک batch مؤثر، و یک تعداد epoch انجام
+  شده‌اند. بنابراین مقایسه از نظر داده و تعداد step متعادل است؛ اما از نظر
+  schedule نرخ یادگیری متعادل نیست (بخش ۲٫۴). این گزارش این عدم‌تطابق را
+  پنهان نمی‌کند، چون بر تفسیر نتیجه اثر مستقیم دارد.
+</p>
+
+<h2>۲. روش</h2>
+
+<h3>۲٫۱ تابع هدف و BPD</h3>
+<p>
+  برای تصویر <span class="m">x</span>، flow مقدار latent
+  <span class="m">z = g(x)</span> و لگاریتم دترمینان ژاکوبین را برمی‌گرداند.
+  با prior استاندارد <span class="m">p<sub>N</sub> = N(0, I)</span>:
+</p>
+<div class="eq">
+  −log p(x) = ½ Σ<sub>i</sub> (z<sub>i</sub><sup>2</sup> + log 2π) − log |det ∂g/∂x<sup>T</sup>|.
+</div>
+<p>
+  هر دو مدل از dequantization یکسان <span class="m">U(0, 1/127.5)</span> و
+  تصحیح <span class="m">log(127.5)</span> به ازای هر عنصر استفاده می‌کنند؛
+  بنابراین BPDها با هم قابل مقایسه‌اند. مدل آموزش‌ندیده به‌خاطر
+  zero-init در projection نهایی، دقیقاً identity است و BPD آن حدود ۸٫۵۶ است.
+</p>
+
+<h3>۲٫۲ معماری‌ها</h3>
+<p>
+  <b>JET-ViT 52M.</b> ۱۶ لایهٔ coupling؛ در هر coupling یک ViT با عمق ۴،
+  عرض ۲۵۶ و ۴ head. attention روی ۲۵۶ توکن کامل اجرا می‌شود. مجموع
+  <span class="m">51,901,184</span> پارامتر.
+</p>
+<p>
+  <b>JET-MambaVision 46.5M.</b> ۱۶ لایهٔ coupling؛ در هر coupling یک
+  backbone سلسله‌مراتبی:
+  ۱۶×۱۶ CNN → ۸×۸ CNN → ۴×۴ (MambaVision + attention) →
+  ۲×۲ (MambaVision + attention)، سپس decoder با skip به ۱۶×۱۶.
+  Mamba/attention فقط روی ۱۶ و ۴ توکن اجرا می‌شوند؛ رزولوشن‌های بالا با
+  کانولوشن ۳×۳ پردازش می‌شوند. مجموع
+  <span class="m">46,497,536</span> پارامتر.
+</p>
+
+<h3>۲٫۳ پروتکل آموزش</h3>
+<table>
+  <tr><th class="r">مشخصه</th><th>JET-ViT 52M</th><th>JET-MambaVision 46.5M</th></tr>
+  <tr><td class="r">دیتاست</td><td colspan="2">Tiny-ImageNet، ۱۰۰٬۰۰۰ train / ۱۰٬۰۰۰ val، ۶۴×۶۴، بدون augmentation</td></tr>
+  <tr><td class="r">پارامترها</td><td class="ltr">51,901,184</td><td class="ltr">46,497,536</td></tr>
+  <tr><td class="r">batch مؤثر</td><td class="ltr">32 × 32 = 1024</td><td class="ltr">64 × 16 = 1024</td></tr>
+  <tr><td class="r">epochs اجراشده</td><td class="ltr">28</td><td class="ltr">28</td></tr>
+  <tr><td class="r">schedule</td><td class="ltr">200-epoch cosine، در 28 متوقف شد</td><td class="ltr">28-epoch cosine، کامل شد</td></tr>
+  <tr><td class="r">lr در epoch 28</td><td class="ltr">2.985 × 10<sup>−4</sup></td><td class="ltr">0</td></tr>
+  <tr><td class="r">بهینه‌ساز</td><td colspan="2">AdamW، lr=3e-4، wd=1e-5، β₂=0.95، grad clip=1.0</td></tr>
+  <tr><td class="r">دقت</td><td colspan="2">bf16 autocast؛ اسکن selective در fp32</td></tr>
+  <tr><td class="r">GPU</td><td colspan="2">RTX 3070، CUDA device 0</td></tr>
+</table>
+<div class="caption">جدول ۱. پیکربندی و پروتکل دو اجرا.</div>
+
+<h3>۲٫۴ نکتهٔ روش‌شناختی: schedule مساوی نیست</h3>
+<div class="note">
+  اجرای ViT با <code>epochs=200</code> تنظیم شده بود و در epoch 28 متوقف شد؛
+  بنابراین cosine آن هنوز به پایان نرسیده و <span class="m">lr ≈ 2.985×10<sup>−4</sup></span>
+  است. اجرای MambaVision با <code>epochs=28</code> تنظیم شده بود و در epoch 28
+  به <span class="m">lr = 0</span> رسید. پس مقایسه از نظر «تعداد epoch و step»
+  متعادل است، ولی از نظر «بودجهٔ کامل schedule» به نفع MambaVision است.
+  اگر ViT تا پایان schedule خود ادامه می‌داد، BPD آن احتمالاً بهتر می‌شد؛
+  بنابراین فاصلهٔ ۰٫۶۶۷ BPD را باید دست‌کم‌گرفته‌شده در نظر گرفت.
+</div>
+
+<h2>۳. نتایج</h2>
+
+<h3>۳٫۱ مقایسهٔ نهایی در epoch 28</h3>
+<table>
+  <tr><th class="r">معیار</th><th>JET-ViT 52M</th><th>JET-MambaVision 46.5M</th><th class="r">تفاوت</th></tr>
+  <tr><td class="r">پارامترها</td><td class="ltr">51,901,184</td><td class="ltr">46,497,536</td><td class="ltr">−10.4%</td></tr>
+  <tr><td class="r">بهترین val BPD</td><td class="ltr">3.9955 (ep28)</td><td class="ltr">4.6625 (ep28)</td><td class="ltr">+0.6671</td></tr>
+  <tr><td class="r">val BPD نهایی</td><td class="ltr">3.9955</td><td class="ltr">4.6625</td><td class="ltr">+0.6671 (16.7%)</td></tr>
+  <tr><td class="r">train BPD نهایی</td><td class="ltr">4.0139</td><td class="ltr">4.7365</td><td class="ltr">+0.7225</td></tr>
+  <tr><td class="r">زمان آموزش هر epoch</td><td class="ltr">768.2 s (12.80 min)</td><td class="ltr">326.7 s (5.45 min)</td><td class="ltr">2.35× سریع‌تر</td></tr>
+  <tr><td class="r">کل ۲۸ epoch (شامل eval)</td><td class="ltr">6 h 22 m</td><td class="ltr">2 h 38 m</td><td class="ltr">2.42× سریع‌تر</td></tr>
+  <tr><td class="r">std(z) validation</td><td class="ltr">0.972</td><td class="ltr">0.895</td><td class="ltr">−0.077</td></tr>
+  <tr><td class="r">E[z²] validation</td><td class="ltr">0.945</td><td class="ltr">0.801</td><td class="ltr">−0.144</td></tr>
+  <tr><td class="r">logdet (BPD units)</td><td class="ltr">5.006</td><td class="ltr">4.235</td><td class="ltr">−0.771</td></tr>
+  <tr><td class="r">reconstruction MSE</td><td class="ltr">3.23 × 10<sup>−6</sup></td><td class="ltr">8.64 × 10<sup>−6</sup></td><td class="ltr">—</td></tr>
+  <tr><td class="r">checkpoint</td><td class="ltr">596 MB</td><td class="ltr">536 MB</td><td class="ltr">−60 MB</td></tr>
+  <tr><td class="r">peak GPU memory (log)</td><td class="ltr">≈5.65 GiB</td><td class="ltr">≈1.84 GiB</td><td class="ltr">—</td></tr>
+</table>
+<div class="caption">
+  جدول ۲. نتایج نهایی. زمان‌ها از لاگ واقعی همان اجراها هستند؛ «زمان آموزش هر epoch»
+  بدون validation و «کل ۲۸ epoch» شامل validation است. peak memory از فیلد
+  <code>gpu</code> در <code>train.log</code> گرفته شده است.
+</div>
+
+<h3>۳٫۲ منحنی یادگیری</h3>
+<div class="fig">
+  <img src="assets/curves_clean.png" alt="BPD curves">
+  <div class="figcap">
+    شکل ۱. BPD validation (چپ) و training (راست) در ۲۸ epoch. هر دو مدل با
+    batch مؤثر ۱۰۲۴ و seed=0 آموزش دیده‌اند؛ اما schedule آن‌ها یکی نیست
+    (بخش ۲٫۴). اعداد انتهای منحنی، BPD نهایی همان epoch 28 هستند.
+  </div>
+</div>
+<p>
+  ViT از epoch ۳ به بعد فاصلهٔ خود را حفظ می‌کند و در پایان ۰٫۶۶۷ BPD بهتر است.
+  MambaVision در epochهای ابتدایی کندتر یاد می‌گیرد (ep7: 5.468 در برابر 4.685)
+  و سپس به یک فلات نسبتاً زودهنگام در حدود ۴٫۶۶ می‌رسد. این فلات با
+  <span class="m">lr → 0</span> در schedule ۲۸-epoch هم‌خوان است.
+</p>
+
+<h3>۳٫۳ تشخیص latent</h3>
+<p>
+  هر دو مدل latent را به سمت توزیع فشرده‌تر از prior می‌برند، ولی شدت آن فرق دارد:
+  <span class="m">std(z)</span> برای ViT حدود ۰٫۹۷۲ و برای MambaVision حدود
+  ۰٫۸۹۵ است؛ <span class="m">E[z²]</span> نیز ۰٫۹۴۵ در برابر ۰٫۸۰۱ است.
+  logdet کمتر MambaVision (۴٫۲۳۵ در برابر ۵٫۰۰۶) نشان می‌دهد تبدیل آن
+  حجم کمتری از فضا را جابه‌جا می‌کند. این اعداد یک توضیح ممکن برای
+  نمونه‌های نرم‌تر MambaVision هستند، اما به‌تنهایی کیفیت تولید را ثابت نمی‌کنند.
+</p>
+
+<h3>۳٫۴ نمونه‌های تولیدی</h3>
+<p>
+  نمونه‌ها با <span class="m">z ~ N(0, I)</span>، ۱۶ نمونه، و seed=0 برای هر دو
+  مدل تولید شده‌اند. گرید چپ از checkpoint نهایی ViT در epoch 28 و گرید راست
+  از checkpoint نهایی MambaVision در epoch 28 است.
+</p>
+<div class="figrow">
+  <div class="fig">
+    <img src="assets/samples_vit_ep28.png" alt="ViT samples">
+    <div class="figcap">JET-ViT 52M — epoch 28، ۱۶ نمونه</div>
+  </div>
+  <div class="fig">
+    <img src="assets/samples_mv_ep28.png" alt="MambaVision samples">
+    <div class="figcap">JET-MambaVision 46.5M — epoch 28، ۱۶ نمونه</div>
+  </div>
+</div>
+<div class="caption">
+  شکل ۲. نمونه‌های نهایی هر دو مدل با seed یکسان. هیچ‌کدام شیء قابل‌تشخیص
+  تولید نکرده‌اند: گرید ViT بافت فرکانس‌بالا/نویزی دارد و گرید MambaVision
+  لکه‌های رنگی نرم‌تر. این تفاوت ظاهری به‌تنهایی معیار کیفیت نیست.
+</div>
+<p>
+  <b>تفسیر محتاطانه.</b> هر دو گرید در ۲۸ epoch کیفیت پایینی دارند و
+  نمونه‌ها را نمی‌توان مبنای رتبه‌بندی معماری قرار داد. ViT با اینکه BPD
+  بهتری دارد، نمونه‌هایش شبیه نویز فرکانس‌بالاست؛ MambaVision نمونه‌های
+  نرم‌تر و رنگ‌همگن‌تری دارد، اما این نرمی می‌تواند نتیجهٔ latent فشرده‌تر
+  (<span class="m">E[z²] = 0.801</span>) باشد، نه تولید معنایی بهتر.
+  هیچ FID/IS/CLIP score محاسبه نشده است. همچنین flow تضمین نمی‌کند که
+  marginal latent دقیقاً <span class="m">N(0, I)</span> باشد؛ نمونه‌گیری از
+  prior استاندارد می‌تواند خارج از manifold آموزش بیفتد. بنابراین این
+  گریدها فقط «نمونه‌های کیفی» هستند، نه شاهد عددی برتری.
+</p>
+<p class="small">
+  برای مرجع، بازسازی‌های validation تقریباً کامل‌اند
+  (<span class="m">MSE ≈ 3.2×10<sup>−6</sup></span> برای ViT و
+  <span class="m">8.6×10<sup>−6</sup></span> برای MambaVision)؛ اما بازسازی
+  خوب فقط وارون‌پذیری را نشان می‌دهد و معیار کیفیت نمونه‌گیری نیست.
+</p>
+
+<h3>۳٫۵ هزینهٔ محاسباتی</h3>
+<table>
+  <tr><th class="r">معیار</th><th>JET-ViT 52M</th><th>JET-MambaVision 46.5M</th></tr>
+  <tr><td class="r">زمان هر epoch (train)</td><td class="ltr">12.80 min</td><td class="ltr">5.45 min</td></tr>
+  <tr><td class="r">کل ۲۸ epoch (شامل eval)</td><td class="ltr">6 h 22 m</td><td class="ltr">2 h 38 m</td></tr>
+  <tr><td class="r">سرعت نسبی</td><td class="ltr">1.00×</td><td class="ltr">2.42×</td></tr>
+  <tr><td class="r">پارامتر</td><td class="ltr">51.90 M</td><td class="ltr">46.50 M</td></tr>
+  <tr><td class="r">checkpoint</td><td class="ltr">596 MB</td><td class="ltr">536 MB</td></tr>
+</table>
+<div class="caption">جدول ۳. هزینهٔ محاسباتی. اعداد از لاگ‌های واقعی همان اجراها هستند.</div>
+
+<h2>۴. بحث</h2>
+<p>
+  <b>دقت در برابر سرعت.</b> در ۲۸ epoch، ViT با اختلاف ۰٫۶۶۷ BPD بهتر است،
+  در حالی که MambaVision ۲٫۴۲ برابر سریع‌تر و ۱۰٫۴٪ کوچک‌تر است. این یک
+  trade-off واقعی است، نه یک برندهٔ مطلق: اگر معیار «BPD در زمان کم» باشد،
+  MambaVision در این بودجه جذاب است؛ اگر معیار «بهترین چگالی» باشد، ViT
+  جلوتر است.
+</p>
+<p>
+  <b>schedule.</b> بزرگ‌ترین محدودیت مقایسه این است که ViT در میانهٔ یک
+  schedule ۲۰۰-epoch متوقف شده و lr آن هنوز نزدیک ۳e-4 است، در حالی که
+  MambaVision schedule ۲۸-epoch را کامل کرده و lr آن صفر شده است. بنابراین
+  برتری ViT را نمی‌توان به «بهتر بودن ذاتی ViT» نسبت داد؛ حتی با این
+  عدم‌تطابق، ViT بهتر است، که ادعای MambaVision را سخت‌تر می‌کند.
+</p>
+<p>
+  <b>معماری.</b> سرعت MambaVision عمدتاً از سلسله‌مراتب می‌آید، نه از
+  «Mamba بودن» به‌تنهایی: Mamba/attention فقط روی ۱۶ و ۴ توکن اجرا می‌شوند
+  و بار اصلی رزولوشن بالا روی CNNهای ۳×۳ است. این همان درس
+  MambaVision است: در تصویر، ترتیب و مقیاس مهم‌تر از جایگزینی صرف
+  attention با SSM است.
+</p>
+<p>
+  <b>نمونه‌ها.</b> هر دو مدل در ۲۸ epoch نمونه‌های ضعیفی دارند. ViT نویز
+  فرکانس‌بالا و MambaVision لکه‌های نرم تولید می‌کند. بدون FID/IS و
+  بدون بررسی manifold latent، نمی‌توان از این گریدها نتیجهٔ معماری گرفت.
+  این گزارش عمداً نمونه‌ها را نشان می‌دهد، ولی آن‌ها را معیار رتبه‌بندی
+  نمی‌کند.
+</p>
+
+<h2>۵. محدودیت‌ها</h2>
+<ul>
+  <li>یک seed، یک دیتاست (Tiny-ImageNet)، و فقط ۲۸ epoch.</li>
+  <li>عدم تطابق schedule: ViT در epoch 28 از ۲۰۰، MambaVision در 28 از 28.</li>
+  <li>MambaVision یک adaptation سلسله‌مراتبی U-Net برای per-patch output است، نه classifier دقیق مقاله.</li>
+  <li>هیچ FID/IS/CLIP یا ارزیابی downstream انجام نشده است.</li>
+  <li>نمونه‌گیری از <span class="m">N(0, I)</span> ممکن است به‌خاطر عدم‌تطابق marginal latent با prior، خارج از manifold باشد.</li>
+  <li>BPD مطلق Tiny-ImageNet با اعداد ImageNet-1k مقاله قابل مقایسهٔ مستقیم نیست.</li>
+</ul>
+
+<h2>۶. نتیجه‌گیری</h2>
+<ol>
+  <li>در ۲۸ epoch، <b>JET-ViT 52M</b> با <b>3.9955 BPD</b> از
+      <b>JET-MambaVision 46.5M</b> با <b>4.6625 BPD</b> بهتر است
+      (اختلاف ۰٫۶۶۷ BPD، ۱۶٫۷٪).</li>
+  <li><b>MambaVision</b> همان ۲۸ epoch را در <b>۲h38m</b> تمام می‌کند،
+      در برابر <b>۶h22m</b> برای ViT؛ یعنی <b>۲٫۴۲ برابر سریع‌تر</b> و با
+      ۱۰٫۴٪ پارامتر کمتر.</li>
+  <li>این مقایسه از نظر schedule متعادل نیست: ViT در میانهٔ schedule
+      ۲۰۰-epoch متوقف شده و MambaVision schedule خود را کامل کرده است.
+      بنابراین برتری ViT را باید دست‌کم‌گرفته‌شده دانست.</li>
+  <li>نمونه‌های هر دو مدل در ۲۸ epoch ضعیف‌اند؛ ViT نویزی و MambaVision
+      نرم‌تر است، اما بدون FID/IS نمی‌توان از آن‌ها نتیجهٔ کیفیت گرفت.</li>
+  <li>برای ادعای علمی دربارهٔ معماری، اجرای schedule-matched (هر دو ۲۸
+      epoch با cosine کامل) و ترجیحاً ۲۰۰ epoch، چند seed، و FID/IS لازم است.</li>
+</ol>
+
+<h2>منابع</h2>
+<ol class="refs">
+  <li>Kolesnikov, A., Susano Pinto, A., Tschannen, M. <i>Jet: A Modern Transformer-Based Normalizing Flow.</i> arXiv:2412.15129, 2024.</li>
+  <li>Hatamizadeh, A., Kautz, J. <i>MambaVision: A Hybrid Mamba-Transformer Vision Backbone.</i> arXiv:2407.08083, 2024.</li>
+  <li>Gu, A., Dao, T. <i>Mamba: Linear-Time Sequence Modeling with Selective State Spaces.</i> arXiv:2312.00752, 2023.</li>
+  <li>Loshchilov, I., Hutter, F. <i>Decoupled Weight Decay Regularization.</i> ICLR 2019.</li>
+  <li>Tiny-ImageNet, Stanford CS231N course dataset.</li>
+</ol>
+
+<div class="footerline">
+  این گزارش فقط نتایج اجراهای موجود در <code>outputs/</code> را گزارش می‌کند.
+  هیچ عددی بازتولید یا حدس زده نشده است؛ زمان‌ها و BPDها از
+  <code>history.json</code> و <code>train.log</code> همان runها استخراج شده‌اند.
+</div>
+
+<h2>پیوست A. اعداد epochهای میانی</h2>
+<table>
+  <tr><th>Epoch</th><th>ViT val BPD</th><th>MV val BPD</th><th>ViT train BPD</th><th>MV train BPD</th></tr>
+  <tr><td class="ltr">1</td><td class="ltr">7.6641</td><td class="ltr">7.8078</td><td class="ltr">8.2686</td><td class="ltr">8.3383</td></tr>
+  <tr><td class="ltr">7</td><td class="ltr">4.6853</td><td class="ltr">5.4683</td><td class="ltr">4.7051</td><td class="ltr">5.6297</td></tr>
+  <tr><td class="ltr">14</td><td class="ltr">4.3920</td><td class="ltr">4.9354</td><td class="ltr">4.3995</td><td class="ltr">5.0383</td></tr>
+  <tr><td class="ltr">21</td><td class="ltr">4.2191</td><td class="ltr">4.7134</td><td class="ltr">4.2069</td><td class="ltr">4.8062</td></tr>
+  <tr><td class="ltr">25</td><td class="ltr">4.0844</td><td class="ltr">4.6796</td><td class="ltr">4.0903</td><td class="ltr">4.7451</td></tr>
+  <tr><td class="ltr">28</td><td class="ltr">3.9955</td><td class="ltr">4.6625</td><td class="ltr">4.0139</td><td class="ltr">4.7365</td></tr>
+</table>
+<div class="caption">جدول A.1. مسیر BPD در epochهای منتخب.</div>
+
+<h2>پیوست B. بازتولید</h2>
+<pre style="direction:ltr;text-align:left;font-family:'DejaVu Sans Mono',monospace;font-size:8.2pt;background:#f6f7f9;border:1px solid #dde3e9;padding:7px 9px;white-space:pre-wrap;line-height:1.55;">
+# ViT 52M (28/200 schedule, stopped at 28)
+python jet_tinyimagenet_52m/train.py \
+  --config jet_tinyimagenet_52m/configs/tinyimagenet_52m.json \
+  --device cuda:1
+
+# MambaVision 46.5M (28/28 schedule)
+python jet_mambavision_fast/train.py \
+  --config jet_mambavision_fast/configs/tinyimagenet_mambavision.json \
+  --device cuda:0
+
+# samples used in Figure 2
+python jet_tinyimagenet_52m/sample.py \
+  --checkpoint checkpoints/jet_tinyimagenet_52m/best.pt \
+  --count 16 --seed 0 \
+  --output reports/jet_vit_vs_mambavision/assets/samples_vit_ep28.png \
+  --device cuda:1
+</pre>
+<p class="small">
+  لاگ‌ها: <code>outputs/jet_tinyimagenet_52m/</code> و
+  <code>outputs/jet_mambavision_fast/</code>؛ checkpointها:
+  <code>checkpoints/jet_tinyimagenet_52m/best.pt</code> و
+  <code>checkpoints/jet_mambavision_fast/best.pt</code>.
+</p>
+
+</body>
+</html>

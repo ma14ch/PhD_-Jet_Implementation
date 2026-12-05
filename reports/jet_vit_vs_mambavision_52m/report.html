@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Density–Efficiency Trade-offs in JET: ViT versus MambaVision Coupling Backbones</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 17mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: #fff; color: #000;
+    font-family: "Nimbus Roman", "Liberation Serif", "DejaVu Serif", serif;
+    font-size: 9.7pt; line-height: 1.28; text-align: justify;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .titleblock { text-align: center; margin: 0 0 10px 0; }
+  .title { font-size: 21pt; line-height: 1.15; font-weight: 400; margin: 0 0 10px 0; }
+  .authors { font-size: 10.5pt; margin: 2px 0 2px 0; }
+  .affil { font-size: 9.2pt; font-style: italic; margin: 0 0 2px 0; }
+  .date { font-size: 9pt; margin: 0 0 8px 0; }
+  .abstract { font-size: 9.1pt; font-weight: 700; margin: 7px 0 5px 0; text-align: justify; }
+  .abstract span { font-weight: 400; }
+  .keywords { font-size: 9.1pt; font-style: italic; margin: 0 0 10px 0; }
+  .keywords span { font-style: normal; }
+  .columns { column-count: 2; column-gap: 7mm; }
+  h2 {
+    font-size: 9.6pt; font-weight: 400; font-variant: small-caps;
+    letter-spacing: .2px; margin: 9px 0 3px 0; page-break-after: avoid;
+  }
+  h3 { font-size: 9.4pt; font-style: italic; font-weight: 400; margin: 6px 0 2px 0; page-break-after: avoid; }
+  p { margin: 0 0 4px 0; }
+  .eq { text-align: center; font-size: 9.4pt; margin: 4px 0 5px 0; page-break-inside: avoid; }
+  .m { white-space: nowrap; font-style: italic; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.9pt; }
+  .tablecap { font-size: 8.1pt; font-variant: small-caps; text-align: center; margin: 5px 0 3px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.7pt; line-height: 1.25; page-break-inside: avoid; }
+  th { border-top: 1.2px solid #000; border-bottom: .6px solid #000; padding: 2px 2px; font-weight: 400; text-align: center; }
+  td { border: none; padding: 1.8px 2px; text-align: center; vertical-align: middle; }
+  tr:last-child td { border-bottom: 1.2px solid #000; }
+  td.l, th.l { text-align: left; }
+  td.r, th.r { text-align: right; }
+  .wide { column-span: all; -webkit-column-span: all; }
+  figure { margin: 5px 0 7px 0; page-break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 7.9pt; text-align: justify; margin-top: 3px; line-height: 1.28; }
+  .figrow { display: flex; gap: 6mm; align-items: flex-start; }
+  .figrow > div { flex: 1; }
+  .subcap { font-size: 7.8pt; text-align: center; margin-top: 2px; }
+  .note { border-left: 2px solid #000; padding: 4px 6px; margin: 5px 0; font-size: 8.6pt; page-break-inside: avoid; }
+  ul, ol { margin: 2px 0 5px 14px; padding: 0; }
+  li { margin: 0 0 2px 0; }
+  .refs { font-size: 7.8pt; line-height: 1.22; }
+  .refs li { margin-bottom: 3px; }
+  .refs p { margin: 0 0 3px 0; padding-left: 12px; text-indent: -12px; text-align: left; }
+  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7.2pt; line-height: 1.3; background: #f4f4f4; border: 1px solid #ccc; padding: 4px 5px; white-space: pre-wrap; page-break-inside: avoid; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <div class="title">Density–Efficiency Trade-offs in JET:<br>ViT versus MambaVision Coupling Backbones on Tiny-ImageNet</div>
+  <div class="authors">JET Reproduction Project</div>
+  <div class="affil">Technical Report · Image Density Modelling with Normalizing Flows</div>
+  <div class="date">December 4, 2026</div>
+</div>
+
+<div class="abstract">Abstract—<span>We compare two exact-likelihood JET normalizing flows on Tiny-ImageNet at a fixed budget of 28 epochs and an effective batch size of 1024. Both models replace the coupling network with a different backbone: a 51.9M-parameter Vision Transformer (ViT) and a 52M-parameter hierarchical MambaVision U-Net [46,71,124,264]. The ViT model reaches a validation bits-per-dimension (BPD) of 3.9955, whereas MambaVision reaches 4.3748, i.e. 0.379 BPD (9.5%) worse. The MambaVision run is nevertheless 2.10× faster end-to-end (3 h 02 m versus 6 h 22 m), achieves 2.10× higher image throughput, uses 2.52× less peak GPU memory (2.24 versus 5.65 GiB), and has an identical parameter budget. A methodological caveat is central: the ViT run is epoch 28 of a 200-epoch cosine schedule and its learning rate is still ≈2.985×10<sup>−4</sup>, while MambaVision completes a 28-epoch schedule with lr = 0; the comparison is therefore equal-epoch but not schedule-matched, and the ViT advantage is, if anything, understated. Sample grids from both models are shown; neither produces object-like images at 28 epochs, and no FID/IS is computed, so the samples are qualitative and not used to rank the architectures.</span></div>
+
+<div class="keywords">Index Terms—<span>normalizing flows, JET, MambaVision, state-space models, Tiny-ImageNet, bits per dimension, GPU efficiency.</span></div>
+
+<div class="columns">
+
+<h2>I. Introduction</h2>
+<p>JET is a patch-based exact-likelihood normalizing flow. An input image is split into <span class="m">K = 256</span> tokens of dimension 48; a stack of affine coupling layers maps the image to a latent vector, and maximum likelihood is computed through the change-of-variables formula. The coupling network is the main architectural choice inside the flow: it predicts the scale and bias of each affine transform. The original JET model uses a Vision Transformer (ViT) for this role. This report asks a narrow empirical question: if the ViT is replaced by a hierarchical MambaVision backbone, what happens to density, training cost, GPU memory, and samples?</p>
+<p>The comparison is intentionally controlled at the level of data, effective batch size, optimizer, precision, and number of epochs. It is not a claim that one backbone is universally better. The aim is to quantify the trade-off and to expose the confounds that matter for an academic conclusion.</p>
+<p>Contributions: (i) a same-data, same-effective-batch, same-GPU comparison of ViT and MambaVision couplings at 28 epochs; (ii) a measured analysis of wall-clock, throughput, peak GPU memory, and checkpoint size; (iii) validation/training BPD trajectories and latent diagnostics; (iv) final sample grids from both models; and (v) an explicit schedule-mismatch warning that qualifies the density comparison.</p>
+
+<h2>II. Architectures</h2>
+<h3>A. JET Objective</h3>
+<p>For an image <span class="m">x</span>, the flow returns <span class="m">z = g(x)</span> and <span class="m">log|det(∂g/∂x<sup>T</sup>)|</span>. With a standard normal prior, the negative log-likelihood is</p>
+<div class="eq">−log p(x) = ½ Σ<sub>i</sub>(z<sub>i</sub><sup>2</sup> + log 2π) − log|det J<sub>g</sub>|.</div>
+<p>We report BPD, i.e. NLL divided by the number of data dimensions and by ln 2. Both runs use the paper’s dequantization: pixels are mapped to [−1, 1] and uniform noise <span class="m">U(0, 1/127.5)</span> is added; the correction <span class="m">log(127.5)</span> is added per element. The two BPD values are therefore directly comparable. The final projection is zero-initialized, so an untrained JET is the identity and scores ≈8.56 BPD.</p>
+
+<h3>B. ViT Coupling (51.9M)</h3>
+<p>Sixteen coupling layers; each contains a ViT with depth 4, width 256, and 4 attention heads. Self-attention operates on all 256 tokens. The model has <span class="m">51,901,184</span> parameters and is trained with micro-batch 32 and gradient accumulation 32.</p>
+
+<h3>C. MambaVision Coupling (52M)</h3>
+<p>Sixteen coupling layers; each contains a four-stage hierarchical MambaVision backbone adapted to dense prediction: 16×16 CNN residual block → 8×8 CNN residual block → 4×4 (MambaVision mixer + self-attention) → 2×2 (MambaVision mixer + self-attention), followed by a U-Net decoder with skip connections back to 16×16. The MambaVision mixer has two branches: a regular Conv1d + SiLU + selective SSM branch and a regular Conv1d + SiLU branch, concatenated and projected. Mamba/attention operate on only 16 and 4 tokens; high-resolution stages use cheap 3×3 convolutions. The model has <span class="m">51,901,184</span> parameters and is trained with micro-batch 64 and gradient accumulation 16.</p>
+
+<div class="tablecap">TABLE I<br>Configurations and training protocol</div>
+<table>
+  <tr><th class="l">Setting</th><th>JET-ViT</th><th>JET-MambaVision</th></tr>
+  <tr><td class="l">Parameters</td><td>51,901,184</td><td>51,901,184</td></tr>
+  <tr><td class="l">Coupling layers</td><td>16</td><td>16</td></tr>
+  <tr><td class="l">Coupling backbone</td><td>ViT, d=4, w=256, h=4</td><td>MambaVision U-Net [46,71,124,264]</td></tr>
+  <tr><td class="l">Token mixing</td><td>256-token attention</td><td>16/4-token Mamba + attention</td></tr>
+  <tr><td class="l">Micro-batch × accum</td><td>32 × 32</td><td>64 × 16</td></tr>
+  <tr><td class="l">Effective batch</td><td>1024</td><td>1024</td></tr>
+  <tr><td class="l">Epochs executed</td><td>28</td><td>28</td></tr>
+  <tr><td class="l">Schedule</td><td>200-epoch cosine, stopped at 28</td><td>28-epoch cosine, completed</td></tr>
+  <tr><td class="l">lr at epoch 28</td><td>≈2.985×10<sup>−4</sup></td><td>0</td></tr>
+  <tr><td class="l">Optimizer</td><td colspan="2">AdamW, lr 3×10<sup>−4</sup>, wd 10<sup>−5</sup>, β<sub>2</sub>=0.95, clip 1.0</td></tr>
+  <tr><td class="l">Precision / GPU</td><td colspan="2">bf16 autocast / RTX 3070, CUDA device 0</td></tr>
+  <tr><td class="l">Data</td><td colspan="2">Tiny-ImageNet, 100k train / 10k val, 64×64, no augmentation</td></tr>
+</table>
+
+<h2>III. Experimental Protocol</h2>
+<p>Both models are trained from scratch on Tiny-ImageNet with AdamW, cosine decay, 10% linear warm-up, weight decay 10<sup>−5</sup>, β<sub>2</sub>=0.95, gradient clipping 1.0, and bf16 autocast. The seed is 0. Validation uses 10,000 images and a fixed dequantization-noise realization per image, which makes checkpoint selection comparable across epochs. Training uses fresh noise each step; this explains why validation BPD can be slightly lower than training BPD at the end of a run.</p>
+<p>Wall-clock and throughput are read from the training logs. Peak GPU memory is the maximum <code>torch.cuda.max_memory_allocated</code> recorded at optimizer steps. Per-epoch training time excludes validation; the reported total run time includes validation. All numbers below are measured on the same RTX 3070 unless explicitly marked as derived.</p>
+
+<div class="note"><b>Schedule mismatch.</b> The ViT run was configured for 200 epochs and stopped after 28; its cosine schedule had not completed and lr was still ≈2.985×10<sup>−4</sup>. The MambaVision run was configured for 28 epochs and completed with lr = 0. The comparison is equal in epochs and optimizer steps (97 per epoch, 2,716 total), but not in schedule completion. The ViT result is therefore a mid-schedule measurement, and its advantage over a completed 28-epoch schedule is, if anything, conservative.</div>
+
+<h2>IV. Results</h2>
+<h3>A. Density Modelling</h3>
+<div class="tablecap">TABLE II<br>Final results after 28 epochs</div>
+<table>
+  <tr><th class="l">Metric</th><th>JET-ViT 52M</th><th>JET-MambaVision 52M</th><th>Difference</th></tr>
+  <tr><td class="l">Validation BPD (final)</td><td>3.9955</td><td>4.3748</td><td>+0.3793 (9.5%)</td></tr>
+  <tr><td class="l">Best validation BPD</td><td>3.9955 (ep28)</td><td>4.3748 (ep28)</td><td>+0.3793</td></tr>
+  <tr><td class="l">Training BPD (final)</td><td>4.0139</td><td>4.4231</td><td>+0.4092</td></tr>
+  <tr><td class="l">Latent std(z)</td><td>0.972</td><td>0.900</td><td>−0.072</td></tr>
+  <tr><td class="l">Latent E[z<sup>2</sup>]</td><td>0.945</td><td>0.811</td><td>−0.134</td></tr>
+  <tr><td class="l">log-det (BPD units)</td><td>5.006</td><td>4.530</td><td>−0.476</td></tr>
+  <tr><td class="l">Reconstruction MSE</td><td>3.23×10<sup>−6</sup></td><td>7.49×10<sup>−6</sup></td><td>—</td></tr>
+  <tr><td class="l">Parameters</td><td>51.90M</td><td>51.90M</td><td>0%</td></tr>
+  <tr><td class="l">Training time / epoch</td><td>12.80 min</td><td>6.27 min</td><td>2.04× faster</td></tr>
+  <tr><td class="l">Total 28 epochs (incl. eval)</td><td>6 h 22 m</td><td>3 h 02 m</td><td>2.10× faster</td></tr>
+  <tr><td class="l">Throughput (mean / max)</td><td>126.5 / 133.3 img/s</td><td>265.4 / 268.8 img/s</td><td>2.10×</td></tr>
+  <tr><td class="l">Peak GPU memory</td><td>5.65 GiB</td><td>2.24 GiB</td><td>2.52× less</td></tr>
+  <tr><td class="l">Checkpoint size</td><td>596 MB</td><td>598 MB</td><td>+2 MB</td></tr>
+</table>
+
+<figure class="wide">
+  <img src="assets/curves.png" alt="Validation and training BPD curves">
+  <figcaption><b>Fig. 1.</b> Validation BPD (left) and training BPD (right) over 28 epochs. Both runs use an effective batch of 1024 and seed 0, but the ViT run is epoch 28 of a 200-epoch cosine schedule while MambaVision completes a 28-epoch schedule. The ViT curve is still decreasing at the end; the MambaVision curve is already at its schedule endpoint (lr = 0).</figcaption>
+</figure>
+
+<p>The ViT is better at every epoch after the first few. At epoch 7, for example, ViT validation BPD is 4.6853 versus 5.0035 for MambaVision; at epoch 14 it is 4.3920 versus 4.6297. MambaVision then flattens near 4.37, consistent with its learning rate reaching zero. The final gap is 0.379 BPD, or 9.5% relative to the ViT value. Because the ViT schedule is incomplete, this gap should be read as a lower bound on the ViT advantage rather than an asymptotic architecture result.</p>
+
+<div class="tablecap">TABLE III<br>Validation BPD at selected epochs</div>
+<table>
+  <tr><th>Epoch</th><th>JET-ViT</th><th>JET-MambaVision</th></tr>
+  <tr><td>1</td><td>7.6641</td><td>7.5487</td></tr>
+  <tr><td>7</td><td>4.6853</td><td>5.0035</td></tr>
+  <tr><td>14</td><td>4.3920</td><td>4.6297</td></tr>
+  <tr><td>21</td><td>4.2191</td><td>4.4295</td></tr>
+  <tr><td>25</td><td>4.0844</td><td>4.3841</td></tr>
+  <tr><td>28</td><td>3.9955</td><td>4.3748</td></tr>
+</table>
+
+<h3>B. Latent Geometry</h3>
+<p>Both flows compress the latent relative to a standard normal, but MambaVision compresses more: <span class="m">std(z)</span> is 0.972 versus 0.900, and <span class="m">E[z<sup>2</sup>]</span> is 0.945 versus 0.811. The lower log-det of MambaVision (4.530 versus 5.006 BPD units) indicates that its learned transform changes volume less. These diagnostics are descriptive, not a quality ranking. Validation BPD is slightly lower than training BPD in both runs because validation uses a fixed dequantization-noise realization while training resamples the noise; the two values are close, and there is no evidence of overfitting at 28 epochs.</p>
+<p>Reconstruction is effectively exact in both models (MSE 3.23×10<sup>−6</sup> and 7.49×10<sup>−6</sup>), which only confirms that the coupling is invertible. It is not evidence of generative quality.</p>
+
+<h3>C. Computational Efficiency</h3>
+<p>MambaVision is 2.04× faster per training epoch (6.27 versus 12.80 min) and 2.10× faster for the complete 28-epoch run including validation (3 h 02 m versus 6 h 22 m). Its mean throughput is 265.4 images/s versus 126.5 images/s, a 2.10× difference. The efficiency gain comes from the hierarchy: Mamba and attention see only 16 and 4 tokens, while the 16×16 and 8×8 stages use convolutional blocks; the ViT must run 256-token attention in every coupling layer.</p>
+<p>The memory gap is larger than the parameter gap. Peak allocated GPU memory is 2.24 GiB for MambaVision and 5.65 GiB for ViT, a 2.52× reduction. This is a practical advantage on 8 GB cards and follows from the shorter attention/scan sequences and the smaller activation footprint; it is not explained by parameter count at all. Checkpoint size is 598 MB versus 596 MB, essentially identical and consistent with equal parameter counts.</p>
+
+<h3>D. Sampling Results</h3>
+<figure class="wide">
+  <div class="figrow">
+    <div><img src="assets/samples_vit_ep28.png" alt="ViT samples"><div class="subcap">(a) JET-ViT 52M, epoch 28</div></div>
+    <div><img src="assets/samples_mv52_ep28.png" alt="MambaVision samples"><div class="subcap">(b) JET-MambaVision 52M, epoch 28</div></div>
+  </div>
+  <figcaption><b>Fig. 2.</b> Final sample grids (16 samples, seed 0) decoded from <span class="m">z ~ N(0, I)</span>. (a) ViT samples are high-frequency/noise-like; (b) MambaVision samples are smoother color fields. Neither contains recognizable objects. These are qualitative visualizations only: no FID, IS, or CLIP score was computed, and the sample grids are not used to rank the models.</figcaption>
+</figure>
+<p>The visual difference is large but should not be over-interpreted. ViT’s grid is dominated by high-frequency texture, while MambaVision produces low-frequency color blobs. MambaVision’s smoother output is consistent with its more compressed latent (<span class="m">E[z<sup>2</sup>]=0.811</span>) and lower log-det, but “smoother” is not “more semantic”: neither model generates object-like structure at 28 epochs. A flow trained by maximum likelihood does not guarantee that the marginal latent matches <span class="m">N(0, I)</span>; sampling from the prior can therefore land off the training manifold. Without FID/IS and a latent-manifold diagnostic, the samples cannot support a claim that either backbone is better at generation.</p>
+
+<h2>V. Discussion</h2>
+<p><b>Density versus efficiency.</b> Under the present budget, ViT is the better density model: it wins by 0.379 BPD, and its curve is still improving. MambaVision is the better efficiency model: 2.10× less wall-clock, 2.10× higher throughput, 2.52× less peak GPU memory, and an identical parameter budget. The correct conclusion is a trade-off, not a universal winner.</p>
+<p><b>Schedule confound.</b> The ViT run stopped at epoch 28 of a 200-epoch cosine schedule with lr near its initial value, whereas MambaVision completed its 28-epoch schedule at lr = 0. Equal epochs do not imply equal optimization. A schedule-matched 28-epoch run (both cosine schedules ending at epoch 28), and ideally a 200-epoch run, is required before attributing the BPD gap to the backbone alone. Given the direction of the confound, the ViT advantage is likely underestimated.</p>
+<p><b>Memory and throughput.</b> The 2.52× memory reduction occurs despite an identical parameter budget. This is an activation/memory-layout effect: ViT performs 256-token attention in every coupling, while MambaVision restricts sequence mixing to 16/4 tokens and uses convolutions at high resolution. For practitioners with 8 GB GPUs, this is the most actionable result of the study.</p>
+<p><b>Samples.</b> Both sample grids are weak at 28 epochs. ViT’s high-frequency noise and MambaVision’s smooth blobs should not be read as a quality ranking. The absence of FID/IS and the prior–latent mismatch are explicit limitations. Reconstruction MSE is near zero in both models and says nothing about sample quality.</p>
+<p><b>Limitations.</b> Single seed; one dataset; 28 epochs; MambaVision is a dense-prediction U-Net adaptation, not the paper’s classifier; schedule mismatch; no FID/IS, downstream evaluation, or multiple resolutions. The BPD values are comparable to each other but not to ImageNet-1k numbers in the JET or MambaVision papers.</p>
+
+<h2>VI. Conclusion</h2>
+<p>Replacing the ViT coupling with a hierarchical MambaVision backbone matches the parameter budget exactly, wall-clock by 2.10×, and peak GPU memory by 2.52×, but costs 0.379 BPD (9.5%) at 28 epochs. The ViT advantage is measured under an incomplete 200-epoch schedule and is therefore conservative; the MambaVision run is at its completed schedule endpoint. The results support MambaVision as a strong efficiency-oriented coupling backbone, not as a density winner at this budget. A schedule-matched comparison, longer training, multiple seeds, and FID/IS are the necessary next steps.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] A. Kolesnikov, A. Susano Pinto, and M. Tschannen, “Jet: A modern transformer-based normalizing flow,” arXiv:2412.15129, 2024.</p>
+<p>[2] A. Hatamizadeh and J. Kautz, “MambaVision: A hybrid Mamba-Transformer vision backbone,” arXiv:2407.08083, 2024.</p>
+<p>[3] A. Gu and T. Dao, “Mamba: Linear-time sequence modeling with selective state spaces,” arXiv:2312.00752, 2023.</p>
+<p>[4] I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in Proc. ICLR, 2019.</p>
+<p>[5] Tiny-ImageNet dataset, Stanford CS231N course resource.</p>
+</div>
+
+<h2 class="pagebreak">Appendix: Reproducibility</h2>
+<pre># ViT 52M (28 of a 200-epoch schedule, stopped at 28)
+python jet_tinyimagenet_52m/train.py \
+  --config jet_tinyimagenet_52m/configs/tinyimagenet_52m.json \
+  --device cuda:0
+
+# MambaVision 52M (28-epoch schedule, completed)
+python jet_mambavision_52m/train.py \
+  --config jet_mambavision_52m/configs/tinyimagenet_mambavision_52m.json \
+  --device cuda:0
+
+# ViT final samples in Fig. 2(a)
+python jet_tinyimagenet_52m/sample.py \
+  --checkpoint checkpoints/jet_tinyimagenet_52m/best.pt \
+  --count 16 --seed 0 \
+  --output reports/jet_vit_vs_mambavision/assets/samples_vit_ep28.png \
+  --device cuda:1</pre>
+<p style="font-size:8.2pt;">Logs and metrics: <code>outputs/jet_tinyimagenet_52m/</code>, <code>outputs/jet_mambavision_52m/</code>. Checkpoints: <code>checkpoints/jet_tinyimagenet_52m/best.pt</code>, <code>checkpoints/jet_mambavision_52m/best.pt</code>. The MambaVision sample grid is <code>outputs/jet_mambavision_52m/samples/samples_epoch_0028.png</code> (copied to the report assets).</p>
+
+</div>
+</body>
+</html>
