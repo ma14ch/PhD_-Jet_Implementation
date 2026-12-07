@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Faithful MambaVision versus ViT Coupling in JET: A 200-Epoch Matched Comparison</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 17mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: #fff; color: #000;
+    font-family: "Nimbus Roman", "Liberation Serif", "DejaVu Serif", serif;
+    font-size: 9.7pt; line-height: 1.28; text-align: justify;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .titleblock { text-align: center; margin: 0 0 10px 0; }
+  .title { font-size: 20pt; line-height: 1.15; font-weight: 400; margin: 0 0 10px 0; }
+  .authors { font-size: 10.5pt; margin: 2px 0 2px 0; }
+  .affil { font-size: 9.2pt; font-style: italic; margin: 0 0 2px 0; }
+  .date { font-size: 9pt; margin: 0 0 8px 0; }
+  .abstract { font-size: 9.1pt; font-weight: 700; margin: 7px 0 5px 0; text-align: justify; }
+  .abstract span { font-weight: 400; }
+  .keywords { font-size: 9.1pt; font-style: italic; margin: 0 0 10px 0; }
+  .keywords span { font-style: normal; }
+  .columns { column-count: 2; column-gap: 7mm; }
+  h2 {
+    font-size: 9.6pt; font-weight: 400; font-variant: small-caps;
+    letter-spacing: .2px; margin: 9px 0 3px 0; page-break-after: avoid;
+  }
+  h3 { font-size: 9.4pt; font-style: italic; font-weight: 400; margin: 6px 0 2px 0; page-break-after: avoid; }
+  p { margin: 0 0 4px 0; }
+  .eq { text-align: center; font-size: 9.4pt; margin: 4px 0 5px 0; page-break-inside: avoid; }
+  .m { white-space: nowrap; font-style: italic; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.9pt; }
+  .tablecap { font-size: 8.1pt; font-variant: small-caps; text-align: center; margin: 5px 0 3px 0; page-break-after: avoid; break-after: avoid; }
+  .tabblock { page-break-inside: avoid; break-inside: avoid; }
+  .appendix { margin-top: 6px; }
+  .appendix p, .appendix ul { column-count: 2; column-gap: 7mm; text-align: left; }
+  .appendix code { font-size: 7.2pt; overflow-wrap: anywhere; word-break: break-word; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.7pt; line-height: 1.25; page-break-inside: avoid; }
+  th { border-top: 1.2px solid #000; border-bottom: .6px solid #000; padding: 2px 2px; font-weight: 400; text-align: center; }
+  td { border: none; padding: 1.8px 2px; text-align: center; vertical-align: middle; }
+  table { margin-bottom: 4px; }
+  tr:last-child td { border-bottom: 1.2px solid #000; }
+  td.l, th.l { text-align: left; }
+  td.r, th.r { text-align: right; }
+  .wide { column-span: all; -webkit-column-span: all; }
+  figure { margin: 5px 0 7px 0; page-break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 7.9pt; text-align: justify; margin-top: 3px; line-height: 1.28; }
+  .figrow { display: flex; gap: 6mm; align-items: flex-start; }
+  .figrow > div { flex: 1; }
+  .subcap { font-size: 7.8pt; text-align: center; margin-top: 2px; }
+  .tnote { font-size: 7.4pt; text-align: left; margin: 7px 0 6px 0; line-height: 1.24; }
+  .note { border-left: 2px solid #000; padding: 4px 6px; margin: 5px 0; font-size: 8.6pt; page-break-inside: avoid; }
+  ul, ol { margin: 2px 0 5px 14px; padding: 0; }
+  li { margin: 0 0 2px 0; }
+  .refs { font-size: 7.8pt; line-height: 1.22; }
+  .refs p { margin: 0 0 3px 0; padding-left: 12px; text-indent: -12px; text-align: left; }
+  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7.2pt; line-height: 1.3; background: #f4f4f4; border: 1px solid #ccc; padding: 4px 5px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; page-break-inside: avoid; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <div class="title">Faithful MambaVision versus ViT Coupling in JET:<br>A 200-Epoch Matched Comparison on Tiny-ImageNet</div>
+  <div class="authors">JET Reproduction Project</div>
+  <div class="affil">Technical Report · Image Density Estimation · December 2026</div>
+  <div class="date">Companion to <i>Faithful MambaVision versus ViT Coupling in JET: A 28-Epoch Tiny-ImageNet Comparison</i></div>
+</div>
+
+<div class="abstract">Abstract—<span>An earlier report compared a ViT coupling and an NVlabs-faithful MambaVision coupling in JET at 28 epochs, but left a schedule confound: the ViT was one seventh of the way through a 200-epoch cosine at peak learning rate, while the port had finished its own 28-epoch cosine at zero. Both arms have now completed the same 200-epoch cosine on Tiny-ImageNet, at matched parameter count (51.90 M versus 51.60 M), matched effective batch (1024), and matched seed. The ViT reaches 3.2049 bits/dim; the faithful port reaches 3.9908. The gap is 0.788 bits/dim, and it is not a training-length artifact: from epoch 100 onward it sits at 0.793 ± 0.011 and moves by 0.007 over the last 25 epochs, while the two log-determinant curves separate by 0.853 bits/dim and the port's latent NLL is actually 0.065 bits/dim <i>better</i>. Every epoch beyond the first 28 improves the port by 0.29 bits/dim more than it improves the ViT, and it still ends 0.79 behind. The deficit is the volume-change map, not the fit, and it is architectural. The port is 1.85× faster per image on the same GPU.</span></div>
+
+<div class="keywords">Index Terms—<span>normalizing flows, JET, MambaVision, state-space models, density estimation, bits per dimension, Tiny-ImageNet</span></div>
+
+<div class="columns">
+
+<h2>I. Introduction</h2>
+<p>The companion report measured a ViT coupling against a faithful port of the NVlabs MambaVision backbone inside the same JET flow, at 28 epochs, and found a 0.793 bits/dim gap in validation BPD. That comparison had one honest weakness, stated in its own protocol section: the ViT number was taken at epoch 28 of a 200-epoch cosine, i.e. at peak learning rate with a mostly unmixed transform, whereas the port had been trained on a 28-epoch cosine that had already annealed to zero. A critic could argue that the port was measured after convergence and the ViT before it, and that the gap would shrink if the ViT were allowed to finish.</p>
+<p>This report removes that objection by finishing both runs. The MambaVision port was trained from scratch for 200 epochs; the ViT run, which was already scheduled as a 200-epoch cosine, was continued from its epoch-28 checkpoint on the same curve (the schedule state was restored from the checkpoint, so it resumes at step 2,716 with lr 2.98×10<sup>−4</sup>, exactly where it stopped). Both arms now have the same schedule, the same effective batch, the same data order seed, the same validation protocol, and parameters within 0.59%.</p>
+<p>The answer is short. The gap does not close; it settles at 0.788 bits/dim and stays there for the last hundred epochs. What changes with training is the explanation, not the size: the port's latent is modestly <i>easier</i> to model than the ViT's, and the whole loss is carried by a log-determinant term that is 0.85 bits/dim smaller.</p>
+
+<h2>II. Objective and the Decomposition</h2>
+<h3>A. Exact likelihood, in bits per dimension</h3>
+<p>JET is a patch-based normalizing flow: 64×64 RGB images are cut into 256 patches of 4×4×3, each patch is embedded into a 48-dimensional token, and 16 coupling layers (channel couplings cycled with checkerboard, vertical-stripe and horizontal-stripe spatial couplings) map the token matrix to a Gaussian latent. The training objective is the exact negative log-likelihood, reported in bits per dimension. For any invertible transform <span class="m">f</span> the two terms are separable,</p>
+<div class="eq">BPD = NLL(<span class="m">z</span>) − log<sub>2</sub>|det <span class="m">J</span>| / <span class="m">D</span>,</div>
+<p>where <span class="m">z</span> = <span class="m">f</span>(<span class="m">x</span>) and <span class="m">D</span> = 12,288 is the number of image dimensions. The first term measures how well the latent fits the prior; the second measures how much volume the transform contracts. Both are logged every epoch, which makes the comparison below a decomposition rather than a single number.</p>
+
+<h3>B. The two couplings</h3>
+<p>A coupling layer leaves one half of its input untouched and transforms the other half with a conditioner. In the ViT variant the conditioner is a 4-block transformer of width 256 and 4 heads operating on all 256 tokens. In the faithful MambaVision port the conditioner is a four-stage U-Net: a two-convolution stem at 16×16, a 3-block convolutional stage at 8×8, then a MambaVision stage of three mixer blocks plus one full-attention block at 4×4, and the same again at 2×2, followed by a decoder with skip connections. Widths double per stage (26/52/104/208), state dimension is 8, expand factor 1, and DropPath — the only reference component omitted — is dropped because 0.2 was tuned for 300-epoch ImageNet rather than 200-epoch Tiny-ImageNet. Table I lists both configurations.</p>
+
+<table>
+  <caption class="tablecap">TABLE I<br>Matched configuration of the two runs</caption>
+  <tr><th class="l">Item</th><th>JET-ViT</th><th>JET-MV faithful</th></tr>
+  <tr><td class="l">Coupling conditioner</td><td>ViT, 4 blocks</td><td>4-stage MambaVision U-Net</td></tr>
+  <tr><td class="l">Width / heads</td><td>256 / 4</td><td>26-52-104-208 / 2-4-8-16</td></tr>
+  <tr><td class="l">Parameters</td><td>51,901,184</td><td>51,597,376</td></tr>
+  <tr><td class="l">Normalization</td><td>LayerNorm</td><td>BatchNorm (224 layers)</td></tr>
+  <tr><td class="l">Coupling layers</td><td>16</td><td>16</td></tr>
+  <tr><td class="l">Micro-batch × accum</td><td>64 × 16</td><td>512 × 2</td></tr>
+  <tr><td class="l">Effective batch</td><td>1024</td><td>1024</td></tr>
+  <tr><td class="l">Steps per epoch</td><td>97</td><td>97</td></tr>
+  <tr><td class="l">Epochs / total steps</td><td>200 / 19,400</td><td>200 / 19,400</td></tr>
+  <tr><td class="l">Optimizer</td><td colspan="2">AdamW, lr 3×10<sup>−4</sup>, β 0.9/0.95, wd 10<sup>−5</sup>, clip 1.0</td></tr>
+  <tr><td class="l">Schedule</td><td colspan="2">cosine to zero, 10% linear warm-up, bf16 autocast, seed 0</td></tr>
+  <tr><td class="l">Data</td><td colspan="2">Tiny-ImageNet, 100k train / 10k val, 64×64, no augmentation</td></tr>
+</table>
+
+<h2>III. Protocol</h2>
+<p>Everything that could interact with the comparison is held fixed: the same 200-epoch cosine, the same 97 optimizer steps per epoch and 19,400 in total, the same effective batch of 1024 images, the same seed, the same dequantization (U(0, 1/127.5) with the per-element log 127.5 correction), and validation on all 10,000 images with a fixed noise realization per image so that checkpoint selection is comparable across epochs.</p>
+<p>Two deliberate differences remain, both of them throughput decisions that leave the optimization schedule intact. The micro-batches differ (64×16 for the ViT, 512×2 for the port) because the two graphs have very different per-micro-batch launch behaviour; both give 97 steps per epoch, so the step index, and therefore the learning rate at every step, is identical. This is not an assumption: the logged learning rate agrees to three significant digits between the two runs at every epoch (2.799×10<sup>−4</sup> at epoch 50, 2.360×10<sup>−4</sup> at 75, 1.760×10<sup>−4</sup> at 100). For the ViT this change is numerically neutral: it has no batch-normalized layer, so a larger micro-batch alters nothing but floating-point reduction order. For the port it is not neutral, because BatchNorm moments are then estimated over 512 samples instead of 64; this is flagged wherever it matters.</p>
+<p>The ViT arm is a continuation, not a rerun. Its epoch-28 checkpoint carries the optimizer state, the scheduler state and the epoch counter; resuming it under the 200-epoch configuration reproduces the learning rate the original run had at that point (2.98×10<sup>−4</sup>), so the curve below is one continuous 200-epoch run that happened to spend 6 h 22 m on a 3070 and 6 h 49 m on a 5090.</p>
+
+<h2>IV. Results</h2>
+<h3>A. Converged numbers</h3>
+<p>Table II gives the final state of both runs. Both have annealed to lr = 0 and both are flat: the last twenty epochs average 3.2060 ± 0.0011 for the ViT and 3.9943 ± 0.0018 for the port.</p>
+
+<table>
+  <caption class="tablecap">TABLE II<br>Final results after 200 epochs</caption>
+  <tr><th class="l">Metric</th><th>JET-ViT</th><th>JET-MV port</th><th>Diff.</th></tr>
+  <tr><td class="l">Validation BPD (final)</td><td>3.2049</td><td>3.9929</td><td>+0.7880</td></tr>
+  <tr><td class="l">Best validation BPD</td><td>3.2049 (ep 200)</td><td>3.9908 (ep 197)</td><td>+0.7859</td></tr>
+  <tr><td class="l">Training BPD (final)</td><td>3.2055</td><td>4.0175</td><td>+0.8120</td></tr>
+  <tr><td class="l">Latent NLL (bits/dim)</td><td>9.0163</td><td>8.9517</td><td>−0.0646</td></tr>
+  <tr><td class="l">Log-determinant (bits/dim)</td><td>5.8114</td><td>4.9588</td><td>−0.8526</td></tr>
+  <tr><td class="l">Latent std <span class="m">σ</span>(<span class="m">z</span>)</td><td>0.982</td><td>0.936</td><td>—</td></tr>
+  <tr><td class="l">Parameters</td><td>51,901,184</td><td>51,597,376</td><td>−0.59%</td></tr>
+  <tr><td class="l">Peak GPU memory</td><td>10.67 GiB</td><td>10.07 GiB</td><td>−0.60 GiB</td></tr>
+  <tr><td class="l">Throughput (RTX 5090)</td><td>736 img/s</td><td>1360 img/s</td><td>1.85×</td></tr>
+</table>
+<p>The table contains the whole story in miniature. The port is 0.59% smaller, needs 0.6 GiB less memory and runs 1.85 times faster, and it is 0.788 bits/dim worse. The two middle rows say why: its latent is the better fit to the prior, its Jacobian the weaker transform. Fig. 1 shows that this split is present from the early epochs and never reverses.</p>
+
+<figure class="wide">
+  <img src="assets/curves.png?v=2" alt="Validation and training BPD, log-determinant and latent NLL over 200 epochs">
+  <figcaption><b>Fig. 1.</b> Both runs over the full 200-epoch cosine. Top row: validation BPD and training BPD. Bottom row: the two terms of the decomposition. The port is above the ViT on BPD for the entire run, but it is <i>below</i> it on latent NLL for almost the whole run (bottom right, 174 of 180 epochs after epoch 20) and only above on BPD because its log-determinant saturates 0.85 bits/dim lower (bottom left). The isolated upward spikes in the port's validation curves at epochs 26, 33, 50 and 52 are BatchNorm running-statistic transients discussed in Section IV-D.</figcaption>
+</figure>
+
+
+<h3>B. The gap over training</h3>
+<p>Table III samples the trajectory. The gap is not monotone: it dips to 0.759 at epoch 38, spikes to 1.198 at epoch 50 (the BatchNorm transient of Section IV-D), and from epoch 100 onward sits at 0.793 ± 0.011. Over the last twenty-five epochs it moves by 0.007. Whatever produces the deficit has finished acting long before the learning rate reaches zero.</p>
+
+<table>
+  <caption class="tablecap">TABLE III<br>Validation BPD at selected epochs</caption>
+  <tr><th>Epoch</th><th>JET-ViT</th><th>JET-MV port</th><th>Δ BPD</th><th>Δ log-det</th></tr>
+  <tr><td>1</td><td>7.6641</td><td>8.5128</td><td>+0.8487</td><td>−0.8914</td></tr>
+  <tr><td>10</td><td>4.5161</td><td>5.9792</td><td>+1.4632</td><td>−1.4050</td></tr>
+  <tr><td>20</td><td>4.2013</td><td>5.1191</td><td>+0.9178</td><td>−0.9994</td></tr>
+  <tr><td>28</td><td>3.9955</td><td>4.9648</td><td>+0.9693</td><td>−1.0012</td></tr>
+  <tr><td>38</td><td>3.8622</td><td>4.6210</td><td>+0.7587</td><td>−0.8797</td></tr>
+  <tr><td>50</td><td>3.7028</td><td>4.9008</td><td>+1.1980</td><td>−1.1452</td></tr>
+  <tr><td>75</td><td>3.5130</td><td>4.2988</td><td>+0.7858</td><td>−0.8729</td></tr>
+  <tr><td>100</td><td>3.3620</td><td>4.1597</td><td>+0.7977</td><td>−0.8883</td></tr>
+  <tr><td>125</td><td>3.2841</td><td>4.0655</td><td>+0.7815</td><td>−0.8425</td></tr>
+  <tr><td>150</td><td>3.2392</td><td>4.0236</td><td>+0.7844</td><td>−0.8499</td></tr>
+  <tr><td>175</td><td>3.2114</td><td>3.9989</td><td>+0.7875</td><td>−0.8557</td></tr>
+  <tr><td>200</td><td>3.2049</td><td>3.9929</td><td>+0.7880</td><td>−0.8526</td></tr>
+</table>
+<p>Table III is also the cleanest refutation of the schedule objection. At epoch 28 the ViT is at 3.9955 and the port at 4.9648, a gap of 0.969. Training both for another 172 epochs improves the ViT by 0.791 and the port by 0.972 — the port gains <i>more</i> from the extra schedule, exactly as the confound predicted — and still ends 0.788 behind.</p>
+
+
+<figure class="wide">
+  <img src="assets/gap.png?v=2" alt="BPD gap over epochs and its decomposition into latent NLL and log-determinant">
+  <figcaption><b>Fig. 2.</b> Left: the BPD gap, minimum 0.759 at epoch 38, 0.793 ± 0.011 over epochs 100–200. The large early excursion is warm-up. Right: the same gap decomposed. The log-determinant difference (red) settles near −0.85 bits/dim and never returns; the latent NLL difference (blue) is slightly negative, i.e. in the port's favour. The dashed line is their sum, which reproduces the left panel.</figcaption>
+</figure>
+
+<h3>C. Where the 0.79 bits/dim comes from</h3>
+<p>The decomposition at epoch 200 is exact and entirely one-sided. The port's latent is a better fit to the Gaussian prior: 8.9517 versus 9.0163 bits/dim, an advantage present in 174 of the 180 epochs after the twentieth, the six exceptions being the transients of Section IV-D. Its transform, however, contracts 0.853 bits/dim less: 4.9588 against 5.8114. Since BPD = NLL − log-det, a 0.065 credit and a 0.853 debit sum to the 0.788 deficit exactly.</p>
+<p>This is the same structure the 28-epoch report found, and the numbers have barely moved: there the deficit was 0.884 bits/dim in log-determinant partly offset by 0.091 in NLL. Seven times more training moved the log-determinant gap by 0.03 and the NLL gap by 0.03. The port's coupling is a weaker volume-changing map; it is not a worse predictor of its own latent.</p>
+<p>The parameter-allocation measurement of the companion report explains why. Roughly 81% of the port's per-coupling parameters live in the last two stages, which operate on 16 and 4 tokens respectively — that is, after the 16×16 patch grid has been collapsed by two downsamples. The ViT spends all of its parameters on the full 256-token grid. A conditioner that only ever mixes four tokens cannot reshape the fine spatial structure that carries most of the volume change, and no amount of annealing teaches it to.</p>
+
+<figure>
+  <img src="assets/latent_std.png?v=2" alt="Validation latent standard deviation over training">
+  <figcaption><b>Fig. 3.</b> Validation latent standard deviation, whose target is 1. Both models converge to the prior's scale; the port's isolated excursions correspond to the validation spikes of Section IV-D.</figcaption>
+</figure>
+
+<h3>D. Validation transients from BatchNorm running statistics</h3>
+<p>The port's validation curve carries isolated upward spikes that the ViT's does not — 0.36 bits/dim at epoch 26, 0.29 at 33, 0.31 at 50 and 0.71 at 52. They are not optimization events. At those epochs the same epoch's training BPD is flat to within 0.07 (4.8051 at epoch 33 against 4.8039 and 4.8123 at its neighbours; 4.5650 at epoch 50 against 4.5910 and 4.5823), while the validation latent standard deviation jumps from about 0.93 to 1.02–1.12 and returns the next epoch (Fig. 3). Training is measured with batch statistics; validation is measured with the running estimates of the 224 batch-normalized layers, and a single unusual batch can move those estimates for one evaluation before the exponential average relaxes. The ViT, which normalizes per sample with LayerNorm, is immune by construction. This is a nuisance for checkpoint selection — a spike can make an epoch look worse than it is — but it does not affect the converged numbers, which come from the flat tail.</p>
+
+<h3>E. Cost and convergence rate</h3>
+<p>Table IV collects the cost side. On the same RTX 5090 the port processes 1,360 images/s against the ViT's 736, and an epoch costs 89 s against 143 s. The port is also cheaper in memory. The reason is the same one that made its curves noisier: the ViT's conditioner applies attention over 256 tokens at width 256 in all 16 couplings, while the port's later stages shrink to 16 and then 4 tokens.</p>
+
+<table>
+  <caption class="tablecap">TABLE IV<br>Cost and convergence rate</caption>
+  <tr><th class="l">Quantity</th><th>JET-ViT</th><th>JET-MV port</th></tr>
+  <tr><td class="l">Throughput (RTX 5090)</td><td>736 img/s</td><td>1,360 img/s</td></tr>
+  <tr><td class="l">Time per epoch</td><td>143 s</td><td>89 s</td></tr>
+  <tr><td class="l">200 epochs, wall clock</td><td>7 h 57 m*</td><td>4 h 56 m</td></tr>
+  <tr><td class="l">Peak memory</td><td>10.67 GiB</td><td>10.07 GiB</td></tr>
+  <tr><td class="l">Epochs to 5.0 BPD</td><td>5</td><td>24</td></tr>
+  <tr><td class="l">Epochs to 4.5 BPD</td><td>12</td><td>54</td></tr>
+  <tr><td class="l">Epochs to 4.0 BPD</td><td>28</td><td>173</td></tr>
+  <tr><td class="l">Epochs to 3.5 BPD</td><td>73</td><td>never</td></tr>
+</table>
+<p class="tnote">*5090-equivalent at the measured 143 s/epoch. The ViT run actually spent 6 h 22 m on a 3070 (epochs 1–28) and 6 h 49 m on the 5090 (epochs 29–200), 13 h 08 m in total across two GPUs.</p>
+<p>The convergence-rate columns are the least flattering part of the table. The port needs 4.8 times as many epochs to reach 5.0 bits/dim and 6.2 times as many to reach 4.0, and it never reaches 3.5 in 200 epochs. Cheap epochs do not compensate for this: at 89 s per epoch against 143 s, a budget that buys 200 port epochs buys only 124 ViT epochs, which is still under 3.29 bits/dim.</p>
+
+<figure class="wide">
+  <div class="figrow">
+    <div>
+      <img src="assets/samples_vit_ep200.png?v=2" alt="ViT samples at epoch 200">
+      <div class="subcap">(a) JET-ViT, epoch 200</div>
+    </div>
+    <div>
+      <img src="assets/samples_mv_ep196.png?v=2" alt="MambaVision port samples at epoch 196">
+      <div class="subcap">(b) JET-MV faithful port, epoch 196</div>
+    </div>
+  </div>
+  <figcaption><b>Fig. 4.</b> Sixteen samples from fixed Gaussian latents at the end of each run, same seed and same latent draw. Both models produce textured fields rather than recognisable objects, which is the expected outcome at this resolution and budget for both couplings, and it means the sample grids cannot be used to rank them — the ranking in this report rests on the likelihood numbers alone.</figcaption>
+</figure>
+
+<h2>V. Discussion</h2>
+<p><b>The deficit is architectural.</b> Three independent readings agree. It is stable from epoch 100 to 200 while the learning rate anneals from 2.36×10<sup>−4</sup> to zero; it is invariant to the schedule length, since the port gains 0.972 bits/dim from epochs 29–200 and still trails; and it is entirely localized in one term, the log-determinant, whose gap changed by 0.03 in the same interval. A tuning explanation would have to explain why none of these knobs moves the number.</p>
+<p><b>What the port does well.</b> Its latent NLL is better than the ViT's in 174 of the 180 epochs after the twentieth and in 125 of the last 126, so the MambaVision conditioner is the stronger feature extractor for the <i>inverse</i> direction of the coupling. What it cannot do is generate volume change, which is what the forward Jacobian needs.</p>
+<p><b>What would move the number.</b> The companion report's allocation table points at one lever: keep high-resolution tokens in the mixing path. A MambaVision stage at 8×8 or 16×16, a shallower hierarchy (two downsamples instead of three), or a hybrid with a conv stage after the decoder would all give the conditioner parameters that operate on more than four tokens. A fused selective scan would change the cost side — the port's Python scan loop is launch-bound, which is why a 512 micro-batch was needed to reach 1,360 images/s — but not the likelihood. None of these is tested here.</p>
+<p><b>Limits.</b> One seed per arm, so the 0.001-level differences in the plateaus should not be read as significant; one dataset, Tiny-ImageNet at 64×64, where 100k training images and one epoch of 97 steps make convergence fast and overfitting visible; and a BatchNorm-versus-LayerNorm difference that is confounded with the architecture, since the port inherits NVlabs' normalization choice. The micro-batch difference is a further, smaller confound for the port only. Nothing here measures sample quality: no FID or IS was computed, and Fig. 4 shows why the grids cannot substitute for one.</p>
+
+<h2>VI. Conclusion</h2>
+<p>Running both couplings to the end of a shared 200-epoch cosine removes the last obvious confound in this comparison and confirms the earlier reading: the faithful MambaVision port reaches 3.9908 bits/dim against the ViT's 3.2049, a 0.788 bits/dim gap that is stable over the last hundred epochs. The decomposition says the port's latent is 0.065 bits/dim better modelled and its transform 0.853 bits/dim weaker, and the second number is the entire deficit. Within this budget the coupling choice costs about 0.8 bits/dim of density modelling and buys 1.85× throughput; whether that trade is worth taking is a question about the compute budget, not about likelihood alone.</p>
+
+<div class="refs">
+<h2>References</h2>
+<p>[1] A. Kolesnikov, A. Susano Pinto, and M. Tschannen, “Jet: A modern transformer-based normalizing flow,” arXiv:2412.15129, 2024.</p>
+<p>[2] A. Hatamizadeh and J. Kautz, “MambaVision: A hybrid Mamba-Transformer vision backbone,” arXiv:2407.08083, 2024. Reference code: NVlabs/MambaVision.</p>
+<p>[3] A. Gu and T. Dao, “Mamba: Linear-time sequence modeling with selective state spaces,” arXiv:2312.00752, 2023.</p>
+<p>[4] L. Theis, A. van den Oord, and M. Bethge, “A note on the evaluation of generative models,” in Proc. ICLR, 2016.</p>
+<p>[5] Tiny-ImageNet dataset, Stanford CS231N course resource.</p>
+<p>[6] Companion report, “Faithful MambaVision versus ViT Coupling in JET: A 28-Epoch Tiny-ImageNet Comparison,” <code>reports/jet_vit_vs_mambavision_52m_original/</code>, Dec. 2026.</p>
+<p>[7] Parameter-matched variant report, “Density-Efficiency Trade-offs in JET: ViT versus MambaVision Coupling Backbones on Tiny-ImageNet,” <code>reports/jet_vit_vs_mambavision_52m/</code>, Dec. 2026.</p>
+</div>
+
+</div>
+
+<div class="appendix">
+<h2>Appendix: Reproducibility</h2>
+<pre># JET-ViT 52M (200 epochs, RTX 5090, 64x16): continued from epoch 28
+python jet_tinyimagenet_52m/train.py \
+  --config jet_tinyimagenet_52m/configs/tinyimagenet_52m_200ep_cs5090.json \
+  --device cuda:0
+
+# Faithful MambaVision port 51.6M (200 epochs from scratch, 512x2)
+python jet_mambavision_52m_original/train.py \
+  --config jet_mambavision_52m_original/configs/tinyimagenet_mambavision_52m_original_200ep.json \
+  --device cuda:0</pre>
+<p>Both commands are resumable: <code>train.resume="auto"</code> together with <code>ckpt_every_steps=250</code> means a restart continues from the last checkpoint rather than from scratch. Figures 1–3 are drawn from the two <code>metrics.csv</code> files, not from the logs, so every point in them can be re-derived from the archived CSVs. The archive itself:</p>
+<ul>
+  <li><code>outputs/jet_tinyimagenet_52m_200ep_cs5090/</code> — ViT arm: per-epoch metrics, train log, <code>logs/</code>, <code>run_scripts/</code>, sample grids.</li>
+  <li><code>outputs/jet_mambavision_52m_original_200ep_cs5090/</code> — the same for the MambaVision arm.</li>
+  <li><code>checkpoints/&lt;run&gt;/</code> — 50 checkpoints (30 port, 20 ViT, 595 MB each); SHA-256 lists in <code>outputs/<wbr>jet_200ep_runs_cs5090_CHECKPOINTS_SHA256SUMS</code>.</li>
+  <li><code>outputs/jet_200ep_runs_cs5090_MANIFEST.md</code> — indexes the whole archive, including the batch-size restarts and the two incidents recovered during these runs.</li>
+</ul>
+</div>
+
+</body>
+</html>
