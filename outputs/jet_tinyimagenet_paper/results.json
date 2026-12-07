@@ -1,0 +1,21 @@
+{
+  "status": "running",
+  "updated_at": "2026-12-03T11:50:34",
+  "elapsed_seconds": 0.7653474807739258,
+  "elapsed": "0h00m",
+  "best_val_bpd": null,
+  "best_epoch": null,
+  "global_step": 0,
+  "total_steps": 19400,
+  "epochs_completed": 0,
+  "last_epoch": null,
+  "config": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/jet_tinyimagenet/configs/tinyimagenet_paper.json",
+  "output_dir": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_tinyimagenet_paper",
+  "checkpoint_dir": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/checkpoints/jet_tinyimagenet_paper",
+  "files": {
+    "train_log": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_tinyimagenet_paper/train.log",
+    "metrics_jsonl": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_tinyimagenet_paper/metrics.jsonl",
+    "metrics_csv": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_tinyimagenet_paper/metrics.csv",
+    "history_json": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_tinyimagenet_paper/history.json"
+  }
+}

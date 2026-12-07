@@ -2,7 +2,28 @@
 __pycache__/
 .ruff_cache/
 datasets/
-checkpoints/
-outputs/
-*.png
 archive.zip
+
+# --- weights: never in git -------------------------------------------------
+# 595 MB per checkpoint, 59 of them (~30 GB). They stay on disk and are
+# indexed by outputs/jet_200ep_runs_cs5090_MANIFEST.md, with SHA-256 lists in
+# outputs/jet_200ep_runs_cs5090_CHECKPOINTS_SHA256SUMS.
+checkpoints/
+*.pt
+
+# --- run results: tracked so the numbers are reviewable from the repo ------
+# metrics, logs, configs, notes and the run scripts are text and belong here;
+# the binary latents inside samples/ do not (covered by *.pt above).
+outputs/**
+!outputs/**/
+!outputs/**/*.csv
+!outputs/**/*.jsonl
+!outputs/**/*.json
+!outputs/**/*.md
+!outputs/**/*.log
+!outputs/**/*.txt
+!outputs/**/*.sh
+
+*.png
+!outputs/**/samples/*.png
+!reports/**/*.png

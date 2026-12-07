@@ -1,0 +1,71 @@
+{
+  "model": {
+    "patch_size": 4,
+    "patch_dim": 48,
+    "n_patches": 256,
+    "img_dims": [
+      64,
+      64
+    ],
+    "coupling_layers": 32,
+    "block_depth": 2,
+    "block_width": 512,
+    "num_heads": 8,
+    "scale_factor": 2.0,
+    "coupling_types": [
+      "channels",
+      "channels",
+      "channels",
+      "channels",
+      "spatial"
+    ],
+    "spatial_coupling_projs": [
+      "checkerboard",
+      "checkerboard-inv",
+      "vstripes",
+      "vstripes-inv",
+      "hstripes",
+      "hstripes-inv"
+    ]
+  },
+  "data": {
+    "root": "datasets/tiny-imagenet-200",
+    "split": "train",
+    "val_split": "val",
+    "image_size": 64,
+    "batch_size": 8,
+    "grad_accum": 128,
+    "num_workers": 8,
+    "pin_memory": true,
+    "max_train_images": null,
+    "max_val_images": null
+  },
+  "train": {
+    "epochs": 200,
+    "lr": 0.0003,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "weight_decay": 1e-05,
+    "grad_clip": 1.0,
+    "warmup_percent": 0.1,
+    "amp": true,
+    "seed": 0,
+    "ckpt_every_steps": 500,
+    "ckpt_every_epochs": 10,
+    "eval_max_images": 10000,
+    "eval_batch_size": 32,
+    "eval_seed": 1234,
+    "sample_every_epochs": 10,
+    "sample_count": 16,
+    "sample_seed": 0,
+    "output_dir": "outputs/jet_tinyimagenet_paper",
+    "checkpoint_dir": "checkpoints/jet_tinyimagenet_paper",
+    "resume": "auto"
+  },
+  "loss": {
+    "dequant_scale": 127.5
+  },
+  "_config_path": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/jet_tinyimagenet/configs/tinyimagenet_paper.json"
+}

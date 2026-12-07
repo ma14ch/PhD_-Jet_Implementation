@@ -1,0 +1,36 @@
+{
+  "status": "finished",
+  "updated_at": "2026-12-07T00:25:30",
+  "elapsed_seconds": 47293.971407175064,
+  "elapsed": "13h08m",
+  "best_val_bpd": 3.20486558303833,
+  "best_epoch": 200,
+  "global_step": 19400,
+  "total_steps": 19400,
+  "epochs_completed": 200,
+  "last_epoch": {
+    "epoch": 200,
+    "global_step": 19400,
+    "train_bpd": 3.205475805653739,
+    "val_images": 10000,
+    "val_bpd": 3.20486558303833,
+    "val_nll": 9.016252027893067,
+    "val_logdet": 5.811386471557618,
+    "val_latent_mean": 0.0005083950986550718,
+    "val_latent_energy": 0.9650694235639454,
+    "val_latent_std": 0.9823793386968035,
+    "val_latent_mean_abs": 0.7761637343324305,
+    "val_reconstruction_mse": 1.0684252629289404e-06,
+    "learning_rate": 0.0,
+    "epoch_seconds": 135.2767505645752
+  },
+  "config": "/home/cs/jet_run/jet_tinyimagenet_52m/configs/tinyimagenet_52m_200ep_cs5090.json",
+  "output_dir": "/home/cs/jet_run/outputs/jet_tinyimagenet_52m_200ep_cs5090",
+  "checkpoint_dir": "/home/cs/jet_run/checkpoints/jet_tinyimagenet_52m_200ep_cs5090",
+  "files": {
+    "train_log": "/home/cs/jet_run/outputs/jet_tinyimagenet_52m_200ep_cs5090/train.log",
+    "metrics_jsonl": "/home/cs/jet_run/outputs/jet_tinyimagenet_52m_200ep_cs5090/metrics.jsonl",
+    "metrics_csv": "/home/cs/jet_run/outputs/jet_tinyimagenet_52m_200ep_cs5090/metrics.csv",
+    "history_json": "/home/cs/jet_run/outputs/jet_tinyimagenet_52m_200ep_cs5090/history.json"
+  }
+}

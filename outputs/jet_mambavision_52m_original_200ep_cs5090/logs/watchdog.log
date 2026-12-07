@@ -1,0 +1,32 @@
+2026-12-06 12:30:12 heartbeat: alive step=323/19400
+2026-12-06 12:40:01 watchdog: not active, status=running -> restarting | last: [2026-12-06T12:35:39] new best checkpoint epoch=7 val_bpd=6.3797 -> /home/cs/jet_run/checkpoints/jet_mambavision_52m_original_200ep/best.pt
+LAUNCHED: screen -r jet200
+2026-12-06 12:40:06 watchdog: restart exit=0
+2026-12-06 12:50:01 heartbeat: alive step=1342/19400
+2026-12-06 13:00:01 heartbeat: alive step=1988/19400
+2026-12-06 13:10:01 heartbeat: alive step=2633/19400
+2026-12-06 13:20:01 heartbeat: alive step=3298/19400
+2026-12-06 13:30:01 heartbeat: alive step=3953/19400
+2026-12-06 13:40:01 heartbeat: alive step=4600/19400
+2026-12-06 13:50:01 heartbeat: alive step=5249/19400
+2026-12-06 14:00:01 heartbeat: alive step=5917/19400
+2026-12-06 14:10:01 heartbeat: alive step=6567/19400
+2026-12-06 14:20:01 heartbeat: alive step=7214/19400
+2026-12-06 14:30:01 heartbeat: alive step=7862/19400
+2026-12-06 14:40:02 heartbeat: alive step=8531/19400
+2026-12-06 14:50:01 heartbeat: alive step=9177/19400
+2026-12-06 15:00:01 heartbeat: alive step=9825/19400
+2026-12-06 15:10:01 heartbeat: alive step=10476/19400
+2026-12-06 15:20:01 heartbeat: alive step=11142/19400
+2026-12-06 15:30:01 heartbeat: alive step=11789/19400
+2026-12-06 15:40:01 heartbeat: alive step=12437/19400
+2026-12-06 15:50:01 heartbeat: alive step=13095/19400
+2026-12-06 16:00:01 heartbeat: alive step=13753/19400
+2026-12-06 16:10:01 heartbeat: alive step=14400/19400
+2026-12-06 16:20:01 heartbeat: alive step=15047/19400
+2026-12-06 16:30:01 heartbeat: alive step=15714/19400
+2026-12-06 16:40:01 heartbeat: alive step=16365/19400
+2026-12-06 16:50:01 heartbeat: alive step=17012/19400
+2026-12-06 17:00:01 heartbeat: alive step=17661/19400
+2026-12-06 17:10:01 heartbeat: alive step=18332/19400
+2026-12-06 17:20:02 heartbeat: alive step=18980/19400

@@ -1,0 +1,36 @@
+{
+  "status": "finished",
+  "updated_at": "2026-12-04T08:48:43",
+  "elapsed_seconds": 9490.915160894394,
+  "elapsed": "2h38m",
+  "best_val_bpd": 4.679624716949463,
+  "best_epoch": 25,
+  "global_step": 2716,
+  "total_steps": 2716,
+  "epochs_completed": 28,
+  "last_epoch": {
+    "epoch": 28,
+    "global_step": 2716,
+    "train_bpd": 4.73647647665948,
+    "val_images": 10000,
+    "val_bpd": 4.662524396514892,
+    "val_nll": 8.897571336364747,
+    "val_logdet": 4.235046922302246,
+    "val_latent_mean": 0.016240837760028794,
+    "val_latent_energy": 0.8005430322483796,
+    "val_latent_std": 0.8945832926213367,
+    "val_latent_mean_abs": 0.6795514695943007,
+    "val_reconstruction_mse": 8.638202416477725e-06,
+    "learning_rate": 0.0,
+    "epoch_seconds": 326.6862542629242
+  },
+  "config": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/jet_mambavision_fast/configs/tinyimagenet_mambavision.json",
+  "output_dir": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_mambavision_fast",
+  "checkpoint_dir": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/checkpoints/jet_mambavision_fast",
+  "files": {
+    "train_log": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_mambavision_fast/train.log",
+    "metrics_jsonl": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_mambavision_fast/metrics.jsonl",
+    "metrics_csv": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_mambavision_fast/metrics.csv",
+    "history_json": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/outputs/jet_mambavision_fast/history.json"
+  }
+}
