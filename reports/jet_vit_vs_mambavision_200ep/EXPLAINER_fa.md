@@ -116,10 +116,10 @@ skip connection برمی‌گردد.
    8x8, d=52     stage 2: 3 conv blocks         195,624
         |
         v  downsample
-   4x4, d=104    stage 3: 3 mixer + 1 attention 679,952   heads 8, head_dim 13
+   4x4, d=104    stage 3: 2 mixer + 2 attention 679,952   heads 8, head_dim 13
         |
         v  downsample
-   2x2, d=208    stage 4: 3 mixer + 1 attention 1,924,832 heads 16, head_dim 13
+   2x2, d=208    stage 4: 2 mixer + 2 attention 1,924,832 heads 16, head_dim 13
         |
         +-----------------------------+
         v                             |
@@ -142,8 +142,8 @@ skip connection برمی‌گردد.
 | `patch_embed` | ۲۵۶ | ۱۴٬۵۱۶ | ۰٫۴۵٪ |
 | stage 1 (conv ×۱, d=26) | ۲۵۶ | ۲۴٬۴۹۲ | ۰٫۷۶٪ |
 | stage 2 (conv ×۳, d=52) | ۶۴ | ۱۹۵٬۶۲۴ | ۶٫۰۷٪ |
-| stage 3 (۳ mixer + ۱ attn, d=104) | ۱۶ | ۶۷۹٬۹۵۲ | ۲۱٫۰۸٪ |
-| stage 4 (۳ mixer + ۱ attn, d=208) | ۴ | ۱٬۹۲۴٬۸۳۲ | ۵۹٫۶۹٪ |
+| stage 3 (۲ mixer + ۲ attn, d=104) | ۱۶ | ۶۷۹٬۹۵۲ | ۲۱٫۰۸٪ |
+| stage 4 (۲ mixer + ۲ attn, d=208) | ۴ | ۱٬۹۲۴٬۸۳۲ | ۵۹٫۶۹٪ |
 | decoder (up3 + up2 + up1) | ۴→۱۶→۶۴→۲۵۶ | ۳۸۳٬۶۵۶ | ۱۱٫۹۰٪ |
 | norm + final_proj | ۴ | ۱٬۷۶۴ | ۰٫۰۵٪ |
 | **جمع هر coupling** | | **۳٬۲۲۴٬۸۳۶** | ۱۰۰٪ |

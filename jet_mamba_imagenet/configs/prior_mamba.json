@@ -1,0 +1,28 @@
+{
+  "model": {
+    "token_dim": 48,
+    "n_tokens": 256,
+    "d_model": 256,
+    "spec": "mmmmmm",
+    "heads": 4,
+    "n_mixtures": 16,
+    "d_state": 16
+  },
+  "data": {
+    "latents": "datasets/latents_mv_200ep",
+    "batch_size": 128
+  },
+  "train": {
+    "epochs": 60,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "warmup_percent": 0.05,
+    "amp": true,
+    "seed": 0,
+    "device": "cuda:0",
+    "output_dir": "outputs/prior_mamba",
+    "checkpoint_dir": "checkpoints/prior_mamba",
+    "resume": "auto"
+  }
+}

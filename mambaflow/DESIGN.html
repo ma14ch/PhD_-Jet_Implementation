@@ -1,0 +1,536 @@
+<style>
+  .mf {
+    --ink: #16181d;
+    --muted: #5c6470;
+    --line: #d8dee7;
+    --bg: #ffffff;
+    --soft: #f5f7fa;
+    --a: #0f6d6a;
+    --a-soft: #e8f3f2;
+    --b: #8a4b1f;
+    --b-soft: #fbf0e6;
+    --c: #38417a;
+    --c-soft: #eceef9;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+    color: var(--ink);
+    background: var(--bg);
+    font-family: "Vazirmatn", "Sahel", "IRANSans", "Noto Naskh Arabic", Tahoma, sans-serif;
+    line-height: 1.95;
+    font-size: 15.5px;
+    text-align: right;
+  }
+  .mf * { box-sizing: border-box; }
+  .mf h1 { font-size: 1.85rem; line-height: 1.5; margin: 0 0 6px; letter-spacing: -.01em; }
+  .mf h2 {
+    font-size: 1.28rem; margin: 42px 0 14px; padding-right: 12px;
+    border-right: 4px solid var(--a); line-height: 1.6;
+  }
+  .mf h3 { font-size: 1.04rem; margin: 26px 0 8px; color: #23262c; }
+  .mf p { margin: 0 0 12px; }
+  .mf ul, .mf ol { margin: 0 0 14px; padding-right: 22px; }
+  .mf li { margin-bottom: 7px; }
+  .mf code, .mf .mono {
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, Consolas, monospace;
+    font-size: .86em; direction: ltr; unicode-bidi: embed;
+    background: var(--soft); padding: 1px 5px; border-radius: 4px;
+  }
+  .mf pre {
+    direction: ltr; text-align: left; background: #10131a; color: #e6e9ef;
+    padding: 14px 16px; border-radius: 10px; overflow-x: auto;
+    font-family: ui-monospace, Consolas, monospace; font-size: 12.6px; line-height: 1.65;
+  }
+  .mf .kicker {
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .mf .lead { font-size: 1.02rem; color: #2a2e36; }
+  .mf .meta {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0;
+    font-size: .82rem; color: var(--muted);
+  }
+  .mf .meta span { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; }
+  .mf .card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+    margin: 16px 0; background: #fff;
+  }
+  .mf .card.tint-a { background: var(--a-soft); border-color: #bfdcd9; }
+  .mf .card.tint-b { background: var(--b-soft); border-color: #eed3ba; }
+  .mf .card.tint-c { background: var(--c-soft); border-color: #cfd3ee; }
+  .mf .card > :last-child { margin-bottom: 0; }
+  .mf .card h3 { margin-top: 0; }
+  .mf .tablewrap { overflow-x: auto; margin: 14px 0 18px; }
+  .mf table { border-collapse: collapse; width: 100%; font-size: .88rem; margin: 0 0 4px; }
+  .mf caption {
+    caption-side: top; text-align: right; font-size: .8rem; color: var(--muted);
+    padding: 0 0 7px;
+  }
+  .mf th, .mf td { border: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+  .mf thead th { background: var(--soft); font-weight: 600; }
+  .mf td.num, .mf th.num { text-align: center; direction: ltr; font-variant-numeric: tabular-nums; }
+  .mf tbody tr:nth-child(even) td { background: #fcfdfe; }
+  .mf .good { color: #0d6b45; font-weight: 600; }
+  .mf .bad { color: #9c2b1b; font-weight: 600; }
+  .mf .tag {
+    display: inline-block; font-size: .72rem; padding: 1px 7px; border-radius: 5px;
+    background: var(--soft); border: 1px solid var(--line); color: var(--muted);
+  }
+  .mf .formula {
+    direction: ltr; text-align: center; font-family: ui-monospace, Consolas, monospace;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px; margin: 12px 0; font-size: 13px; line-height: 2;
+  }
+  .mf figure { margin: 20px 0 24px; }
+  .mf figcaption { font-size: .82rem; color: var(--muted); margin-top: 9px; line-height: 1.8; }
+  .mf .diagram {
+    direction: ltr; background: var(--soft); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px 14px; overflow-x: auto;
+  }
+  .mf .drow { display: flex; align-items: stretch; gap: 0; min-width: 640px; }
+  .mf .box {
+    flex: 1 1 0; border-radius: 9px; border: 1px solid var(--line); background: #fff;
+    padding: 10px 8px; text-align: center; font-size: 11.5px; line-height: 1.55;
+    font-family: ui-monospace, Consolas, monospace; color: #1e232b;
+  }
+  .mf .box b { display: block; font-size: 12.5px; margin-bottom: 2px; }
+  .mf .box small { color: var(--muted); font-size: 10.5px; }
+  .mf .box.fa { background: var(--a-soft); border-color: #b7d9d6; }
+  .mf .box.fb { background: var(--b-soft); border-color: #e6c8ab; }
+  .mf .box.fc { background: var(--c-soft); border-color: #c9cdf0; }
+  .mf .arw {
+    flex: 0 0 26px; display: flex; align-items: center; justify-content: center;
+    color: #7b8492; font-size: 15px;
+  }
+  .mf .stack { display: flex; flex-direction: column; gap: 8px; min-width: 560px; }
+  .mf .decisions { counter-reset: d; list-style: none; padding: 0; }
+  .mf .decisions > li {
+    counter-increment: d; position: relative; padding: 12px 46px 12px 14px;
+    border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; background: #fff;
+  }
+  .mf .decisions > li::before {
+    content: counter(d); position: absolute; right: 12px; top: 12px;
+    width: 24px; height: 24px; border-radius: 50%; background: var(--a); color: #fff;
+    font-size: 12px; display: flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, monospace;
+  }
+  .mf .hint { font-size: .85rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    .mf { padding: 20px 13px 60px; font-size: 15px; }
+    .mf h1 { font-size: 1.45rem; }
+  }
+</style>
+
+<div class="mf">
+  <div class="kicker">پیش‌نویس معماری — برای تأیید، پیش از پیاده‌سازی</div>
+  <h1>MambaFlow: یک مدل دو بخشی با likelihood دقیق<br><span style="color:var(--muted);font-size:.62em">بخش ۱: flow مامبایی تصویر ↔ لاتنت &nbsp;·&nbsp; بخش ۲: prior مامبایی مخلوطی روی لاتنت</span></h1>
+  <p class="lead">
+    این سند فقط طراحی است. هیچ کدی جز ساخت پوشه نوشته نشده. تصمیم‌های باز در انتهای سند آمده‌اند
+    و تا تأیید شما پیاده‌سازی شروع نمی‌شود.
+  </p>
+  <div class="meta">
+    <span>دیتاست: Tiny-ImageNet-200، نیتیو 64×64</span>
+    <span>تعداد پارامتر: آزاد</span>
+    <span>بدون autoregressive</span>
+    <span>بدون مولتی‌مودال (فاز بعد)</span>
+    <span>۸ دسامبر ۲۰۲۶</span>
+  </div>
+
+  <h2>۱. نقطه‌ای که از آن شروع می‌کنیم</h2>
+  <p>
+    دو ران ۲۰۰ اپوکی تمام‌شده داریم که فقط conditioner عوض می‌شود و همه‌چیز دیگر یکسان است.
+    اعداد زیر اندازه‌گیری‌شده‌اند، نه تخمینی:
+  </p>
+  <div class="tablewrap">
+    <table>
+      <caption>جدول ۱ — نتیجه‌ی دو ران ۲۰۰ اپوکی روی cs-5090 (batch مؤثر 1024، 97 استپ در اپوک)</caption>
+      <thead>
+        <tr>
+          <th>مدل</th>
+          <th class="num">val BPD</th>
+          <th class="num">NLL<br><small>(bits/dim)</small></th>
+          <th class="num">−log-det<br><small>(bits/dim)</small></th>
+          <th class="num">ثانیه / اپوک</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>JET-ViT 52M</td><td class="num">3.2049</td><td class="num">9.0163</td><td class="num bad">5.8114</td><td class="num">135.3</td></tr>
+        <tr><td>JET-MambaVision 52M (پورت وفادار)</td><td class="num">3.9908</td><td class="num">8.9517</td><td class="num bad">4.9588</td><td class="num good">73.5</td></tr>
+        <tr><td><b>شکاف</b></td><td class="num">+0.788</td><td class="num good">−0.065</td><td class="num bad">−0.853</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    یعنی مامبا در «توضیح خود لاتنت» کمی <em>بهتر</em> است، و تمام باخت از ترم تغییرحجم است.
+    این تنها یک عدد نیست؛ جهت طراحی بخش دوم را تعیین می‌کند.
+  </p>
+
+  <h3>دو درسی که مستقیماً به این طراحی می‌رسند</h3>
+  <ol>
+    <li>
+      <b>ضعف پورت در log-det است، نه در چگالی.</b> هر بخشی که دوباره یک تبدیل بی‌جکشنی روی لاتنت بگذارد،
+      همان ترم را دوباره وارد می‌کند و همان باخت را تکرار می‌کند.
+    </li>
+    <li>
+      <b>لاتنت‌ها N(0,I) نیستند.</b> انحراف معیار تجربی لاتنت‌های مامبا ≈ 0.936 و توزیع دنباله‌سنگین/چندقله است.
+      prior گاوسی استاندارد هم بازسازی را خراب می‌کند و هم نمونه‌گیری را. این دقیقاً همان جایی است که
+      بخش دوم باید بنشیند.
+    </li>
+  </ol>
+
+  <h2>۲. تصمیم اصلی: بخش دوم چه جنس مدلی باشد؟</h2>
+  <p>
+    سه گزینه واقعی وجود دارد. تفاوتشان در یک چیز است: آیا بخش دوم <b>ترم تغییرحجم</b> دارد یا نه.
+  </p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>جدول ۲ — گزینه‌های بخش دوم. C بی‌جکشن نیست ولی likelihood دقیق نمی‌دهد.</caption>
+      <thead>
+        <tr><th>گزینه</th><th>خانواده‌ی مدل</th><th class="num">log-det</th><th>likelihood</th><th>حکم</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>A.</b> flow دوم روی لاتنت</td>
+          <td>بی‌جکشن (همان JET، عمیق‌تر)</td>
+          <td class="num bad">دارد</td>
+          <td>دقیق</td>
+          <td>همان ران <code>stage2</code> که الان در حال اجراست. عملاً «JET با ۳۲ لایه». خانواده‌ی مدل عوض نمی‌شود و ضعف log-det برمی‌گردد.</td>
+        </tr>
+        <tr>
+          <td><b>B.</b> prior مامبایی مخلوطی</td>
+          <td>چگالی شرطیِ گروه‌به‌گروه (mixture)</td>
+          <td class="num good">ندارد</td>
+          <td>دقیق</td>
+          <td><b>انتخاب‌شده.</b> چندقله‌بودن لاتنت را مستقیم مدل می‌کند، بدون ترم تغییرحجم، و جای شرطی‌سازی (برچسب/متن) در همان سر آماده است.</td>
+        </tr>
+        <tr>
+          <td><b>C.</b> diffusion / score روی لاتنت</td>
+          <td>CNF یا SDE</td>
+          <td class="num">غیرمستقیم</td>
+          <td>تقریبی (ODE)</td>
+          <td>رد. BPD قابل مقایسه با اعداد بالا نمی‌دهد و هر ارزیابی چند برابر گران‌تر است.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card tint-a">
+    <h3>چرا «flow دوم» جواب سؤال ما نیست — با یک استدلال دو خطی</h3>
+    <p>
+      ترکیب دو بی‌جکشن، خودش یک بی‌جکشن است:
+      <span class="mono">p(x) = p₂(z₁)·|det J₂|⁻¹</span> که <span class="mono">z₁ = f₁(x)</span>، و
+      <span class="mono">f₂∘f₁</span> همان <span class="mono">f</span> است با ۳۲ لایه. پس:
+    </p>
+    <ul>
+      <li>ظرفیت <em>خانواده</em> بیشتر نمی‌شود؛ فقط عمق زیاد می‌شود (که با ۱۶ لایه‌ی بیشتر در همان بخش ۱ هم شدنی است).</li>
+      <li>ترم log-det دوباره ظاهر می‌شود؛ یعنی همان مؤلفه‌ای که ۰٫۸۵۳ بیت/دیم باخت را ساخت، دوباره در مسیر بهینه‌سازی می‌نشیند.</li>
+    </ul>
+    <p>
+      گزینه B هر دو را دور می‌زند: توزیع لاتنت را مستقیم و بدون ژاکوبین مدل می‌کند.
+      و چون بخش ۱ یک بی‌جکشن <em>دقیق</em> است، likelihood کل همچنان دقیق می‌ماند — هیچ کران پایین/ELBO نداریم
+      (این تفاوت اصلی با VAE است).
+    </p>
+  </div>
+
+  <h2>۳. مسئله‌ای که هر طراحی غیر‌اتورگرسیو باید حل کند: نشت</h2>
+  <p>
+    ساده‌ترین ایده این است که یک مامبا روی کل لاتنت بگذاریم و برای هر توکن یک مخلوط گاوسی بخوانیم.
+    این کار <b>از نظر ریاضی غلط</b> است:
+  </p>
+  <div class="formula">
+    p(z) = ∏<sub>t</sub> q(z<sub>t</sub> ; θ<sub>t</sub>(z)) &nbsp;⇒&nbsp; اگر θ<sub>t</sub> به z<sub>t</sub> نگاه کند، p(z) دیگر نرمال‌شده نیست
+  </div>
+  <p>
+    اگر پارامترهای توزیع هر توکن به خودِ آن توکن وابسته باشند، مدل دیگر یک چگالی نیست و BPD بی‌معنا می‌شود.
+    سه راه برای فرار از این نشت وجود دارد:
+  </p>
+  <div class="tablewrap">
+    <table>
+      <caption>جدول ۳ — سه راه معتبر، و اینکه چرا گروه‌بندی انتخاب شد</caption>
+      <thead><tr><th>راه‌حل</th><th>دقیق؟</th><th>مامبای دوجهته حفظ می‌شود؟</th><th>هزینه</th></tr></thead>
+      <tbody>
+        <tr><td>ترتیب توکن‌به‌توکن (AR)</td><td>بله</td><td class="bad">نه — نیاز به ماسک علّی و حذف سلسله‌مراتب</td><td>L گام متوالی</td></tr>
+        <tr><td><b>گروه‌بندی فضایی/کانالی</b></td><td>بله</td><td class="good">بله</td><td>G گام موازی درون هر گروه</td></tr>
+        <tr><td>CNF با میدان مامبا (ODE)</td><td>تقریبی</td><td>بله</td><td>حل عددی ODE در هر ارزیابی</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    گروه‌بندی یعنی: لاتنت را به G گروه <em>ناهم‌پوشان</em> بشکن، و برای هر گروه فقط با نگاه به گروه‌های
+    قبلی یک چگالی مخلوطی بخوان. این عیناً همان کاری است که لایه‌های <code>Coupling</code> فعلی می‌کنند
+    (شرطی‌شدن روی نیمه‌ی مشاهده‌شده)؛ فقط سرِ خروجی از «تبدیل آفین» به «مخلوط گاوسی» عوض می‌شود.
+  </p>
+
+  <h2>۴. معماری</h2>
+
+  <h3>بخش ۱ — همان flow مامبایی که ساختیم (بدون تغییر ساختاری)</h3>
+  <figure>
+    <div class="diagram">
+      <div class="drow">
+        <div class="box"><b>x</b><small>64×64×3<br>[-1,1] + dequant</small></div>
+        <div class="arw">→</div>
+        <div class="box"><b>patchify</b><small>p=4<br>256 tokens</small></div>
+        <div class="arw">→</div>
+        <div class="box fa"><b>16 × Coupling</b><small>4×channels + 1×spatial<br>MambaVision U-Net</small></div>
+        <div class="arw">→</div>
+        <div class="box"><b>z₁</b><small>256 × 48<br>D = 12,288</small></div>
+      </div>
+    </div>
+    <figcaption>
+      شکل ۱ — بخش ۱. هر لایه با یک conditioner از نوع MambaVision (dim 26/52/104/208، عمق [1,3,4,4]،
+      پنجره‌های [8,8,14,7] که به نقشه کلمپ می‌شوند) پارامترهای آفین نیمه‌ی پنهان را می‌سازد و یک
+      <span class="mono">log-det</span> برمی‌گرداند. این بخش عیناً کد موجود است.
+    </figcaption>
+  </figure>
+
+  <h3>بخش ۲ — prior مامبایی مخلوطی، ۱۶ گام گروه‌به‌گروه، بدون ژاکوبین</h3>
+  <figure>
+    <div class="diagram">
+      <div class="stack">
+        <div class="drow">
+          <div class="box fb"><b>step 1</b><small>model group A₁ | ∅</small></div>
+          <div class="arw">→</div>
+          <div class="box fb"><b>step 2</b><small>model A₂ | A₁</small></div>
+          <div class="arw">→</div>
+          <div class="box"><b>…</b><small>16 steps</small></div>
+          <div class="arw">→</div>
+          <div class="box fb"><b>step 16</b><small>model A₁₆ | A₁…A₁₅</small></div>
+        </div>
+        <div class="drow">
+          <div class="box fc"><b>π, μ, σ</b><small>K = 8 per element</small></div>
+          <div class="arw">+</div>
+          <div class="box fc"><b>MambaVision U-Net</b><small>bidirectional<br>sees observed groups only</small></div>
+          <div class="arw">→</div>
+          <div class="box"><b>−log q</b><small>logsumexp over K<br>no log-det</small></div>
+          <div class="arw">=</div>
+          <div class="box"><b>NLL(z₁)</b><small>bits/dim, exact</small></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>
+      شکل ۲ — بخش ۲. پارتیشن‌ها همان‌های بخش ۱ هستند (channel split و سه الگوی spatial: شطرنجی،
+      راه‌راه عمودی، راه‌راه افقی، با نسخه‌های معکوس)، پس هر دو بخش روی یک اسکلت می‌نشینند.
+      تفاوت فقط در سرِ خروجی است: به‌جای <span class="mono">(bias, scale)</span>، سه دسته پارامتر
+      <span class="mono">π, μ, log σ</span> برای هر عنصر.
+    </figcaption>
+  </figure>
+
+  <p>سه ویژگی که این طراحی را از «flow دوم» جدا می‌کند:</p>
+  <ul>
+    <li><b>هیچ ژاکوبینی نیست.</b> ضعف ۰٫۸۵ بیت/دیم پورت مامبا اصلاً وارد معادله نمی‌شود.</li>
+    <li><b>چندقله‌بودن صریح است.</b> هر عنصر K=8 مود دارد؛ توزیع‌های دنباله‌سنگین لاتنت با دو سه مود بازنمایی می‌شوند، بدون اینکه به عمق بیشتری نیاز باشد.</li>
+    <li><b>جای شرطی‌سازی خالی است.</b> همان سر می‌تواند یک ورودی اختیاری (بردار برچسب کلاس، یا embedding متن) بگیرد و تبدیل شود به prior شرطی — این همان بخش دومِ مولتی‌مودالی است که فعلاً پارک شده، بدون بازطراحی.</li>
+  </ul>
+
+  <h3>نمونه‌گیری</h3>
+  <figure>
+    <div class="diagram">
+      <div class="drow">
+        <div class="box fb"><b>sample z₁</b><small>16 steps, K-mixture<br>no N(0,I)</small></div>
+        <div class="arw">→</div>
+        <div class="box fa"><b>part 1 inverse</b><small>16 coupling layers<br>+ unpatchify</small></div>
+        <div class="arw">→</div>
+        <div class="box"><b>x̂</b><small>64×64×3</small></div>
+      </div>
+    </div>
+    <figcaption>
+      شکل ۳ — زنجیره‌ی تولید. برخلاف امروز، نقطه‌ی شروع دیگر <span class="mono">N(0,I)</span> نیست؛
+      از خود prior یادگرفته نمونه می‌کشیم، پس عدم‌تطابق prior/latent که نمونه‌ها را خراب می‌کرد حذف می‌شود.
+    </figcaption>
+  </figure>
+
+  <h2>۵. حساب‌وکتاب likelihood</h2>
+  <p>
+    چون بخش ۱ بی‌جکشن است و بخش ۲ یک چگالی دقیق روی لاتنت می‌دهد، BPD کل دقیق است و به‌صورت جمع دو جزء
+    تجزیه می‌شود:
+  </p>
+  <div class="formula">
+    BPD = [ −log p₂(z₁) − log|det J₁| + D·ln(127.5) ] / (D·ln 2)<br>
+    = <b>bpd₂ + 6.9941 − 4.9588</b> = bpd₂ + <b>2.0353</b>
+  </div>
+  <p class="hint">
+    <span class="mono">D = 256 × 48 = 12,288</span>، ثابت دی‌کوانتیزه‌سازی
+    <span class="mono">log₂(127.5) = 6.9941</span>، و log-det اندازه‌گیری‌شده‌ی بخش ۱ برابر 4.9588 بیت/دیم.
+  </p>
+
+  <div class="card tint-c">
+    <h3>دروازه‌ی صحت در گام صفر</h3>
+    <p>
+      سرِ مخلوطی را طوری مقدارگذاری می‌کنیم که در ابتدا دقیقاً <span class="mono">N(0,1)</span> باشد
+      (<span class="mono">π</span> یکنواخت، <span class="mono">μ=0</span>، <span class="mono">σ=1</span>).
+      آن‌وقت NLL لاتنت باید همان عدد آشنای ۱٫۹۵۷۶ باشد و BPD کل باید ‎۳٫۹۹۲۹±نویز‎ در بیاید — یعنی
+      قاعدتاً ۳٫۹۹۰۸. اگر این عدد درنیامد، پیاده‌سازی غلط است. بعد از آن، <em>هر</em> کاهش در NLL لاتنت
+      مستقیماً و بدون ابهام به BPD کل منتقل می‌شود.
+    </p>
+    <p>
+      به همین ترتیب، عدد ۱٫۱۶۹۷ = 3.2049 − 2.0353 سقف ممکن است: اگر prior به آن برسد، مدل مامبایی
+      با ران ViT برابر می‌شود. این عدد را برای مقیاس‌گذاری انتظارات می‌نویسیم، نه به‌عنوان هدف.
+    </p>
+  </div>
+
+  <h2>۶. پیکربندی پیشنهادی</h2>
+  <div class="tablewrap">
+    <table>
+      <caption>جدول ۴ — پیکربندی نسخه ۱. اندازه‌ی پارامتر آزاد است، پس هر دو بخش متوسط/بزرگ پیشنهاد می‌شود.</caption>
+      <thead><tr><th>مؤلفه</th><th>بخش ۱ (flow)</th><th>بخش ۲ (prior مخلوطی)</th></tr></thead>
+      <tbody>
+        <tr><td>ورودی</td><td class="num">64×64×3</td><td class="num">256 × 48 لاتنت</td></tr>
+        <tr><td>توکن‌ها</td><td class="num">256 (patch 4)</td><td class="num">256 (همان شبکه)</td></tr>
+        <tr><td>تعداد گام</td><td class="num">16 لایه</td><td class="num">16 گروه</td></tr>
+        <tr><td>پارتیشن</td><td class="num">4×channels + 1×spatial</td><td class="num">همان</td></tr>
+        <tr><td>خروجی conditioner</td><td class="num">24 + 24 (bias, scale)</td><td class="num">24·K·3 (π, μ, logσ)</td></tr>
+        <tr><td>K (مود)</td><td class="num">—</td><td class="num">8</td></tr>
+        <tr><td>عرض کانال</td><td class="num">26/52/104/208</td><td class="num">32/64/128/256 (بزرگ‌تر)</td></tr>
+        <tr><td>عمق مراحل</td><td class="num">[1,3,4,4]</td><td class="num">[2,3,4,4]</td></tr>
+        <tr><td>پارامتر</td><td class="num">≈ 51.6M</td><td class="num">≈ 90–110M (تخمین)</td></tr>
+        <tr><td>ترم ژاکوبین</td><td class="num">دارد</td><td class="num good">ندارد</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>نکات عددی که از قبل می‌دانیم دردسر می‌شوند</h3>
+  <ul>
+    <li><span class="mono">logsumexp</span> و کل مسیر احتمال در <span class="mono">float32</span> محاسبه شود، نه bf16. bf16 برای گرادیان خوب است، برای تفاضل اعداد بزرگ نه.</li>
+    <li><span class="mono">σ = softplus(logσ) + 1e-3</span> کف داشته باشد؛ وگرنه یک مود می‌تواند روی یک نقطه فروبپاشد و NLL را منفی بی‌نهایت کند.</li>
+    <li>کف روی <span class="mono">π</span> (مثلاً 1e-4) تا هیچ مودی کامل خاموش نشود؛ مودهای مرده در نمونه‌گیری خودشان را نشان می‌دهند.</li>
+    <li>BatchNorm همان رفتار گذرای آشنای خودش را دارد (اسپایک‌های val در اپوک‌های ۲۶/۳۳/۵۰/۵۲ در ران قبلی). این را از قبل انتظار داریم و با میانگین متحرک وال گزارش می‌کنیم.</li>
+  </ul>
+
+  <h2>۷. زمان و منابع</h2>
+  <div class="tablewrap">
+    <table>
+      <caption>جدول ۵ — مبنا: ۱۰۰٬۰۰۰ تصویر در اپوک، batch مؤثر 1024. ستون آخر تخمین است، نه اندازه‌گیری.</caption>
+      <thead><tr><th>فاز</th><th class="num">ثانیه / اپوک</th><th class="num">۲۰۰ اپوک</th><th>مبنا</th></tr></thead>
+      <tbody>
+        <tr><td>بخش ۱ (flow)</td><td class="num">73.5</td><td class="num">≈ 4.1 ساعت</td><td class="good">اندازه‌گیری‌شده (ران ۲۰۰ اپوکی موجود)</td></tr>
+        <tr><td>بخش ۲ (prior)</td><td class="num">≈ 75–95</td><td class="num">≈ 4.2–5.3 ساعت</td><td>تخمین: همان ۱۶ conditioner، سرِ سنگین‌تر</td></tr>
+        <tr><td>ارزیابی + نمونه‌گیری</td><td class="num">—</td><td class="num">≈ ۲۰ دقیقه</td><td>۱۶ گام متوالی، بدون گرادیان</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    نکته‌ی مهم: بخش ۱ لازم نیست از صفر آموزش ببیند. چک‌پوینت ۲۰۰ اپوکی موجود
+    (<span class="mono">jet_mambavision_52m_original_200ep/best.pt</span>، BPD 3.9908) به‌عنوان نقطه‌ی شروع
+    بخش ۱ استفاده می‌شود، پس هزینه‌ی واقعی این پروژه فقط آموزش بخش ۲ است: حدود ۴ تا ۵ ساعت روی 5090.
+  </p>
+
+  <h2>۸. طرح آزمایش</h2>
+  <p>
+    بخش ۲ روی لاتنت‌های <em>یخ‌زده</em> آموزش می‌بیند. این کار دو مزیت دارد: ارزان است، و اثر prior را
+    از اثر flow جدا می‌کند. بعد یک مرحله‌ی اختیاری fine-tune مشترک اضافه می‌شود.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <caption>جدول ۶ — بازوهای آزمایش. هر بازو یک عدد BPD دقیق می‌دهد.</caption>
+      <thead><tr><th class="num">#</th><th>بازو</th><th>چه چیزی را جواب می‌دهد</th><th class="num">BPD انتظاری</th></tr></thead>
+      <tbody>
+        <tr><td class="num">۱</td><td>بخش ۱ + prior گاوسی <span class="mono">N(0,I)</span></td><td>خط پایه‌ی موجود</td><td class="num">3.9908</td></tr>
+        <tr><td class="num">۲</td><td>بخش ۱ + flow دوم (ران <code>stage2</code> جاری)</td><td>آیا عمق بیشتر کمکی می‌کند؟</td><td class="num">≤ 3.99</td></tr>
+        <tr><td class="num">۳</td><td><b>بخش ۱ + prior مخلوطی</b></td><td>آیا خانواده‌ی درست، بدون log-det، بهتر است؟</td><td class="num">هدف: &lt; 3.99</td></tr>
+        <tr><td class="num">۴</td><td>ViT + همان prior مخلوطی</td><td>کنترل: بهبود از prior است یا از flow؟</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    بازوی ۴ برای داوری حیاتی است: اگر همان prior روی لاتنت‌های ViT هم همان‌قدر بهبود بدهد، نتیجه می‌شود
+    «prior مهم است» نه «مامبا مهم است». هر دو عدد را گزارش می‌کنیم.
+  </p>
+
+  <h2>۹. ساختار پوشه و فایل‌ها</h2>
+  <pre>mambaflow/
+  DESIGN.html              ← همین سند
+  README.md                ← خلاصه‌ی اجرا و وضعیت
+  configs/
+    flow_mv64.json         ← بخش ۱ (کپی پیکربندی موجود، برای بازتولید)
+    prior_mixture64.json   ← بخش ۲
+  src/
+    jet.py                 ← کپی مستقل (بخش ۱، بی‌جکشن)
+    mambavision.py         ← کپی مستقل conditioner
+    mixture_head.py        ← سرِ مخلوطی: π, μ, logσ + logsumexp
+    mixture_prior.py       ← ۱۶ گام گروه‌به‌گروه روی لاتنت
+    data.py                ← Tiny-ImageNet + likelihood_terms
+    train_flow.py          ← آموزش/ارزیابی بخش ۱
+    train_prior.py         ← آموزش/ارزیابی بخش ۲ (روی لاتنت یخ‌زده)
+    bake_latents.py        ← z₁ = flow(x) با seed ثابت
+    sample.py              ← نمونه‌گیری دو مرحله‌ای
+  scripts/
+    run_prior.sh  status.sh  watchdog.sh
+  outputs/  checkpoints/  reports/</pre>
+  <p class="hint">
+    پوشه کاملاً مستقل است تا مثل پروژه‌های قبلی بدون وابستگی به repo ریشه اجرا شود؛
+    فقط سه فایل <span class="mono">jet.py</span>، <span class="mono">mambavision.py</span>،
+    <span class="mono">data.py</span> کپی می‌شوند و نسخه‌ی اصلی دست‌نخورده می‌ماند.
+    سرِ مخلوطی به‌صورت subclass نوشته می‌شود تا فایل پورت وفادار تغییر نکند.
+  </p>
+
+  <h2>۱۰. نقشه‌ی راه و معیار پذیرش هر فاز</h2>
+  <div class="tablewrap">
+    <table>
+      <caption>جدول ۷ — هیچ فازی بدون عبور از معیار پذیرش فاز قبل شروع نمی‌شود.</caption>
+      <thead><tr><th class="num">فاز</th><th>کار</th><th>معیار پذیرش</th><th class="num">زمان</th></tr></thead>
+      <tbody>
+        <tr><td class="num">P0</td><td>اسکلت + smoke (۸ استپ)</td><td>دروازه‌ی صفر: BPD کل = 3.99 ± 0.01؛ پارامترها و شکل تانسورها چاپ شوند</td><td class="num">۱ ساعت</td></tr>
+        <tr><td class="num">P1</td><td>bake لاتنت‌های train/val از چک‌پوینت موجود</td><td>بازسازی بی‌خطا: <span class="mono">inverse(z₁)</span> تصویر اصلی را برگرداند (اختلاف ~0)</td><td class="num">۲۰ دقیقه</td></tr>
+        <tr><td class="num">P2</td><td>آموزش بخش ۲</td><td>NLL لاتنت روی val از ۱٫۹۵۷۶ پایین بیاید و ۲۰ اپوک آخر نزولی/تخت باشد، نه نویزی</td><td class="num">۴–۵ ساعت</td></tr>
+        <tr><td class="num">P3</td><td>نمونه‌گیری + تشخیص</td><td>هیستوگرام σ لاتنت نمونه‌شده ≈ σ تجربی؛ گرید نمونه بدون NaN و بدون فروپاشی</td><td class="num">۳۰ دقیقه</td></tr>
+        <tr><td class="num">P4</td><td>بازوی ViT + گزارش</td><td>هر چهار بازو با یک اسکریپت و یک جدول</td><td class="num">۴–۵ ساعت</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>۱۱. ریسک‌ها و مهارشان</h2>
+  <div class="tablewrap">
+    <table>
+      <caption>جدول ۸ — ریسک‌ها به ترتیب احتمال. هیچ‌کدام توقف پروژه نیست، فقط زمان می‌برد.</caption>
+      <thead><tr><th>ریسک</th><th>نشانه</th><th>مهار</th></tr></thead>
+      <tbody>
+        <tr><td>فروپاشی مودها (فقط یک مود زنده بماند)</td><td>آنتروپی π به صفر میل کند</td><td>کف π، مقدارگذاری اولیه‌ی یکنواخت، لاگ آنتروپی در هر اپوک</td></tr>
+        <tr><td>بیش‌برازش روی ۱۰۰k تصویر با ~۱۰۰M پارامتر</td><td>val NLL بعد از اپوک X بالا برود</td><td>ذخیره‌ی best روی val، weight decay، توقف زودهنگام</td></tr>
+        <tr><td>ناپایداری عددی در logsumexp</td><td>NLL منفی یا جهش‌های بزرگ</td><td>محاسبه در fp32، کف σ، clip گرادیان 1.0</td></tr>
+        <tr><td>وابستگی نمونه‌ها بین گام‌ها</td><td>لکه‌های ناسازگار در نمونه‌ها</td><td>این خاصیت ذاتی مدل‌های غیر AR است؛ در گزارش صریح گفته می‌شود و در فاز ۲ با گام‌های ریزتر بهتر می‌شود</td></tr>
+        <tr><td>گم شدن مسیر در ۱۶ گام شرطی</td><td>خطای پیاده‌سازی که با دروازه‌ی صفر لو می‌رود</td><td>دروازه‌ی صفر در P0 قبل از هر آموزش طولانی</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>۱۲. آنچه عمداً در نسخه ۱ نیست</h2>
+  <ul>
+    <li><b>مولتی‌مودال.</b> پارک شده؛ جای آن در سرِ مخلوطی به‌صورت یک ورودی اختیاری رزرو است، بدون بازطراحی.</li>
+    <li><b>اتورگرسیو.</b> به‌هیچ‌وجه؛ ترتیب گروه‌ها پارتیشن فضایی/کانالی است، نه ترتیب رستری، و هر گام دوجهته است.</li>
+    <li><b>رزولوشن ۱۲۸.</b> دیتاست نیتیو ۶۴ است؛ آپسمپل فقط یادگیری خود درون‌یابی است و BPD را غیرقابل‌مقایسه می‌کند.</li>
+    <li><b>diffusion روی لاتنت.</b> likelihood دقیق نمی‌دهد.</li>
+  </ul>
+
+  <h2>۱۳. تصمیم‌هایی که منتظر تأیید شماست</h2>
+  <ol class="decisions">
+    <li>
+      <b>خانواده‌ی بخش ۲ = مخلوط گاوسی گروه‌به‌گروه</b> (گزینه B).<br>
+      <span class="hint">جایگزین: flow دوم (که همین حالا در حال اجراست و نقش بازوی کنترل را بازی می‌کند).</span>
+    </li>
+    <li>
+      <b>۱۶ گام با همان پارتیشن‌های JET</b>، به‌جای ۴ گروه درشت یا ۲ گروه شطرنجی.<br>
+      <span class="hint">۱۶ گام یعنی کیفیت شرطی‌سازی بیشتر و هزینه‌ی برابر با بخش ۱. اگر سرعت مهم‌تر است، ۴ گام هم معتبر است.</span>
+    </li>
+    <li>
+      <b>K = 8 مود و عرض کانال 32/64/128/256 برای بخش ۲.</b><br>
+      <span class="hint">چون پارامتر آزاد است، بزرگ‌ترش می‌کنیم؛ اگر بیش‌برازش دیدیم، K و عرض کم می‌شود.</span>
+    </li>
+    <li>
+      <b>بخش ۱ از چک‌پوینت موجود warm-start شود</b>، نه از صفر.<br>
+      <span class="hint">در این صورت تنها هزینه‌ی جدید ۴–۵ ساعت آموزش بخش ۲ است. اگر بازتولید کامل از صفر می‌خواهید، ۴ ساعت دیگر اضافه می‌شود.</span>
+    </li>
+    <li>
+      <b>نام.</b> «MambaFlow» قبلاً برای دو مقاله‌ی متفاوت استفاده شده (optical flow، arXiv 2503.07046؛ scene flow، arXiv 2502.16907).<br>
+      <span class="hint">نام پوشه همان <span class="mono">mambaflow</span> می‌ماند که گفتید؛ برای مقاله بعداً یک پسوند مثل <span class="mono">MambaFlow-JET</span> پیشنهاد می‌شود.</span>
+    </li>
+  </ol>
+
+  <div class="card">
+    <p style="margin:0">
+      <b>اگر تأیید کنید</b>، ترتیب اجرا این است: P0 (اسکلت + دروازه‌ی صفر) → P1 (bake لاتنت) → P2 (آموزش بخش ۲ روی 5090 با
+      <span class="mono">screen</span> + watchdog) → P3 (نمونه) → P4 (بازوی ViT و گزارش). اولین چیزی که تحویل می‌دهم
+      عدد دروازه‌ی صفر است، چون تا آن عدد درنیاید هیچ آموزش طولانی‌ای معنا ندارد.
+    </p>
+  </div>
+</div>
