@@ -27,6 +27,27 @@ jet_mambavision_in1k_64|configs/imagenet1k_64_mambavision.json|outputs/jet_mamba
 jet_mambavision_in1k_32|configs/imagenet1k_32_mambavision.json|outputs/jet_mambavision_in1k_32_200ep|200
 "
 
+# Operator gate: if $RUN_ROOT/logs/campaign.queue exists and is non-empty, only the
+# arm names listed in it (one per line, # comments allowed) are eligible.  This is
+# how an arm is put on hold without editing this file and without disturbing a
+# trainer that is already running -- watchgod.sh honours the same file, so the
+# cron tick does not relaunch a sequencer that was asked to stay out of an arm.
+# Delete the file to go back to the full list.
+QUEUE=${QUEUE:-$LOGDIR/campaign.queue}
+if [ -s "$QUEUE" ]; then
+  keep=$(sed -e 's/#.*//' -e 's/[[:space:]]//g' "$QUEUE" | awk 'NF')
+  eligible=""
+  for spec in $JOBS; do
+    arm=${spec%%|*}
+    if printf '%s\n' "$keep" | grep -qxF "$arm"; then
+      eligible+="$spec"$'\n'
+    else
+      stamp "hold $arm -- excluded by $QUEUE"
+    fi
+  done
+  JOBS=$eligible
+fi
+
 cd "$RUN_ROOT" || exit 1
 
 for spec in $JOBS; do

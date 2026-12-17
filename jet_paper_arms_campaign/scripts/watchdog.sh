@@ -8,7 +8,8 @@
 #   2. a live campaign.sh / train.py for one of our arms.
 #   3. a live (or just-created, not yet reaped) screen session.
 #   4. a foreign GPU trainer on this box -- never fight another job for the 5090.
-#   5. metrics.csv of every arm already at its epoch target.
+#   5. metrics.csv of every arm already at its epoch target, restricted to the arms
+#      that logs/campaign.queue still selects (see campaign.sh).
 set -uo pipefail
 
 RUN_ROOT=${RUN_ROOT:-/home/cs/jet_run}
@@ -27,8 +28,10 @@ exec 9>"$LOCK"
 flock -n 9 || exit 0
 stamp() { echo "[$(date '+%F %T')] $*" >>"$LOG"; }
 
-# 2/3: something of ours already running?
-if pgrep -f 'campaign.sh' >/dev/null 2>&1 \
+# 2/3: something of ours already running?  The sequencer pattern is anchored on the
+# interpreter so that an operator whose command line merely *mentions* campaign.sh
+# (grep/vim/tail) does not silently disable this guard.
+if pgrep -f '(bash|sh) .*campaign\.sh' >/dev/null 2>&1 \
    || pgrep -f 'jet_mambavision_cifar10/train.py' >/dev/null 2>&1 \
    || pgrep -f 'jet_mambavision_in1k_64/train.py' >/dev/null 2>&1 \
    || pgrep -f 'jet_mambavision_in1k_32/train.py' >/dev/null 2>&1; then
@@ -42,10 +45,17 @@ if pgrep -f 'floma/src/train.py|src/train_v3.py|train_latent_flow.py' >/dev/null
   exit 0
 fi
 
-# 5: everything done?
+# 5: everything done?  An arm excluded by logs/campaign.queue is not "pending" --
+# campaign.sh honours the same file, so relaunching for it would be a no-op tick.
+QUEUE=$RUN_ROOT/logs/campaign.queue
+keep=""
+if [ -s "$QUEUE" ]; then
+  keep=$(sed -e 's/#.*//' -e 's/[[:space:]]//g' "$QUEUE" | awk 'NF')
+fi
 pending=0
 while IFS=':' read -r arm out epochs; do
   [ -n "$arm" ] || continue
+  if [ -n "$keep" ] && ! printf '%s\n' "$keep" | grep -qxF "$arm"; then continue; fi
   metrics="$RUN_ROOT/$out/metrics.csv"
   last=0
   if [ -f "$metrics" ]; then
@@ -55,7 +65,7 @@ while IFS=':' read -r arm out epochs; do
   if [ "$last" -lt "$epochs" ]; then pending=1; fi
 done <<<"$ARMS"
 if [ "$pending" -eq 0 ]; then
-  stamp "all arms at target -- standing down"
+  stamp "all queued arms at target -- standing down"
   exit 0
 fi
 

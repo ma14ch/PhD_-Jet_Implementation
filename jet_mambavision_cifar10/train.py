@@ -1,7 +1,7 @@
 """Train JET with a hierarchical MambaVision coupling backbone, paper protocol.
 
 Same model as ``jet_mambavision_52m_original``; the dataset layer follows
-arXiv:2412.15129 section 3 -- ImageNet-1k / CIFAR-10 at 64x64 or 32x32, no
+arXiv:2412.15129 section 3 -- CIFAR-10 at its native 32x32 resolution, no
 augmentation, cosine decay, and the official validation metric (mean BPD on the
 full held-out split, plus ``train[:4096]`` as minitrain).
 
@@ -12,7 +12,7 @@ MambaVision paper: Hatamizadeh, Kautz.
 
 Faithful-port MambaVision variant implemented here
 --------------------------------------------------
-* 64x64 RGB images, patch 4 -> K=256 tokens of dimension 48.
+* 32x32 RGB images, patch 2 -> K=256 tokens of dimension 12.
 * 16 coupling layers; each coupling uses a 4-stage MambaVision U-Net:
   16x16 CNN -> 8x8 CNN -> 4x4 MambaVision+attention -> 2x2 MambaVision+attention,
   then a decoder with skip connections back to 16x16.
@@ -21,15 +21,15 @@ Faithful-port MambaVision variant implemented here
   stem, bare strided downsample, geometric stage widths dim*2**i, heads
   [2,4,8,16], reference _init_weights).  See mambavision.py for the full list of
   departures -- DropPath is the only reference component that is omitted.
-* Width dim=26 gives **51,597,376 parameters** (3,224,836 per coupling layer,
-  every coupling equal), i.e. 0.59% under the ViT 52M rung rather than an exact
+* Width dim=26 gives **51,498,880 parameters** (3,218,680 per coupling layer,
+  every coupling equal), i.e. 0.78% under the ViT 52M rung rather than an exact
   match.  There is no parameter-budget gate in this variant.
 * AdamW, lr 3e-4, weight decay 1e-5, beta2 0.95, gradient clip 1.0.
 * Cosine decay with 10% linear warmup.
 * Dequantization U(0, 1/127.5) on inputs in [-1, 1], in training and evaluation.
 * NLL in bits per dimension with the correction log(127.5) added per element.
 
-The effective batch is 1024 (micro-batch 64 x 16 accumulation in the default
+The effective batch is 1024 (micro-batch 512 x 2 accumulation in the default
 config). See README.md for measured throughput and the speed rationale.
 
 Run from anywhere:

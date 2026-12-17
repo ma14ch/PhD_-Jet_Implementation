@@ -1,7 +1,7 @@
 """Train JET with a hierarchical MambaVision coupling backbone, paper protocol.
 
 Same model as ``jet_mambavision_52m_original``; the dataset layer follows
-arXiv:2412.15129 section 3 -- ImageNet-1k / CIFAR-10 at 64x64 or 32x32, no
+arXiv:2412.15129 section 3 -- downsampled ImageNet-1k at 64x64, no
 augmentation, cosine decay, and the official validation metric (mean BPD on the
 full held-out split, plus ``train[:4096]`` as minitrain).
 
@@ -29,7 +29,7 @@ Faithful-port MambaVision variant implemented here
 * Dequantization U(0, 1/127.5) on inputs in [-1, 1], in training and evaluation.
 * NLL in bits per dimension with the correction log(127.5) added per element.
 
-The effective batch is 1024 (micro-batch 64 x 16 accumulation in the default
+The effective batch is 1024 (micro-batch 512 x 2 accumulation in the default
 config). See README.md for measured throughput and the speed rationale.
 
 Run from anywhere:

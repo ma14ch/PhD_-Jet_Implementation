@@ -37,6 +37,36 @@ screen -dmS jetcampaign bash -lc 'bash /home/cs/jet_run/jet_paper_arms_campaign/
 3. خروج غیرصفر → کمپین را متوقف می‌کند (watchdog بعداً همان نقطه را ادامه می‌دهد،
    ولی بی‌صدا یک crash را تکرار نمی‌کند).
 
+### ۲.۱ نگه‌داشتن یک arm (gate)
+
+از ۲۰۲۶-۱۲-۱۷ به تصمیم اپراتور **فقط `jet_mambavision_cifar10` مجاز به اجراست**
+و دو arm اینگنت به تعویق افتاده‌اند. دو لایه برای این کار نصب شده:
+
+1. `logs/campaign.queue` — اگر این فایل وجود داشته باشد، `campaign.sh` و
+   `watchdog.sh` هر دو **فقط** نام‌های داخل آن را جدی می‌گیرند؛ بقیه با stamp
+   `hold <arm> -- excluded by ...` رد می‌شوند و watchdog هم آن‌ها را pending
+   حساب نمی‌کند (وگرنه هر ۵ دقیقه یک screen بی‌مصرف می‌ساخت).
+2. تغییر نام config کامل دو arm اینگنت به `*.json.hold` روی باکس. این لایه برای
+   **همان فرآیندِ در حال اجرای** `campaign.sh` لازم است: bash بدنهٔ اسکریپت را
+   یک‌بار خوانده و `JOBS` را گسترش داده، پس فایل جدید روی آن اثری ندارد — ولی
+   شاخهٔ `MISSING $arm` در کد قدیمی هم هست و configِ نبودن را skip می‌کند.
+
+    ```bash
+    ssh jet5090 'ls -1 /home/cs/jet_run/jet_mambavision_in1k_*/configs/*.hold'
+    ```
+
+برای آزاد کردن دوباره، هم نام configها را برگردانید و هم queue را ویرایش/حذف کنید:
+
+```bash
+ssh jet5090 'cd /home/cs/jet_run && \
+  for p in jet_mambavision_in1k_64/configs/imagenet1k_64_mambavision jet_mambavision_in1k_32/configs/imagenet1k_32_mambavision; do mv "$p.json.hold" "$p.json"; done && \
+  printf "jet_mambavision_cifar10\njet_mambavision_in1k_64\njet_mambavision_in1k_32\n" > logs/campaign.queue'
+```
+
+**هیچ‌وقت `campaign.sh` را با kill متوقف نکنید** تا arm در حال اجرا نگه داشته
+شود: python فرزند در همان process group است و با مردن والد SIGHUP می‌گیرد —
+دقیقاً همان چیزی که اجرای ۲۰۰ epoch قبلی را در epoch ۵۸ کشت.
+
 ## ۳. watchdog
 
 `scripts/watchdog.sh` با cron هر ۵ دقیقه. پنج گارد به همین ترتیب، که هیچ‌کدام
@@ -47,7 +77,9 @@ screen -dmS jetcampaign bash -lc 'bash /home/cs/jet_run/jet_paper_arms_campaign/
 3. زنده‌بودن screen `jetcampaign`.
 4. زنده‌بودن یک مربی **غیره** روی باکس (`floma/src/train.py`، `src/train_v3.py`،
    `train_latent_flow.py`) → کمپین عقب می‌نشیند؛ GPU مشترک است.
-5. `metrics.csv` هر سه arm به ۲۰۰ → «all arms at target».
+5. `metrics.csv` هر arm **که در queue هست** به ۲۰۰ → «all queued arms at target».
+   الگوی گارد ۲ روی مفسر لنگر شده (`(bash|sh) .*campaign\.sh`) تا یک `grep`/`vim`
+   که فقط نام فایل در دستورشان هست، گارد را خاموش نکند.
 
 نصب cron (یک‌بار، روی باکس):
 
