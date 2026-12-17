@@ -1,0 +1,254 @@
+<style>
+  .lp {
+    --ink:#14171c; --muted:#5b6472; --line:#d7dde7; --soft:#f5f7fb;
+    --a:#0e6b66; --a-soft:#e7f3f1; --b:#33427f; --b-soft:#eceef8; --c:#8a551b; --c-soft:#fbf1e4;
+    max-width:1120px; margin:0 auto; padding:26px 20px 80px; color:var(--ink);
+    font-family:"Vazirmatn","Sahel","IRANSans","Noto Naskh Arabic",Tahoma,sans-serif;
+    line-height:1.9; font-size:15.5px; text-align:right;
+  }
+  .lp *{box-sizing:border-box}
+  .lp h1{font-size:1.62rem;line-height:1.5;margin:0 0 4px}
+  .lp h2{font-size:1.18rem;margin:30px 0 10px;padding-right:11px;border-right:4px solid var(--a)}
+  .lp h3{font-size:1rem;margin:20px 0 6px}
+  .lp p{margin:0 0 10px}
+  .lp .sub{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .lp code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;direction:ltr;unicode-bidi:embed;background:var(--soft);padding:1px 5px;border-radius:4px}
+  .lp pre{direction:ltr;text-align:left;background:#0f131a;color:#e8ebf1;padding:14px 16px;border-radius:10px;overflow-x:auto;
+          font-family:ui-monospace,Consolas,monospace;font-size:12.8px;line-height:1.72;margin:0}
+  .lp .formula{border:2px solid var(--a);border-radius:12px;background:#fff;margin:0 0 16px;overflow:hidden}
+  .lp .formula .head{background:var(--a);color:#fff;font-size:.86rem;letter-spacing:.04em;padding:6px 14px}
+  .lp .formula .body{padding:14px 16px 4px}
+  .lp table{border-collapse:collapse;width:100%;font-size:.86rem;margin:10px 0}
+  .lp caption{caption-side:top;text-align:right;font-size:.79rem;color:var(--muted);padding:0 0 6px}
+  .lp th,.lp td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+  .lp thead th{background:var(--soft);font-weight:700}
+  .lp td.k{white-space:nowrap;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12.4px}
+  .lp td.v{white-space:nowrap;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12.4px}
+  .lp td.num{text-align:center;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lp .wrap{overflow-x:auto}
+  .lp .card{border:1px solid var(--line);border-radius:11px;padding:13px 16px;margin:12px 0;background:#fff}
+  .lp .card.a{background:var(--a-soft);border-color:#bcdcd8}
+  .lp .card.b{background:var(--b-soft);border-color:#cdd2ee}
+  .lp .card.c{background:var(--c-soft);border-color:#eed3b6}
+  .lp .card>:last-child{margin-bottom:0}
+  .lp .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .lp .tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:5px;background:var(--soft);border:1px solid var(--line);color:var(--muted);margin-left:6px}
+  .lp .tot{font-size:1.05rem;font-weight:700}
+  .lp .hint{font-size:.84rem;color:var(--muted)}
+  @media(max-width:760px){.lp{padding:18px 12px 60px;font-size:15px}.lp h1{font-size:1.32rem}.lp .two{grid-template-columns:1fr}}
+  @media print{.lp{max-width:none;padding:0}.lp pre{font-size:10.6px}}
+</style>
+
+<div class="lp">
+  <h1>FLoMA-v3 — تابع هدف نهایی و همهٔ پارامترها</h1>
+  <p class="sub">
+    مدل دو بخشی مشترک، از صفر، likelihood دقیق · ۷۹٬۸۲۹٬۹۸۴ پارامتر ·
+    کانفیگ <code>floma_v3/configs/floma_v3.json</code>
+  </p>
+
+  <h2>۰. تابع هدف (Loss)</h2>
+  <div class="formula">
+    <div class="head">آنچه بهینه می‌شود — یک اسکالر، یک گراف، یک بهینه‌ساز</div>
+    <div class="body">
+<pre>L(θ) = (1/B) · Σ_{b=1..B} BPD(x_b)
+
+BPD(x) = [ −log p_θ(z | t)  −  log det J₁(x̃ | t)  +  D · ln(127.5) ] / ( D · ln 2 )
+
+  x̃ = x + σ_t · ε ,        ε ~ N(0, I) ,      σ_t = noise_max · t ,  noise_max = 0.1
+  z = f₁(x̃ ; t)                                # Part I: flow، ۱۶ لایه coupling
+  t = 0  با احتمال clean_prob = 0.5 ،  وگرنه t ~ U(0, 1)
+  D = 256 × 48 = 12,288
+
+log p_θ(z | t) = Σ_{g=1..4} [  Σ_{i ∈ G_g} log N( u_i ; μ_i , L_i L_iᵀ )
+                              + log |det ∂u_g / ∂z_g|  ]
+
+  u_g = F_g(z_g ; z_&lt;g , t)                     # Part II: local flow داخل گروه
+  z_g = z[:, G_g]                               # ۶۴ توکن هر گروه
+
+log N(u ; μ, L) = −½ [ d·ln(2π) + 2·Σ_k ln L_kk + ‖L⁻¹(u − μ)‖² ] ,   d = 48
+
+log |det ∂u_g / ∂z_g| = Σ_{ℓ=1..4} Σ_{i ∈ target_ℓ} Σ_{c=1..48} [ ln σ(r_{ℓ,i,c}) + ln 2 ]
+
+لایهٔ affine بخش اول:   x₂ ← (x₂ + b) · s ,   s = 2·σ(r) ,   log|det J₁| = Σ ln s</pre>
+    </div>
+  </div>
+
+  <div class="wrap"><table>
+    <caption>جدول ۰ — هر نماد در فرمول بالا، دقیقاً همان‌جایی که در کد هست</caption>
+    <thead><tr><th>نماد</th><th>معنا</th><th>مقدار / منبع</th></tr></thead>
+    <tbody>
+      <tr><td class="k">x</td><td>تصویر dequantized در بازهٔ [−1, 1]، شکل <code>(B, 64, 64, 3)</code></td><td class="k">data.dequantize</td></tr>
+      <tr><td class="k">x̃</td><td>ورودی نویزی flow؛ فقط روی شاخهٔ آموزش با <code>t &gt; 0</code>. در ارزیابی <code>x̃ = x</code></td><td class="k">train_v3.py</td></tr>
+      <tr><td class="k">t</td><td>سطح نویز در <code>[0, 1]</code>؛ ورودی embedding زمانی هر دو بخش</td><td class="k">Bernoulli(0.5) ∪ U(0,1)</td></tr>
+      <tr><td class="k">z</td><td>latent، <code>(B, 256, 48)</code>؛ ۲۵۶ توکن ۱۶×۱۶</td><td class="k">flow(x̃, t)</td></tr>
+      <tr><td class="k">J₁</td><td>ژاکوبین flow بخش اول؛ log-det آن مجموع ۱۶ لایه است</td><td class="k">Jet.forward</td></tr>
+      <tr><td class="k">G_g</td><td>گروه g: چهار گروه ۶۴تایی درشت‌به‌ریز (زوج/زوج، زوج/فرد، فرد/زوج، فرد/فرد)</td><td class="k">prior.group_masks</td></tr>
+      <tr><td class="k">μ, L</td><td>میانگین و فاکتور Cholesky پایه برای هر توکن؛ <code>μ</code> ۴۸ و <code>L</code> ۱٬۱۷۶ درایه</td><td class="k">prior.head → 1224</td></tr>
+      <tr><td class="k">F_g</td><td>flow شرطی داخل گروه؛ ۴ لایهٔ coupling، هر لایه نیمی از ۶۴ توکن را از نیمهٔ دیگر می‌سازد</td><td class="k">prior.local</td></tr>
+      <tr><td class="k">r, b, s</td><td>خروجی خام سر coupling، بایاس و مقیاس؛ <code>s = 2σ(r)</code> پس <code>r = 0 ⇒ s = 1</code></td><td class="k">Coupling._setup</td></tr>
+      <tr><td class="k">ln(127.5)</td><td>تصحیح عرض bin در dequantization، <b>به‌ازای هر عنصر</b></td><td class="k">D · ln(127.5)</td></tr>
+      <tr><td class="k">D · ln 2</td><td>مخرج BPD؛ <code>D = 12,288</code> بُعد داده</td><td class="k">12,288 · ln 2</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="card c">
+    <p style="margin:0">
+      <b>دو عدد دقیق، نه یکی:</b> چون آموزش روی <code>t &gt; 0</code> هم دیده است،
+      likelihood مدلِ <em>هموارشده</em> هم دقیق است. در <code>t = 0</code> همان توزیع تمیز است
+      (قابل مقایسه با v1/v2/JET) و در <code>t = 0.5</code> نسخهٔ هموارشده (σ = 0.05).
+      هر دو از یک شبکه‌اند و هیچ‌کدام تقریبی نیست.
+    </p>
+  </div>
+
+  <h2>۱. پارامترهای بخش اول — flow</h2>
+  <div class="wrap"><table>
+    <caption>جدول ۱ — <code>Jet</code> + <code>MambaVisionDNN</code> (بدون تغییر نسبت به v1/v2، فقط <code>t_emb</code> اضافه شد)</caption>
+    <thead><tr><th>پارامتر</th><th>مقدار</th><th>نقش</th></tr></thead>
+    <tbody>
+      <tr><td class="k">patch_size</td><td class="v">4</td><td>هر پچ ۴×۴ پیکسل</td></tr>
+      <tr><td class="k">patch_dim</td><td class="v">48</td><td>۳ کانال × ۱۶ پیکسل</td></tr>
+      <tr><td class="k">n_patches</td><td class="v">256</td><td>۱۶×۱۶ پچ</td></tr>
+      <tr><td class="k">img_dims</td><td class="v">(64, 64)</td><td>ورودی Tiny-ImageNet</td></tr>
+      <tr><td class="k">coupling_layers</td><td class="v">16</td><td>تعداد لایهٔ affine</td></tr>
+      <tr><td class="k">coupling_types</td><td class="v">4×channels + spatial</td><td>چرخهٔ ۵تایی، ۱۶ لایه ⇒ ۱۳ کانالی + ۳ فضایی</td></tr>
+      <tr><td class="k">scale_factor</td><td class="v">2.0</td><td>سقف مقیاس؛ <code>r=0 ⇒ s=1</code> (هویت در init)</td></tr>
+      <tr><td class="k">spatial_coupling_projs</td><td class="v">checkerboard, checkerboard-inv, vstripes, vstripes-inv, hstripes, hstripes-inv</td><td>الگوی تقسیم پچ‌ها</td></tr>
+      <tr><td class="k">backbone.dim</td><td class="v">26</td><td>عرض پایهٔ U-Net</td></tr>
+      <tr><td class="k">backbone.in_dim</td><td class="v">32</td><td>عرض stem</td></tr>
+      <tr><td class="k">backbone.depths</td><td class="v">[1, 3, 4, 4]</td><td>بلوک در هر مرحله</td></tr>
+      <tr><td class="k">backbone.num_heads</td><td class="v">[2, 4, 8, 16]</td><td>سرهای attention مرحلهٔ ۳/۴</td></tr>
+      <tr><td class="k">backbone.window_size</td><td class="v">[8, 8, 14, 7]</td><td>پنجرهٔ attention</td></tr>
+      <tr><td class="k">backbone.mlp_ratio</td><td class="v">4.0</td><td>نسبت MLP</td></tr>
+      <tr><td class="k">backbone.qkv_bias</td><td class="v">true</td><td>—</td></tr>
+      <tr><td class="k">time_mlp</td><td class="v">64 → 26 → 26</td><td>sinusoidal t؛ لایهٔ آخر zero-init</td></tr>
+      <tr><td class="k">noise_max</td><td class="v">0.1</td><td>سقف σ؛ <code>σ_t = 0.1·t</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>۲. پارامترهای بخش دوم — prior و local flow</h2>
+  <div class="wrap"><table>
+    <caption>جدول ۲ — <code>GroupFlowPrior</code> (کدساز گروهی + flow شرطی داخل گروه)</caption>
+    <thead><tr><th>پارامتر</th><th>مقدار</th><th>نقش</th></tr></thead>
+    <tbody>
+      <tr><td class="k">token_dim</td><td class="v">48</td><td>بُعد هر توکن latent</td></tr>
+      <tr><td class="k">tokens / grid</td><td class="v">256 / 16×16</td><td>صفحهٔ latent</td></tr>
+      <tr><td class="k">num_groups</td><td class="v">4 × 64</td><td>درشت‌به‌ریز، غیرعلّی</td></tr>
+      <tr><td class="k">width</td><td class="v">512</td><td>عرض BiMamba conditioner پایه</td></tr>
+      <tr><td class="k">depth</td><td class="v">12</td><td>۱۲ بلوک دوسویه</td></tr>
+      <tr><td class="k">d_state</td><td class="v">8</td><td>بُعد حالت SSM</td></tr>
+      <tr><td class="k">expand</td><td class="v">2</td><td><code>d_inner = 1024</code></td></tr>
+      <tr><td class="k">d_conv</td><td class="v">3</td><td>کانولوشن علّی depthwise</td></tr>
+      <tr><td class="k">dt_rank</td><td class="v">auto = ceil(width/16) = 32</td><td>رتبهٔ Δ</td></tr>
+      <tr><td class="k">head</td><td class="v">512 → 1224</td><td>۴۸ میانگین + ۱٬۱۷۶ درایهٔ مثلثی Cholesky</td></tr>
+      <tr><td class="k">init_std</td><td class="v">1.0</td><td>prior در گام صفر = <code>N(0, I)</code> (نه 7.93؛ از صفر آموزش می‌بینیم)</td></tr>
+      <tr><td class="k">corrupt_prob</td><td class="v">0.2</td><td>احتمال خراب‌کردن context در آموزش</td></tr>
+      <tr><td class="k">corrupt_std</td><td class="v">0.5</td><td>شدت خرابی</td></tr>
+      <tr><td class="k">checkpointing</td><td class="v">true</td><td>recompute بلوک‌های پایه در backward</td></tr>
+      <tr><td class="k">time_embed</td><td class="v">64 → 512 → 512</td><td>t به توکن‌های prior؛ لایهٔ آخر zero-init</td></tr>
+      <tr><td class="k">local_width</td><td class="v">256</td><td>عرض conditioner محلی</td></tr>
+      <tr><td class="k">local_depth</td><td class="v">4</td><td>۴ بلوک BiMamba در هر coupling</td></tr>
+      <tr><td class="k">local_layers</td><td class="v">4</td><td>۴ لایهٔ coupling روی ۶۴ توکن گروه</td></tr>
+      <tr><td class="k">local split</td><td class="v">32 + 32</td><td>نیمهٔ مشاهده‌شده / نیمهٔ هدف، یک‌درمیان</td></tr>
+      <tr><td class="k">local head</td><td class="v">256 → 96</td><td><code>(bias, raw_scale)</code> × 48؛ zero-init</td></tr>
+      <tr><td class="k">local_checkpointing</td><td class="v">true</td><td>لازم برای جا شدن batch 256 در ۳۱٫۳۶ GiB</td></tr>
+      <tr><td class="k">local dt_rank</td><td class="v">auto = ceil(256/16) = 16</td><td>—</td></tr>
+      <tr><td class="k">group_emb</td><td class="v">4 × 256</td><td>به conditioner محلی می‌گوید کدام گروه است</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>۳. شمارش دقیق پارامترها</h2>
+  <div class="two">
+    <div class="wrap"><table>
+      <caption>جدول ۳ — به تفکیک ماژول (از مدل ساخته‌شده، نه تخمین)</caption>
+      <thead><tr><th>ماژول</th><th class="num">پارامتر</th></tr></thead>
+      <tbody>
+        <tr><td class="k">flow.blocks (16 coupling)</td><td class="num">51,597,376</td></tr>
+        <tr><td class="k">&nbsp;&nbsp;هر coupling</td><td class="num">3,224,836</td></tr>
+        <tr><td class="k">flow.time_mlp</td><td class="num">2,392</td></tr>
+        <tr><td class="k">prior.inp (48→512)</td><td class="num">25,088</td></tr>
+        <tr><td class="k">prior.pos (256×512)</td><td class="num">131,072</td></tr>
+        <tr><td class="k">prior.blocks (12)</td><td class="num">20,041,728</td></tr>
+        <tr><td class="k">prior.final_norm</td><td class="num">1,024</td></tr>
+        <tr><td class="k">prior.head (512→1224)</td><td class="num">627,912</td></tr>
+        <tr><td class="k">prior.time_embed</td><td class="num">295,936</td></tr>
+        <tr><td class="k">local.pos (256×256)</td><td class="num">65,536</td></tr>
+        <tr><td class="k">local.group_emb</td><td class="num">1,024</td></tr>
+        <tr><td class="k">local.time_embed</td><td class="num">82,432</td></tr>
+        <tr><td class="k">local.couplings (4)</td><td class="num">6,958,464</td></tr>
+        <tr><td class="k">&nbsp;&nbsp;هر coupling محلی</td><td class="num">1,739,616</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="wrap"><table>
+      <caption>جدول ۴ — جمع‌بندی</caption>
+      <thead><tr><th>بخش</th><th class="num">پارامتر</th></tr></thead>
+      <tbody>
+        <tr><td>Part I — flow</td><td class="num">51,599,768</td></tr>
+        <tr><td>Part II — prior backbone<br><span class="hint" style="font-size:.78rem">blocks + inp + pos + head + final_norm + time_embed</span></td><td class="num">21,122,760</td></tr>
+        <tr><td>Part II — local flow<br><span class="hint" style="font-size:.78rem">couplings + pos + group_emb + time_embed</span></td><td class="num">7,107,456</td></tr>
+        <tr><td class="tot">جمع</td><td class="num tot">79,829,984</td></tr>
+        <tr><td>نسبت به v2 (72,424,200)</td><td class="num">+7,405,784</td></tr>
+        <tr><td>latent / گروه</td><td class="num">64 × 48 = 3,072</td></tr>
+        <tr><td>پاس نمونه‌گیری</td><td class="num">4 گروه × 4 لایه = 16</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h2>۴. پارامترهای آموزش</h2>
+  <div class="wrap"><table>
+    <caption>جدول ۵ — بهینه‌سازی، برنامه و داده (همان قرارداد v1/v2 برای مقایسه‌پذیری)</caption>
+    <thead><tr><th>پارامتر</th><th>مقدار</th><th>توضیح</th></tr></thead>
+    <tbody>
+      <tr><td class="k">epochs</td><td class="v">50</td><td>ران جاری؛ ۲۰۰ اپوک ≈ ۱۰۷ ساعت</td></tr>
+      <tr><td class="k">optimizer</td><td class="v">AdamW</td><td>—</td></tr>
+      <tr><td class="k">lr</td><td class="v">3e-4</td><td>cosine با warmup</td></tr>
+      <tr><td class="k">betas</td><td class="v">(0.9, 0.95)</td><td>—</td></tr>
+      <tr><td class="k">weight_decay</td><td class="v">1e-5</td><td>—</td></tr>
+      <tr><td class="k">grad_clip</td><td class="v">1.0</td><td>norm کلی</td></tr>
+      <tr><td class="k">warmup_percent</td><td class="v">10%</td><td>۴۸۵ استپ از ۴٬۸۵۰</td></tr>
+      <tr><td class="k">amp</td><td class="v">bf16</td><td>logdet و log-prob در fp32</td></tr>
+      <tr><td class="k">seed</td><td class="v">0</td><td>—</td></tr>
+      <tr><td class="k">batch_size × grad_accum</td><td class="v">256 × 4</td><td>effective batch 1024</td></tr>
+      <tr><td class="k">steps / epoch</td><td class="v">97</td><td>100k تصویر، drop_last</td></tr>
+      <tr><td class="k">total steps</td><td class="v">4,850</td><td>۹۷ × ۵۰</td></tr>
+      <tr><td class="k">prior_chunk</td><td class="v">32</td><td>Cholesky هر ۳۲ نمونه</td></tr>
+      <tr><td class="k">clean_prob</td><td class="v">0.5</td><td>نیمی از نمونه‌ها با <code>t = 0</code></td></tr>
+      <tr><td class="k">eval images / batch</td><td class="v">10000 / 32</td><td>همیشه <code>t = 0</code></td></tr>
+      <tr><td class="k">dequant_scale</td><td class="v">127.5</td><td><code>x = I/127.5 − 1 + U(0,1)/127.5</code></td></tr>
+      <tr><td class="k">num_workers</td><td class="v">8</td><td>—</td></tr>
+      <tr><td class="k">BPD گام صفر</td><td class="v">8.5614</td><td>مطابق کف شناخته‌شدهٔ 8.5517 برای پچ خام</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>۵. دو نکتهٔ دقیق که در فرمول پنهان است</h2>
+  <div class="card a">
+    <p style="margin:0 0 8px">
+      <b>۱) <code>t</code> به هر دو بخش می‌رود.</b> اگر فقط flow به <code>t</code> وابسته بود،
+      <code>log p(z|t)</code> با یک prior بی‌خبر از <code>t</code> دقیق نمی‌ماند. پس
+      <code>TimeEmbed</code> هم به توکن‌های prior (عرض ۵۱۲) و هم به conditioner محلی (عرض ۲۵۶)
+      اضافه می‌شود — دو ماژول جدا، چون عرض‌ها یکی نیستند.
+    </p>
+    <p style="margin:0">
+      <b>۲) در گام صفر مدل دقیقاً v2 است.</b> پروجکشن خروجی هر coupling (در flow و در local flow)
+      و لایهٔ آخر هر دو <code>TimeEmbed</code> صفر مقداردهی شده‌اند، پس
+      <code>F_g = identity</code>، <code>t_emb = 0</code> و
+      <code>BPD = همان prior گروهی v2</code>. این با gate ۲ و ۴ تأیید شده است.
+    </p>
+  </div>
+
+  <div class="card b">
+    <p style="margin:0">
+      <b>نمونه‌گیری (خارج از loss، برای کامل‌بودن):</b>
+      <code>z ~ p_θ(z|t=0)</code> در ۴ گام گروهی (هر گروه ۴ لایهٔ coupling معکوس)،
+      سپس <code>x = f₁⁻¹(z ; 0)</code>. حالت اختیاری denoising: افزودن نویز با σ،
+      کدگذاری در <code>t = σ/noise_max</code> و کدگشایی دوباره در <code>t = 0</code> (۲–۳ دور).
+      likelihood را تغییر نمی‌دهد؛ فقط کیفیت تصویری را گزارش می‌کند.
+    </p>
+  </div>
+
+  <p class="hint" style="margin-top:16px">
+    مقادیر جدول‌های ۱ تا ۴ از ساخت واقعی مدل با همین کانفیگ استخراج شده‌اند
+    (<code>floma_v3/src/p0_gates_v3.json</code>)؛ جدول ۵ از
+    <code>floma_v3/configs/floma_v3.json</code>.
+  </p>
+</div>
