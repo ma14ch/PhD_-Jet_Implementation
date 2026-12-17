@@ -1,0 +1,232 @@
+<style>
+  .v3 {
+    --ink:#15181e; --muted:#5b6472; --line:#d7dde7; --soft:#f5f7fb;
+    --a:#0e6b66; --a-soft:#e7f3f1; --b:#33427f; --b-soft:#eceef8; --c:#8a551b; --c-soft:#fbf1e4;
+    max-width:1080px; margin:0 auto; padding:30px 20px 90px; color:var(--ink);
+    font-family:"Vazirmatn","Sahel","IRANSans","Noto Naskh Arabic",Tahoma,sans-serif;
+    line-height:1.95; font-size:15.5px; text-align:right;
+  }
+  .v3 *{box-sizing:border-box}
+  .v3 h1{font-size:1.9rem;line-height:1.5;margin:0 0 8px}
+  .v3 h2{font-size:1.25rem;margin:40px 0 12px;padding-right:12px;border-right:4px solid var(--a)}
+  .v3 h3{font-size:1.03rem;margin:24px 0 8px}
+  .v3 p{margin:0 0 12px}
+  .v3 ul,.v3 ol{margin:0 0 14px;padding-right:22px}
+  .v3 li{margin-bottom:6px}
+  .v3 code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;direction:ltr;unicode-bidi:embed;background:var(--soft);padding:1px 5px;border-radius:4px}
+  .v3 pre{direction:ltr;text-align:left;background:#10141c;color:#e6e9ef;padding:12px 14px;border-radius:10px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.4px;line-height:1.6}
+  .v3 .kicker{font-size:.78rem;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+  .v3 .lead{font-size:1.04rem;color:#2a2f38}
+  .v3 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;font-size:.82rem;color:var(--muted)}
+  .v3 .meta span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+  .v3 .card{border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:14px 0;background:#fff}
+  .v3 .card.a{background:var(--a-soft);border-color:#bcdcd8}
+  .v3 .card.b{background:var(--b-soft);border-color:#cdd2ee}
+  .v3 .card.c{background:var(--c-soft);border-color:#eed3b6}
+  .v3 .card>:last-child{margin-bottom:0}
+  .v3 .card h3{margin-top:0}
+  .v3 table{border-collapse:collapse;width:100%;font-size:.88rem;margin:12px 0}
+  .v3 caption{caption-side:top;text-align:right;font-size:.8rem;color:var(--muted);padding:0 0 7px}
+  .v3 th,.v3 td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+  .v3 thead th{background:var(--soft)}
+  .v3 td.num,.v3 th.num{text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+  .v3 .tablewrap{overflow-x:auto}
+  .v3 .diagram{direction:ltr;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 14px;overflow-x:auto;margin:14px 0}
+  .v3 .drow{display:flex;align-items:stretch;min-width:640px}
+  .v3 .box{flex:1 1 0;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 8px;text-align:center;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.5}
+  .v3 .box b{display:block;font-size:12.4px}
+  .v3 .box small{color:var(--muted);font-size:10.5px}
+  .v3 .box.fa{background:var(--a-soft);border-color:#b3d7d2}
+  .v3 .box.fb{background:var(--b-soft);border-color:#c8cef0}
+  .v3 .box.fc{background:var(--c-soft);border-color:#e8c9a8}
+  .v3 .arw{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:#7b8492}
+  .v3 .tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:5px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+  .v3 .good{color:#0d6b45;font-weight:600}
+  .v3 .bad{color:#9c2b1b;font-weight:600}
+  .v3 .decisions{counter-reset:d;list-style:none;padding:0}
+  .v3 .decisions>li{counter-increment:d;position:relative;padding:12px 46px 12px 13px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .v3 .decisions>li::before{content:counter(d);position:absolute;right:12px;top:12px;width:23px;height:23px;border-radius:50%;background:var(--a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem}
+  .v3 .hint{font-size:.85rem;color:var(--muted)}
+  .v3 .g16{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;max-width:300px;margin:10px auto}
+  .v3 .g16 i{display:block;aspect-ratio:1;border-radius:2px}
+  .v3 .g0{background:#0e6b66}.v3 .g1{background:#33427f}.v3 .g2{background:#8a551b}.v3 .g3{background:#8b94a3}
+  @media(max-width:640px){.v3{padding:20px 13px 60px;font-size:15px}.v3 h1{font-size:1.45rem}}
+</style>
+
+<div class="v3">
+  <div class="kicker">طرح نسخهٔ ۳ — برای تأیید، پیش از پیاده‌سازی</div>
+  <h1>FLoMA-v3: LocalFlow<br><span style="color:var(--muted);font-size:.6em">همه‌چیز Mamba-native؛ بدون attention</span></h1>
+  <p class="lead">
+    نسخهٔ ۲ نشان داد likelihood بهتر می‌شود ولی نمونه‌ها نه. دو گلوگاه ماند: کیفیت نمونهٔ خود flow
+    (که JET هم از آن رنج می‌برد) و استقلال توکن‌های داخل هر گروه. نسخهٔ ۳ هر دو را با ابزارهای
+    Mamba-native هدف می‌گیرد: تکنیک‌های TarFlow روی flow، و یک flow شرطی کوچک داخل هر گروه.
+  </p>
+  <div class="meta">
+    <span>بدون attention</span>
+    <span>likelihood دقیق</span>
+    <span>آموزش مشترک از صفر</span>
+    <span>۱۲ دسامبر ۲۰۲۶</span>
+  </div>
+
+  <h2>۱. نقطهٔ شروع</h2>
+  <div class="tablewrap"><table>
+    <caption>جدول ۱ — نتایج تا امروز (Tiny-ImageNet 64×64، RTX 5090)</caption>
+    <thead><tr><th>مدل</th><th class="num">best val BPD</th><th>نمونه</th></tr></thead>
+    <tbody>
+      <tr><td>JET-MambaVision (خط پایه)</td><td class="num">۳٫۹۹۰۸</td><td>—</td></tr>
+      <tr><td>FLoMA v1 (prior علّی)</td><td class="num">۳٫۳۲۸۱</td><td>نویز/تار</td></tr>
+      <tr><td>FLoMA v2 (prior گروهی)</td><td class="num">۳٫۵۶۳۶</td><td>نویز/تار</td></tr>
+      <tr><td>JET-ViT</td><td class="num">۳٫۲۰۴۹</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    v2 با ۴ گروه درشت→ریز، غیرعلّی و corruption-aware ساخته شد. likelihood بهتر از خط پایه شد،
+    ولی نمونه‌ها هنوز منسجم نیستند. پس «ترتیب تولید» علت اصلی نبود؛ دو علت باقی می‌ماند:
+  </p>
+  <ol>
+    <li><b>کیفیت نمونهٔ خود flow.</b> مقالهٔ JET صریح می‌گوید کیفیت بصری flow هنوز از GAN/diffusion عقب است؛ TarFlow نشان داد با noise augmentation + denoising + time-dependent transform می‌شود flow را به generator رقابتی تبدیل کرد.</li>
+    <li><b>استقلال داخل گروه.</b> در v2 هر ۶۴ توکن یک گروه، به‌شرط گروه‌های قبلی، مستقل فرض می‌شوند. full covariance در ۳۰۷۲ بُعد عملاً غیرممکن است؛ راه استاندارد، یک <b>flow کوچک شرطی</b> داخل گروه است که diagonal را به یک توزیع همبسته تبدیل می‌کند.</li>
+  </ol>
+
+  <h2>۲. نسخهٔ ۳ در یک نگاه</h2>
+  <div class="diagram"><div class="drow">
+    <div class="box fa"><b>Part I</b><small>MambaVision flow<br>+ TarFlow tricks</small></div>
+    <div class="arw">→</div>
+    <div class="box"><b>z</b><small>256 × 48</small></div>
+    <div class="arw">→</div>
+    <div class="box fb"><b>4 groups</b><small>coarse → fine</small></div>
+    <div class="arw">→</div>
+    <div class="box fb"><b>local Mamba flow</b><small>64 tokens / group<br>4 couplings</small></div>
+    <div class="arw">→</div>
+    <div class="box"><b>log p(z)</b><small>exact</small></div>
+  </div></div>
+  <p>
+    هر دو بخش از صفر و با یک loss مشترک آموزش می‌بینند. هیچ attention ای اضافه نمی‌شود؛
+    conditionerها BiMamba هستند و تبدیل‌ها coupling/linear.
+  </p>
+
+  <h2>۳. بخش اول — flow با تکنیک‌های TarFlow</h2>
+  <p>
+    خود flow همان <code>MambaVisionDNN</code> می‌ماند (۵۱٫۶M)، ولی سه تغییر model-agnostic از TarFlow:
+  </p>
+  <ul>
+    <li><b>Gaussian noise augmentation:</b> در تمرین، به ورودی نویز گاوسی با سطح <code>σ_t</code> اضافه می‌شود؛ flow یاد می‌گیرد توزیع هموارشده را مدل کند و در نمونه‌گیری نقش denoiser را بازی کند.</li>
+    <li><b>Time-dependent coupling:</b> سطح نویز <code>t</code> به‌صورت یک embedding به توکن‌های conditioner اضافه می‌شود؛ bias/scale هر coupling به <code>t</code> وابسته می‌شود. این کار با یک MLP کوچک روی Mamba انجام می‌شود، نه attention.</li>
+    <li><b>Post-training denoising sampler:</b> در تولید، پس از inverse flow یک حلقهٔ کوتاه denoising (۲–۴ گام) با همان flow اجرا می‌شود تا نویز باقی‌مانده پاک شود.</li>
+  </ul>
+  <div class="card c">
+    <p style="margin:0">
+      <b>نکتهٔ BPD:</b> با noise augmentation، likelihood دقیقِ مدل مربوط به توزیع <em>هموارشده</em> است.
+      برای مقایسهٔ منصفانه، BPD را در <code>t=0</code> (بدون نویز) و BPD هموارشده را جدا گزارش می‌کنیم.
+      هیچ‌کدام تقریبی نیستند؛ فقط دو مدل متفاوت‌اند.
+    </p>
+  </div>
+
+  <h2>۴. بخش دوم — flow شرطی داخل هر گروه</h2>
+  <p>
+    گروه‌بندی v2 (۴ گروه ۶۴تایی، درشت→ریز) می‌ماند. فقط توزیع داخل گروه عوض می‌شود:
+  </p>
+  <div class="formula" style="direction:ltr;text-align:center;font-family:ui-monospace,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0">
+    p(z_g | z_&lt;g) = N( u ; 0, I ) · |det ∂u/∂z_g|⁻¹ , &nbsp; u = F_g(z_g ; z_&lt;g)
+  </div>
+  <ul>
+    <li><b>F_g:</b> یک flow شرطی کوچک با ۴ لایهٔ coupling روی ۶۴ توکن گروه (۳۰۷۲ بُعد).</li>
+    <li><b>Conditioner:</b> یک BiMamba روی توکن‌های گروه‌های قبلی + نیمهٔ مشاهده‌شدهٔ گروه فعلی؛ نیمهٔ دیگر صفر/ماسک است. هیچ attention ای نیست.</li>
+    <li><b>Base:</b> همان سر گاوسی v2 (میانگین + Cholesky) به‌عنوان توزیع پایه؛ flow روی آن سوار می‌شود. init با پروجکشن صفر → در گام صفر دقیقاً v2.</li>
+    <li><b>Sampling:</b> ۴ گروه × ۴ coupling = ۱۶ پاس؛ نه ۲۵۶ گام AR.</li>
+    <li><b>Corruption:</b> همان خراب‌کردن گروه‌های قبلی در تمرین می‌ماند؛ ارزیابی/ likelihood روی ورودی تمیز.</li>
+  </ul>
+  <div class="card a">
+    <p style="margin:0">
+      <b>چرا likelihood بهتر می‌شود:</b> flow داخل گروه، همبستگی ۶۴ توکن را می‌گیرد؛
+      ترم logdet آن دقیق است و شبکه می‌تواند آن را با ترم‌های دیگر trade کند.
+      انتظار: BPD بهتر از ۳٫۵۶۳۶ v2 و نزدیک/بهتر از ۳٫۳۲۸۱ v1.
+    </p>
+  </div>
+
+  <h2>۵. دقیقاً کجا Mamba-native است</h2>
+  <div class="tablewrap"><table>
+    <caption>جدول ۲ — هیچ جزء attention-based اضافه نمی‌شود</caption>
+    <thead><tr><th>جزء</th><th>پیاده‌سازی</th></tr></thead>
+    <tbody>
+      <tr><td>conditioner بخش اول</td><td>همان MambaVision موجود (CNN + Mamba؛ attention stageهای ۳/۴ دست‌نخورده)</td></tr>
+      <tr><td>time embedding</td><td>MLP کوچک روی بردار <code>t</code> + جمع با توکن‌ها</td></tr>
+      <tr><td>conditioner local flow</td><td>BiMamba (forward/reverse scan اشتراکی)</td></tr>
+      <tr><td>coupling</td><td>affine split/merge؛ linear + Mamba</td></tr>
+      <tr><td>سر base</td><td>Linear به ۱۲۲۴ خروجی (همان v2)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>۶. پارامتر، حافظه و زمان (تخمین)</h2>
+  <div class="tablewrap"><table>
+    <caption>جدول ۳ — تخمین؛ در P0 با شمارش/یک استپ واقعی جایگزین می‌شود</caption>
+    <thead><tr><th>مؤلفه</th><th class="num">پارامتر</th><th>توضیح</th></tr></thead>
+    <tbody>
+      <tr><td>flow (Part I)</td><td class="num">۵۱٫۶M</td><td>بدون تغییر ساختاری + time embedding</td></tr>
+      <tr><td>prior backbone</td><td class="num">۲۰٫۸M</td><td>همان v2 (BiMamba width 512/depth 12)</td></tr>
+      <tr><td>local flows</td><td class="num">~۵M</td><td>۴ coupling × BiMamba width 256/depth 4، وزن مشترک بین گروه‌ها</td></tr>
+      <tr><td><b>کل</b></td><td class="num">~۷۷M</td><td>+ سر ۱۲۲۴</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    هزینه: چهار گروه × چهار coupling در هر استپ؛ تخمین ۲۰–۲۸ ثانیه/استپ روی 5090
+    (در برابر ۱۲٫۲ ثانیهٔ v2). ۲۰۰ اپوک ~۱۱۰–۱۵۰ ساعت؛ ۵۰ اپوک ~۲۸–۳۸ ساعت.
+    عدد نهایی در preflight اندازه‌گیری می‌شود.
+  </p>
+
+  <h2>۷. دروازه‌های صحت (P0)</h2>
+  <ol>
+    <li>local flow در init = هویت؛ logp گروه = همان base v2.</li>
+    <li>BPD تحلیلی: flow + base + logdet local flow؛ خطای نسبی &lt; 1e-5.</li>
+    <li>بدون نشت: پارامترهای گروه g فقط به گروه‌های &lt;g و نیمهٔ مشاهده‌شده وابسته‌اند؛ تغییر هدف/نیمهٔ پنهان اثری ندارد.</li>
+    <li>گرادیان به هر دو بخش؛ سر local flow و flow.</li>
+    <li>رفت‌وبرگشت flow؛ نمونه‌گیری ۴ گروهی؛ finite.</li>
+    <li>time embedding در <code>t=0</code> همان رفتار v2 را می‌دهد.</li>
+  </ol>
+
+  <h2>۸. تصمیم‌هایی که منتظر تأیید است</h2>
+  <ol class="decisions">
+    <li>
+      <b>ترکیب A+B تأیید شود؟</b><br>
+      <span class="hint">A = TarFlow روی flow؛ B = local flow داخل گروه. هر دو exact-likelihood و Mamba-native. جایگزین: فقط B (بدون noise augmentation) که BPD مقایسه‌پذیرتر می‌ماند.</span>
+    </li>
+    <li>
+      <b>سطح نویز <code>σ_t</code> و BPD مرجع.</b><br>
+      <span class="hint">پیشنهاد: σ_max کوچک (۰٫۰۵–۰٫۱) تا BPD در t=0 نزدیک clean بماند؛ گزارش هر دو BPD. اگر BPD clean مهم‌تر است، A را فقط برای sampling/fine-tune نگه می‌داریم.</span>
+    </li>
+    <li>
+      <b>تعداد لایه‌های local flow.</b><br>
+      <span class="hint">پیشنهاد ۴ لایه؛ گزینه ۶ برای ظرفیت بیشتر با هزینهٔ ~۱٫۵×.</span>
+    </li>
+    <li>
+      <b>base گروه.</b><br>
+      <span class="hint">پیشنهاد همان سر گاوسی v2 به‌عنوان base؛ جایگزین: N(0,I) در ۳۰۷۲ بُعد (ساده‌تر، ولی init بدتر).</span>
+    </li>
+    <li>
+      <b>طول ران.</b><br>
+      <span class="hint">۲۰۰ اپوک ~۱۱۰–۱۵۰ ساعت؛ ۵۰ اپوک ~۲۸–۳۸ ساعت. از صفر و مشترک، بدون warm start. پیشنهاد: ۵۰ اپوک اول، بعد تصمیم.</span>
+    </li>
+  </ol>
+
+  <div class="card">
+    <h3>منابع اصلی</h3>
+    <ul style="margin-bottom:0">
+      <li>TarFlow — arXiv:2412.06329</li>
+      <li>JET — arXiv:2412.15129</li>
+      <li>JetFormer — arXiv:2411.19722</li>
+      <li>Wavelet Flow — arXiv:2010.13821</li>
+      <li>MAR — arXiv:2406.11838</li>
+      <li>MaskGIT — arXiv:2202.04200</li>
+      <li>Fractal Flow — arXiv:2508.19750</li>
+      <li>IAF / Sylvester — arXiv:1803.05649</li>
+      <li>Scheduled Sampling — arXiv:1506.03099؛ Professor Forcing — arXiv:1610.09038</li>
+    </ul>
+  </div>
+
+  <div class="card b">
+    <p style="margin:0">
+      <b>اگر تأیید کنی</b>، ترتیب: سند HTML (همین) → P0 محلی/remote → preflight یک‌استپی →
+      ران ۵۰ اپوکی از صفر → نمونه‌ها و BPD. هیچ کدی قبل از تأیید نوشته نمی‌شود.
+    </p>
+  </div>
+</div>
