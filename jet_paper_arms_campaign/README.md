@@ -37,30 +37,32 @@ screen -dmS jetcampaign bash -lc 'bash /home/cs/jet_run/jet_paper_arms_campaign/
 3. خروج غیرصفر → کمپین را متوقف می‌کند (watchdog بعداً همان نقطه را ادامه می‌دهد،
    ولی بی‌صدا یک crash را تکرار نمی‌کند).
 
-### ۲.۱ نگه‌داشتن یک arm (gate)
+### ۲.۱ گیت arm (queue + نگه‌داشتن)
 
-از ۲۰۲۶-۱۲-۱۷ به تصمیم اپراتور **فقط `jet_mambavision_cifar10` مجاز به اجراست**
-و دو arm اینگنت به تعویق افتاده‌اند. دو لایه برای این کار نصب شده:
+`logs/campaign.queue` اگر وجود داشته باشد، `campaign.sh` و `watchdog.sh` هر دو
+**فقط** نام‌های داخل آن را جدی می‌گیرند؛ بقیه با stamp
+`hold <arm> -- excluded by ...` رد می‌شوند و watchdog هم آن‌ها را pending حساب
+نمی‌کند (وگرنه هر ۵ دقیقه یک screen بی‌مصرف می‌ساخت). برای نگه‌داشتن یک arm همین
+یک خط کافی است؛ حذف فایل = بازگشت به کلِ `JOBS`.
 
-1. `logs/campaign.queue` — اگر این فایل وجود داشته باشد، `campaign.sh` و
-   `watchdog.sh` هر دو **فقط** نام‌های داخل آن را جدی می‌گیرند؛ بقیه با stamp
-   `hold <arm> -- excluded by ...` رد می‌شوند و watchdog هم آن‌ها را pending
-   حساب نمی‌کند (وگرنه هر ۵ دقیقه یک screen بی‌مصرف می‌ساخت).
-2. تغییر نام config کامل دو arm اینگنت به `*.json.hold` روی باکس. این لایه برای
-   **همان فرآیندِ در حال اجرای** `campaign.sh` لازم است: bash بدنهٔ اسکریپت را
-   یک‌بار خوانده و `JOBS` را گسترش داده، پس فایل جدید روی آن اثری ندارد — ولی
-   شاخهٔ `MISSING $arm` در کد قدیمی هم هست و configِ نبودن را skip می‌کند.
+تاریخچهٔ ۲۰۲۶-۱۲-۱۷: ابتدا اپراتور گفت فقط CIFAR برود، پس دو arm اینگنت با تغییر
+نام config کاملشان به `*.json.hold` روی باکس قفل شدند. بعد همان شب دستور رسید
+**«run the both imagenet version up to 50 epochs»**، که با config جدید
+`imagenet1k_*_mambavision_50ep.json` و خروجی `*_50ep` انجام شد و queue هر سه arm
+شد. دو نکته:
 
-    ```bash
-    ssh jet5090 'ls -1 /home/cs/jet_run/jet_mambavision_in1k_*/configs/*.hold'
-    ```
-
-برای آزاد کردن دوباره، هم نام configها را برگردانید و هم queue را ویرایش/حذف کنید:
+1. **نام `*.json.hold` را فعلاً برگردانید نه.** فرآیند `campaign.sh` که از
+   ۱۹:۰۳ روی باکس زنده است، بدنهٔ قدیمی را در حافظه دارد و در آن `JOBS` هنوز
+   `imagenet1k_*_mambavision.json` (نسخهٔ ۲۰۰ epoch) را می‌خواهد؛ تا وقتی آن
+   inode باز است، نبودِ فایل = شاخهٔ `MISSING $arm -- skipping` و یعنی CIFAR که
+   تمام شد، sequencer قدیمی چیزی را با ۲۰۰ epoch شروع نمی‌کند. sequencer جدید
+   (که cron بعد از تمام‌شدن قبلی بالا می‌آورد) فقط `*_50ep.json` را می‌شناسد.
+2. آزادسازی config ۲۰۰ epoch فقط وقتی لازم است که بخواهیم همان اجرای کامل را
+   بگذاریم — و آن وقت sequencer قدیمی مرده است:
 
 ```bash
 ssh jet5090 'cd /home/cs/jet_run && \
-  for p in jet_mambavision_in1k_64/configs/imagenet1k_64_mambavision jet_mambavision_in1k_32/configs/imagenet1k_32_mambavision; do mv "$p.json.hold" "$p.json"; done && \
-  printf "jet_mambavision_cifar10\njet_mambavision_in1k_64\njet_mambavision_in1k_32\n" > logs/campaign.queue'
+  for p in jet_mambavision_in1k_64/configs/imagenet1k_64_mambavision jet_mambavision_in1k_32/configs/imagenet1k_32_mambavision; do mv "$p.json.hold" "$p.json"; done'
 ```
 
 **هیچ‌وقت `campaign.sh` را با kill متوقف نکنید** تا arm در حال اجرا نگه داشته
@@ -114,10 +116,13 @@ checkpoint میانهٔ epoch عمداً خاموش است (`ckpt_every_steps: 0
 
 ```text
 0.70 s / optimizer step  =>  ~1,400 img/s  (محدوده 1,289–1,465)
-CIFAR-10   : 50,000  / 1,400 ≈   36 s/epoch  × 200 ≈   2.0 h
-ImageNet-1k: 1,281,167/1,400 ≈  915 s/epoch  × 200 ≈  51 h   (هر دو رزولوشن)
-جمع ≈ 104 h ≈ 4.3 روز
+CIFAR-10   : 50,000  / 1,400 ≈   36 s/epoch  × 200 ≈   2.0 h   (wall 39.4 s/ep = ×1.118)
+ImageNet-1k: 1,281,167/1,400 ≈  915 s/epoch  ×  50 ≈  12.7 h   (هر دو رزولوشن، 50ep)
+جمع ≈ 2 + 12.7 + 12.7 ≈ 27.4 h ≈ 1.1 روز
 ```
+
+عقب‌تر اگر ۲۰۰ epoch هم خواستیم، هر arm اینگنت ~۵۱ ساعت دیگر لازم دارد (جمع سه arm
+با پروتکل کامل مقاله ≈ ۱۰۴ ساعت).
 
 دو رزولوشن ImageNet عمداً یک زمان دارند: `patch_size` را جور انتخاب کرده‌ایم که
 تعداد توکن در همه‌جا 256 باشد، و هزینهٔ JET را توکن × coupling تعیین می‌کند نه
@@ -127,6 +132,7 @@ ImageNet-1k: 1,281,167/1,400 ≈  915 s/epoch  × 200 ≈  51 h   (هر دو ر�
 
 ```bash
 ssh jet5090 'tail -2 /home/cs/jet_run/logs/campaign.log; \
-  for f in /home/cs/jet_run/outputs/jet_mambavision_*_200ep/metrics.csv; do \
-    echo "$f: $(tail -1 "$f" | cut -d, -f1-5)"; done; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader'
+  for f in /home/cs/jet_run/outputs/jet_mambavision_*_{50,200}ep/metrics.csv; do \
+    [ -f "$f" ] || continue; echo "$f: $(tail -1 "$f" | cut -d, -f1-5)"; done; \
+  grep -v '^#' /home/cs/jet_run/logs/campaign.queue; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader'
 ```

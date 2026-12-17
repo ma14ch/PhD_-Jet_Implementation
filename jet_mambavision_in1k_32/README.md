@@ -15,6 +15,24 @@ conditioner وفادار MambaVision که در `jet_mambavision_in1k_64/` است
 
 ---
 
+## ۰. اجرایی که الان روی باکس می‌دود: **۵۰ epoch**
+
+به دستور اپراتور (۲۰۲۶-۱۲-۱۷ شب) این arm با
+`configs/imagenet1k_32_mambavision_50ep.json` و خروجی
+`outputs/jet_mambavision_in1k_32_50ep/` اجرا می‌شود. فقط پنج کلیدِ `train`
+نسبت به config ۲۰۰ epoch عوض شده (`epochs` 50، `eval_every_epochs` 5،
+`ckpt_every_epochs` 5، `output_dir`، `checkpoint_dir`)؛ `model`، `data` و
+`loss` مو‌به‌مو یکی‌اند (assert در زمان ساخت).
+
+**هشدار تفسیر:** ۵۰ epoch یعنی یک cosine کامل ۵۰ epoch (warmup = ۱۰٪ِ ۵۰)، نه
+بریدهٔ اجرای ۲۰۰ epoch. پس val BPD آن را نمی‌توان کنار ردیف ۲۰۰ epoch مقاله
+(3.99 برای ستون 32×32 با 16 coupling) گذاشت؛ مقایسهٔ درست، با arm ۵۰ epoch
+دیگرِ همین پروژه و با منحنی خودش است. از آنجا که هزینهٔ این اجرا به تعداد توکن
+بستگی دارد نه پیکسل (§۱)، بودجه‌اش هم تقریباً همان ۱۲٫۷ ساعتِ arm 64×64 است —
+یعنی ۵۰ epoch روی هر دو رزولوشن با هم ≈ ۲۵ ساعت RTX 5090.
+
+---
+
 ## ۱. نکته‌ای که این arm ثابت می‌کند: 32×32 ارزان‌تر نیست
 
 `Jet` الزام دارد `n_patches = (H/p)·(W/p)` و `patch_dim = 3p²`. برای اینکه

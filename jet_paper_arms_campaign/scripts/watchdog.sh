@@ -18,10 +18,10 @@ LOG=$RUN_ROOT/logs/watchdog_campaign.log
 LOCK=$RUN_ROOT/logs/watchdog_campaign.lock
 CAMPAIGN=$RUN_ROOT/jet_paper_arms_campaign/scripts/campaign.sh
 
-# arm:output-dir:epochs -- must match campaign.sh.
+# arm:output-dir:epochs -- must match campaign.sh (ImageNet arms run 50 epochs).
 ARMS="jet_mambavision_cifar10:outputs/jet_mambavision_cifar10_200ep:200
-jet_mambavision_in1k_64:outputs/jet_mambavision_in1k_64_200ep:200
-jet_mambavision_in1k_32:outputs/jet_mambavision_in1k_32_200ep:200"
+jet_mambavision_in1k_64:outputs/jet_mambavision_in1k_64_50ep:50
+jet_mambavision_in1k_32:outputs/jet_mambavision_in1k_32_50ep:50"
 
 mkdir -p "$RUN_ROOT/logs"
 exec 9>"$LOCK"
