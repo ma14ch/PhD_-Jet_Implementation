@@ -1,0 +1,20 @@
+scan=loop
+device=cuda:1 params: flow=51,599,768 prior=28,230,216 backbone=21,121,736 local=7,107,456 total=79,829,984
+/home/ma14ch/miniconda3/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+FLoMA-v3 P0 gates
+----------------------------------------------------------------------------
+PASS  1_group_partition: {'overlap_or_missing': 0, 'counts': [64, 64, 64, 64]}
+PASS  2_local_identity: {'max_abs_delta': 0.0, 'max_abs_logdet': 0.0}
+PASS  3_base_prior: {'init_std': 1.0, 'max_abs_mu': 0.0, 'max_abs_L_minus_target': 0.0}
+PASS  4_group_logp: {'max_relative_error': 0.0, 'max_token_sum_error': 0.0, 'local_vs_base_at_init': 0.0}
+PASS  5_no_leakage: {'earlier_groups_from_later_target': 0.0, 'own_group_sensitivity': 1818286.0, 'base_from_earlier_group': 1.49650239944458}
+PASS  6_logdet_wiring: {'max_abs_error': 0.00048828125}
+PASS  7_local_roundtrip: {'max_abs_error': 4.76837158203125e-07}
+PASS  8_time_conditioning: {'flow_gap_at_t0': 0.0, 'prior_gap_at_t0': 0.0, 'flow_change_at_t05': 0.04164731502532959, 'prior_change_at_t05': 194752.125}
+PASS  9_gradients: {'missing': 0, 'flow_grad': 68.65775921940804, 'prior_grad': 650.6654196977615, 'local_flow_grad': 202.61169600486755, 'finite': True}
+PASS  10_sampler_bpd: {'sampler_finite': True, 'sample_max_abs': 4.230118274688721, 'sample_z_std': 1.000247836112976, 'bpd_mean': 8.561410903930664, 'max_bpd_bookkeeping_error': 9.5367431640625e-07, 'prior_bpd': 1.5670573711395264, 'neg_logdet_bpd': 0.0}
+----------------------------------------------------------------------------
+all_passed=True
+wrote /home/ma14ch/Desktop/PhD_-Jet_Implementation/floma_v3/reports/p0_gates_v3.json

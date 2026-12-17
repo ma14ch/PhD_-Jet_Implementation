@@ -1,0 +1,14 @@
+scan= fused
+epoch 40 best 4.378648005676269
+dequant_bpd=6.994353
+n=2048
+bpd   mean=4.6711 median=4.5476 p90=5.5803 p99=6.7631 max=9.6742
+prior mean=-0.3329 median=-0.4460 p90=0.5085 p99=1.7141 max=4.4715
+  images with prior_bpd >    0.0 :   478  (23.340%)
+  images with prior_bpd >    1.0 :    75  (3.662%)
+  images with prior_bpd >    2.0 :    11  (0.537%)
+  images with prior_bpd >    5.0 :     0  (0.000%)
+  images with prior_bpd >   20.0 :     0  (0.000%)
+  images with prior_bpd >  100.0 :     0  (0.000%)
+worst 5 idx: [1921, 328, 762, 588, 1169] values: [9.674, 7.926, 7.881, 7.473, 7.464]
+per-image std(z): mean=1.395 median=1.389 p99=1.987 max=2.353

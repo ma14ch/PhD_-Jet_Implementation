@@ -1,0 +1,31 @@
+device=cuda:1 amp=True scan=loop noise_max=0.1 clean_prob=0.5
+params: flow=51,599,768 prior=28,230,216 (backbone=21,121,736 local_flow=7,107,456) total=79,829,984
+WARNING: mamba_ssm is not importable; using the Python scan. This arm is much heavier than v2 (four local flows per step); install mamba-ssm on this host or use --scan fused.
+train images=100000 val images=32
+steps/epoch=1 x accum=1 effective_batch=2 epochs=50
+/home/ma14ch/miniconda3/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+epoch=1 done train_bpd=8.5020 val_bpd=8.5415 val_prior=1.5471 val_neg_logdet=0.0000 train_seconds=45.8 val_seconds=102.2
+new best val_bpd=8.5415
+epoch=2 done train_bpd=8.5677 val_bpd=8.4325 val_prior=1.4409 val_neg_logdet=-0.0028 train_seconds=45.7 val_seconds=102.1
+Traceback (most recent call last):
+  File "/home/ma14ch/Desktop/PhD_-Jet_Implementation/floma_v3/src/train_v3.py", line 409, in <module>
+    main()
+    ~~~~^^
+  File "/home/ma14ch/Desktop/PhD_-Jet_Implementation/floma_v3/src/train_v3.py", line 387, in main
+    atomic_save(
+    ~~~~~~~~~~~^
+        {
+        ^
+    ...<8 lines>...
+        last_ckpt,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/home/ma14ch/Desktop/PhD_-Jet_Implementation/floma_v3/src/train_v3.py", line 69, in atomic_save
+    tmp.replace(path)
+    ~~~~~~~~~~~^^^^^^
+  File "/home/ma14ch/miniconda3/lib/python3.14/pathlib/__init__.py", line 1091, in replace
+    os.replace(self, target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ma14ch/Desktop/PhD_-Jet_Implementation/floma_v3/checkpoints/gpu_smoke/last.pt.tmp' -> '/home/ma14ch/Desktop/PhD_-Jet_Implementation/floma_v3/checkpoints/gpu_smoke/last.pt'
