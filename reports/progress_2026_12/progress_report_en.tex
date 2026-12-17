@@ -1,0 +1,242 @@
+% Advisor-facing progress report (English) — XeLaTeX
+% Compile: xelatex progress_report_en.tex && xelatex progress_report_en.tex
+% Or on this host: ~/miniconda3/envs/texrep/bin/tectonic progress_report_en.tex
+% amsmath is deliberately not loaded: on this kernel it fails with
+% "primitive \leqno no longer primitive". Core math macros are enough here.
+\documentclass[11pt,a4paper,onecolumn]{IEEEtran}
+
+\usepackage[a4paper,top=1.7cm,bottom=1.65cm,left=1.95cm,right=1.95cm,headsep=9pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{fontspec}
+% TeX Gyre Termes is not installed on this host; Liberation Serif is metric-compatible with Times.
+\setmainfont{Liberation Serif}
+
+\definecolor{ModaresBlue}{HTML}{17365D}
+\definecolor{AccentGold}{HTML}{B8872B}
+\hypersetup{colorlinks=true,linkcolor=ModaresBlue,urlcolor=ModaresBlue,
+            pdftitle={Progress report: reproducing Jet and designing FLoMA},
+            pdfauthor={Mohammad Abbasi}}
+
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\setlist[itemize]{itemsep=1pt,topsep=2pt,leftmargin=1.3em}
+\titleformat{\section}{\large\bfseries\color{ModaresBlue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ModaresBlue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt}{2pt}
+\titlespacing*{\subsection}{0pt}{5pt}{1pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+
+\pagestyle{fancy}
+\setlength{\headheight}{24pt}
+\fancyhf{}
+\fancyhead[R]{\footnotesize Progress report --- generative model \mbox{Jet/FLoMA}}
+\fancyhead[L]{\footnotesize Tarbiat Modares University}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{AccentGold}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+\begin{center}
+{\normalsize\bfseries Tarbiat Modares University --- Faculty of Mathematical Sciences}\\[3pt]
+{\LARGE\bfseries\color{ModaresBlue} Progress Report: Reproducing Jet and Designing FLoMA}\\[2pt]
+{\normalsize How the experiments were run, and why the direction changed (July--December 2026)}\\[4pt]
+{\footnotesize Prepared by: Mohammad Abbasi <abbasi.mohammad@modares.ac.ir> \hfill
+Supervisor: Dr. Mansoor Rezghi \hfill 14 December 2026}
+\end{center}
+\vspace{-6pt}
+
+\section{Objective and research questions}
+The objective is to reproduce the Jet generative model (a normalizing flow with exact
+likelihood) and to answer whether its attention components can be replaced by Mamba
+while preserving or improving sample quality. Two practical questions were pursued: what does
+replacing the backbone of the coupling component do to BPD and to the samples, and can a
+learned prior over the latent space be trained jointly under the same loss instead of assuming
+N(0,I). The loss used throughout the project is
+\[
+\mathrm{BPD}=\frac{-\log p_2(z)-\log\det J_1+D\ln(127.5)}{D\ln 2},\qquad D=12288,
+\]
+where \(J_1\) is the Jacobian of the flow part and \(p_2\) the density of the prior part over
+the latent tokens: joint training from scratch, one optimizer, no freezing, no pre-generated
+latent set. Every number in this report was recomputed from the metrics.csv and the log of the
+run it belongs to.
+
+\begin{table}[h]
+\centering
+\caption{The five main runs on Tiny-ImageNet $64\times64$, all on an RTX 5090 with 97 steps per
+epoch and full validation (10{,}000 images) every epoch. Lower BPD is better. The
+MNIST-phase results (BPD 4.82 and 4.67 at 50 epochs) follow the pre-fix metric convention
+(Subsection 2.2) and are therefore not comparable in absolute terms with these rows.}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}X r r r r r@{}}
+\toprule
+\textbf{Arm} & \textbf{Params} & \textbf{Epochs} & \textbf{s/step} & \textbf{GPU-hours} & \textbf{BPD}\\
+\midrule
+Jet + ViT-52M (reference)             & 51,901,184 & 200 (done) & 1.40 & 12.6 & 3.2049 (ep 200)\\
+Jet + MambaVision, faithful port      & 51,597,376 & 200 (done) & 0.76 & 4.1  & 3.9908 (ep 197)\\
+FLoMA v1 --- causal token prior       & 94,173,960 & 200 (done) & 2.87 & 15.4 & 3.3281 (ep 185)\\
+FLoMA v2 --- grouped non-AR prior & 72,424,200 & 200 (done) & 11.4 & 61.4 & 3.5636 (ep 197)\\
+FLoMA v3 --- Mamba-native             & 79,829,984 & 45 (of 125) & 18.3 & 22.1 & 4.3786 (ep 28)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.66\textwidth]{bpd_curves.pdf}
+\vspace{-12pt}
+\caption{Validation BPD for the five main arms. The orange curve (FLoMA v3) is cut at epoch 45
+and continues to 125.}
+\end{figure}
+
+\section{The path taken and why the direction changed}
+\subsection{Phase 1 --- implementation and root-cause diagnosis (July--August)}
+A from-scratch, config-driven PyTorch implementation was trained for 50 epochs on MNIST
+and MNIST-M. Samples were noisy even though reconstruction was exact. Testing the Gaussianity of
+the latent space gave the cause: the median per-dimension std was only 0.239 and merely 0.64\% of
+dimensions fell inside $[0.9,1.1]$ (median excess kurtosis 16.38) --- the assumed prior simply
+did not hold. \textbf{First change of direction:} from ``repair the flow'' to ``drop the
+N(0,I) assumption from the prior''.
+
+\subsection{Phase 2 --- fixing the metric and separating two failure axes (November)}
+Inspection showed the dequantization constant was added once after the sum instead of per
+dimension, so every reported BPD understated the true value by exactly 7.00 bits/dim. After the
+fix, a 300-epoch control reached a true validation BPD of 4.530, and the two independent axes of
+sample failure separated: (a) \textbf{radius} --- std(z)=0.49 put an N(0,I) sample about twice
+as far from the data as a real point, so the inverse diverged and 98.44\% of pixels became
+NaN; a prior-matching penalty with $\lambda=30$ removed this (std(z)=0.976, no
+NaN). (b) \textbf{collinearity} --- the same run, with the radius now correct, had an effective
+rank of 67 against an honest ceiling of 1755 (at $n=2048$, $D=12288$): finite output, but no image.
+Comparing against the official implementation added a third finding: big\_vision achieves
+prior matching \emph{structurally}, by reserving the latent\_noise\_dim slice, not by a
+penalty. \textbf{Second change of direction:} checkpoint health was split into five separate gates, and
+claiming ``this is a generative model'' on BPD alone was prohibited.
+
+\subsection{Phase 3 --- a fair backbone comparison at matched parameter budget (December)}
+To make the Mamba substitution a valid test, two arms were run with an identical parameter count
+and an identical schedule (97 steps per epoch) on the RTX 5090. The faithful MambaVision port
+lagged by $0.793\pm0.011$ over epochs 100--200; decomposing epoch 200 showed its NLL was 0.065
+\emph{better} but its log-det 0.853 \emph{worse}, and 80.8\% of its parameters sit on 16 or 4
+tokens versus 97.4\% for the ViT spread over all 256 tokens. Because its own improvement from
+epoch 28 to 200 was larger than the reference's (0.972 vs 0.791), the ``not enough training time''
+explanation was rejected. \textbf{Third change of direction:} the problem was redefined from time and
+throughput to capacity placement and volume-change capacity, and the 28-epoch screens (BPD 4.7883
+for the faithful port, 4.3748 for the parameter-matched variant) were kept as screens only.
+
+\subsection{Phase 4 --- from a self-regressive prior to a foundation prior: FLoMA (December)}
+The JetFormer plan (a self-regressive predictor) was dropped because it would have injected the
+generation chain into the whole model. FLoMA was defined instead: an untouched bidirectional
+flow plus a separate Mamba stack acting as the prior over the same 256 tokens, with exact
+likelihood and joint training from scratch. v1 reached 3.3281, which only beats the 3.9908 of
+the port, yet its samples remained structureless. The next hypothesis blamed the autoregressive chain,
+so v2 was trained from scratch with four non-autoregressive groups in a coarse-to-fine
+style and reached 3.5636. Its reconstruction error of $7.69\times10^{-4}$ proves only invertibility, and
+the 16 single samples at $T=0.8$ and $T=1$ contained no object. \textbf{Fourth change of direction:}
+``generation order'' was rejected as the single cause and the problem moved to within-group
+latent correlation; the literature survey for exactly this gap was run on 21 Azar
+(12 December 2026).
+
+\subsection{Phase 5 --- version 3 and current status (December)}
+v3 was designed under the constraint ``add no new attention'': instead of a
+Transformer inside each group, one pairwise local flow driven by two BiMamba stacks. The
+model has 79{,}829{,}984 parameters and passed ten P0 gates (group split, identity at
+init, log-det correctness, no leakage, sample/BPD consistency, \dots) before launching.
+The live run uses 97 steps per epoch at 18.25 s/step, $\approx$30.7 min/epoch; 45 epochs are complete
+and it is now mid-epoch 46 of 50, with the best value 4.3786 at epoch 28 followed by a plateau. Sample
+\emph{quality}, however, has improved: the ratio of the sampled radial spectral slope to the real-data
+slope is 0.89 for v3 at epoch 40, against 0.72 for v2 and 0.55 for v1 (control: white
+noise at $\alpha=-0.05$ versus $\alpha=2.27$ for real data) --- the same clean separation of BPD
+from sample quality seen in Phase 4.
+
+\begin{table}[h]
+\centering
+\caption{Qualitative sample metrics against BPD. $\alpha$ is the radial power-law spectral slope
+measured from the same grid PNGs (mean of 16 tiles of $64\times64$ per row), with the real-data
+$\alpha=2.27$ as the reference for the ratios and $\alpha=-0.05$ (white noise) as the negative control;
+grad is edge energy and std the per-tile standard deviation, both relative to the real row.
+None of these arms has an FID yet.}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}X r r r r r@{}}
+\toprule
+\textbf{Arm} & \textbf{val BPD} & $\alpha$ & $\alpha/\alpha_{\mathrm{real}}$ &
+\textbf{grad/real} & \textbf{std (real)}\\
+\midrule
+FLoMA v1 --- 200 epochs & 3.3281 & 1.35 & 0.55 & $2.40\times$ & 0.215 (0.223)\\
+FLoMA v2 --- 200 epochs & 3.5636 & 1.74 & 0.72 & $2.12\times$ & 0.206 (0.223)\\
+FLoMA v3 --- epoch 28   & 4.3786 & 1.88 & 0.83 & $1.82\times$ & 0.220 (0.236)\\
+FLoMA v3 --- epoch 40   & 4.6686 & 2.02 & 0.89 & $1.67\times$ & 0.235 (0.236)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.88\textwidth]{grid_v3_ep28.png}\\[3pt]
+\includegraphics[width=0.88\textwidth]{grid_v3_ep40.png}
+\caption{FLoMA v3 sample grid; top is the epoch-28 checkpoint (best BPD), bottom epoch 40. In
+each grid row 1 is a real image, row 2 the flow reconstruction, row 3 the prior output, and
+row 4 the same sample after three noise-removal steps (16 images of $64\times64$ per row). Row 2
+shows only invertibility and is never evidence of sample quality --- precisely what the table above
+quantifies.}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Change-of-direction log: what was observed and what was decided from it.}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.34\textwidth} X@{}}
+\toprule
+\textbf{Empirical finding} & \textbf{Decision and consequence}\\
+\midrule
+Median std(z)=0.239; 0.64\% of dims in target band
+& N(0,I) abandoned at generation time; move to a learned prior (FLoMA)\\
+dequant constant added once instead of $D$ times
+& metric repaired; every comparison recomputed under the correct convention\\
+Correct radius but effective rank 67 vs ceiling 1755
+& two independent gates (radius, collinearity); the $\lambda=30$ penalty was not enough\\
+Stable gap $0.793\pm0.011$ and a 0.853 log-det deficit
+& ``not enough time'' rejected; problem redefined as capacity placement\\
+Better BPD in v1/v2 without acceptable samples
+& ``generation order'' rejected; next target: within-group latent correlation\\
+v3 plateau from epoch 28
+& two cosine cycles to epoch 125; test the LR hypothesis instead of changing architecture\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Evaluation protocol, next steps, limitations}
+\begin{itemize}
+\item \textbf{Fixed protocol:} validation BPD is computed at the end of every epoch over all
+10{,}000 val images, with the dequantization constant applied per dimension and converted to
+bits. Current run configuration: effective batch 1024 ($256\times4$), AdamW with
+$\beta=(0.9,0.95)$ (the same optimizer family in every arm), weight decay $10^{-5}$,
+clip=1, AMP, seed=0. Execution is guarded by a cron+flock+screen watchdog that
+resumes automatically from the latest last.pt after any drop, and the SHA256 hashes of the
+200-epoch runs are recorded.
+\item The first cycle ends at epoch 50 with lr$\to 0$; training then continues from the same
+last.pt to epoch 125 with a warm restart (lr back to $2.25\times10^{-4}$ at step 4850,
+annealed to step 12125). This cycle is a direct test of the hypothesis that the plateau comes from a
+missing LR, not from the model structure. Estimate: $\approx$2.0 h left in cycle 1, then 80 epochs
+$\approx$41 h (same RTX 5090, 97 steps/epoch, median 1771 s for the training part).
+\item A two-branch BPD evaluation (clean and smoothed) over all 10{,}000 validation images and
+the FID computation are scheduled \emph{after} epoch 125; therefore no FID number exists as of
+today, and sample judgement rests on the spectral diagnostic and the visual grid only.
+\item Limitations: Phase-1 numbers use the old BPD convention, so only their trend is meaningful;
+v3 is at 45 epochs and comparing its value to the 200-epoch arms is not fair; sample quality still
+has no single standard metric.
+\end{itemize}
+
+\end{document}
