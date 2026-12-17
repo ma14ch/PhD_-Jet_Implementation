@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Sequential campaign for the three JET-protocol arms on the one RTX 5090.
+#
+# Order is cheapest-first so a complete number lands before the two 53-hour runs:
+#   1. CIFAR-10 32x32      (~2 h)
+#   2. ImageNet-1k 64x64   (~53 h)
+#   3. ImageNet-1k 32x32   (~53 h)
+#
+# Every arm is launched with `--resume auto`, so if this script is restarted
+# (reboot, watchdog relaunch, manual kill) the in-flight arm continues from
+# `last.pt` and finished arms are skipped by their metrics.csv epoch count.
+# Nothing here changes epochs/lr/batch on resume -- the scheduler is rebuilt
+# from the config on every launch, so a changed config would silently change
+# the schedule.
+set -uo pipefail
+
+RUN_ROOT=${RUN_ROOT:-/home/cs/jet_run}
+PYTHON=${PYTHON:-$RUN_ROOT/venv/bin/python}
+LOGDIR=$RUN_ROOT/logs
+mkdir -p "$LOGDIR"
+stamp() { echo "[$(date '+%F %T')] $*" >>"$LOGDIR/campaign.log"; }
+
+# arm | config | output dir | epochs
+JOBS="
+jet_mambavision_cifar10|configs/cifar10_32_mambavision.json|outputs/jet_mambavision_cifar10_200ep|200
+jet_mambavision_in1k_64|configs/imagenet1k_64_mambavision.json|outputs/jet_mambavision_in1k_64_200ep|200
+jet_mambavision_in1k_32|configs/imagenet1k_32_mambavision.json|outputs/jet_mambavision_in1k_32_200ep|200
+"
+
+cd "$RUN_ROOT" || exit 1
+
+for spec in $JOBS; do
+  IFS='|' read -r arm cfg out epochs <<<"$spec"
+  metrics="$RUN_ROOT/$out/metrics.csv"
+  done_epochs=0
+  if [ -f "$metrics" ]; then
+    done_epochs=$(tail -n 1 "$metrics" | cut -d, -f1 | tr -dc '0-9')
+    done_epochs=${done_epochs:-0}
+  fi
+  if [ "$done_epochs" -ge "$epochs" ]; then
+    stamp "skip $arm ($done_epochs/$epochs epochs already in metrics.csv)"
+    continue
+  fi
+  if [ ! -f "$RUN_ROOT/$arm/train.py" ] || [ ! -f "$RUN_ROOT/$arm/$cfg" ]; then
+    stamp "MISSING $arm -- skipping, not guessing a path"
+    continue
+  fi
+  stamp "launch $arm ($done_epochs/$epochs done, log=$LOGDIR/${arm}.log)"
+  "$PYTHON" "$arm/train.py" --config "$arm/$cfg" --device cuda:0 --resume auto \
+    >>"$LOGDIR/${arm}.log" 2>&1
+  rc=$?
+  stamp "exit $arm rc=$rc"
+  # A non-zero exit with the GPU wedged would otherwise burn the whole campaign.
+  if [ "$rc" -ne 0 ]; then
+    stamp "aborting campaign after failed arm; fix the cause and re-run this script"
+    break
+  fi
+done
+
+stamp "CAMPAIGN_DONE"
