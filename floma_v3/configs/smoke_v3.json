@@ -1,0 +1,103 @@
+{
+  "model": {
+    "patch_size": 4,
+    "patch_dim": 48,
+    "n_patches": 256,
+    "img_dims": [
+      64,
+      64
+    ],
+    "coupling_layers": 2,
+    "scale_factor": 2.0,
+    "coupling_types": [
+      "channels",
+      "spatial"
+    ],
+    "spatial_coupling_projs": [
+      "checkerboard",
+      "vstripes"
+    ],
+    "backbone_kwargs": {
+      "dim": 8,
+      "in_dim": 16,
+      "depths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "num_heads": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "window_size": [
+        8,
+        8,
+        14,
+        7
+      ],
+      "mlp_ratio": 2.0,
+      "qkv_bias": true,
+      "qk_scale": null,
+      "layer_scale": null,
+      "layer_scale_conv": null
+    },
+    "noise_max": 0.1,
+    "prior": {
+      "type": "group_v3",
+      "token_dim": 48,
+      "tokens": 256,
+      "width": 32,
+      "depth": 1,
+      "d_state": 8,
+      "expand": 2,
+      "d_conv": 3,
+      "checkpointing": false,
+      "corrupt_prob": 0.2,
+      "corrupt_std": 0.5,
+      "init_std": 1.0,
+      "local_width": 32,
+      "local_depth": 1,
+      "local_layers": 4,
+      "local_checkpointing": false
+    }
+  },
+  "data": {
+    "root": "datasets/tiny-imagenet-200",
+    "split": "train",
+    "val_split": "val",
+    "image_size": 64,
+    "batch_size": 4,
+    "grad_accum": 2,
+    "num_workers": 0,
+    "pin_memory": false,
+    "max_train_images": 8,
+    "max_val_images": 8
+  },
+  "train": {
+    "epochs": 1,
+    "lr": 0.0003,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "weight_decay": 1e-05,
+    "grad_clip": 1.0,
+    "warmup_percent": 0.1,
+    "amp": false,
+    "seed": 0,
+    "prior_chunk": 2,
+    "clean_prob": 0.5,
+    "log_every_steps": 1,
+    "eval_max_images": 8,
+    "eval_batch_size": 4,
+    "output_dir": "floma_v3/outputs/smoke_v3",
+    "checkpoint_dir": "floma_v3/checkpoints/smoke_v3",
+    "resume": "auto"
+  },
+  "loss": {
+    "dequant_scale": 127.5
+  }
+}
