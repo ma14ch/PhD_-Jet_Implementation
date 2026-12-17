@@ -1,0 +1,58 @@
+{
+  "config": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/floma/configs/floma_final.json",
+  "device": "cuda:1",
+  "params": {
+    "flow": 51597376,
+    "prior": 42576584,
+    "total": 94173960
+  },
+  "checks": {
+    "1_identity_flow": true,
+    "2_identity_prior": true,
+    "3_gaussian_nll": true,
+    "4_init_bpd": true,
+    "5_causal_leakage": true,
+    "6_gradients": true,
+    "7_inverse_roundtrip": true,
+    "8_random_latent_decode": true
+  },
+  "results": {
+    "1_identity_flow": {
+      "max_abs_z_minus_patch": 0.0,
+      "max_abs_logdet": 0.0
+    },
+    "2_identity_prior": {
+      "max_abs_mu": 0.0,
+      "max_abs_L_minus_I": 0.0
+    },
+    "3_gaussian_nll": {
+      "max_relative_error": 2.2470480587344355e-07
+    },
+    "4_init_bpd": {
+      "images": 256,
+      "mean_bpd": 8.551673889160156,
+      "mean_prior_bpd": 1.5573197603225708,
+      "mean_neg_logdet_bpd": 0.0,
+      "expected": 8.55,
+      "tolerance": 0.05
+    },
+    "5_causal_leakage": {
+      "max_change_at_or_before_j": 0.0,
+      "max_change_after_j": 0.6746258735656738
+    },
+    "6_gradients": {
+      "missing_grad_params": 0,
+      "flow_grad_abs_sum": 67.14276120066643,
+      "prior_grad_abs_sum": 334.4080176949501,
+      "first_final_proj_grad_abs_sum": 4.417662620544434,
+      "all_finite": true
+    },
+    "7_inverse_roundtrip": {
+      "max_abs_error": 0.0
+    },
+    "8_random_latent_decode": {
+      "finite": true,
+      "max_abs_image": 4.3020243644714355
+    }
+  }
+}
