@@ -1,0 +1,94 @@
+{
+  "config": "/home/cs/jet_run/floma_v3/configs/floma_v3.json",
+  "device": "cuda:0",
+  "params": {
+    "flow": 51599768,
+    "prior": 28230216,
+    "prior_backbone": 21122760,
+    "local_flow": 7107456,
+    "total": 79829984
+  },
+  "checks": {
+    "1_group_partition": true,
+    "2_local_identity": true,
+    "3_base_prior": true,
+    "4_group_logp": true,
+    "5_no_leakage": true,
+    "6_logdet_wiring": true,
+    "7_local_roundtrip": true,
+    "8_time_conditioning": true,
+    "9_gradients": true,
+    "10_sampler_bpd": true,
+    "11_logdet_floors": true
+  },
+  "results": {
+    "1_group_partition": {
+      "overlap_or_missing": 0,
+      "counts": [
+        64,
+        64,
+        64,
+        64
+      ]
+    },
+    "2_local_identity": {
+      "max_abs_delta": 0.0,
+      "max_abs_logdet": 0.0
+    },
+    "3_base_prior": {
+      "init_std": 1.0,
+      "max_abs_mu": 0.0,
+      "max_abs_L_minus_target": 0.0
+    },
+    "4_group_logp": {
+      "max_relative_error": 0.0,
+      "max_token_sum_error": 0.0,
+      "local_vs_base_at_init": 0.0
+    },
+    "5_no_leakage": {
+      "earlier_groups_from_later_target": 0.0,
+      "own_group_sensitivity": 239486.28125,
+      "base_from_earlier_group": 1.3352594375610352
+    },
+    "6_logdet_wiring": {
+      "max_abs_error": 0.00048828125
+    },
+    "7_local_roundtrip": {
+      "max_abs_error": 4.76837158203125e-07
+    },
+    "8_time_conditioning": {
+      "flow_gap_at_t0": 0.0,
+      "prior_gap_at_t0": 0.0,
+      "flow_change_at_t05": 0.031047701835632324,
+      "prior_change_at_t05": 166443.875
+    },
+    "9_gradients": {
+      "missing": 0,
+      "flow_grad": 66.09512484073639,
+      "prior_grad": 559.2008917331696,
+      "local_flow_grad": 194.38035249710083,
+      "finite": true
+    },
+    "10_sampler_bpd": {
+      "sampler_finite": true,
+      "sample_max_abs": 4.230118274688721,
+      "sample_z_std": 1.000247836112976,
+      "bpd_mean": 8.561644554138184,
+      "max_bpd_bookkeeping_error": 0.0,
+      "prior_bpd": 1.567291021347046,
+      "neg_logdet_bpd": 0.0
+    },
+    "11_logdet_floors": {
+      "floor": 0.05,
+      "asymptotic_bound": 0.04993761694389223,
+      "init_logprob_gap": 0.0,
+      "collapsed_diag_without_floor": 0.019992828369140625,
+      "collapsed_diag_with_floor": 0.05378179997205734,
+      "collapsed_scale_without_floor": 1.871524717969239e-13,
+      "collapsed_scale_with_floor": 0.049937617033720016,
+      "floored_roundtrip_error": 5.9932470321655273e-05,
+      "collapsed_logprob_finite": true,
+      "restored_logprob_gap": 0.0
+    }
+  }
+}

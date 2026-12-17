@@ -1,0 +1,14 @@
+## bpd_best.log
+ckpt epoch=28 best_val_bpd=4.378648005676269
+params={'flow': 51599768, 'prior': 28230216, 'prior_backbone': 21122760, 'local_flow': 7107456, 'total': 79829984}
+clean    bpd=4.3787 (prior -0.6735, neg_logdet -1.9422, n=10000)
+smoothed bpd=5.6425 (prior 0.3529, neg_logdet -1.7048, n=10000)
+reconstruction max|err|=4.61e-04
+wrote /home/cs/jet_run/floma_v3/reports/v3_bpd_best.png shape=(3, 266, 1058)
+## bpd_last.log
+ckpt epoch=125 best_val_bpd=4.378648005676269
+params={'flow': 51599768, 'prior': 28230216, 'prior_backbone': 21122760, 'local_flow': 7107456, 'total': 79829984}
+clean    bpd=9.0591 (prior 4.3980, neg_logdet -2.3333, n=10000)
+smoothed bpd=5.5839 (prior 0.9303, neg_logdet -2.3408, n=10000)
+reconstruction max|err|=6.40e-04
+wrote /home/cs/jet_run/floma_v3/reports/v3_bpd_last.png shape=(3, 266, 1058)

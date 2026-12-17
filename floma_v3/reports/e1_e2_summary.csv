@@ -1,0 +1,3 @@
+checkpoint,epoch,clean_mean,clean_median,clean_p99,clean_max,mean_minus_median,worst1pct_share,smooth_mean,smooth_median,smooth_p99,diag_min,diag_frac_below_0.1,local_scale_min,flow_scale_min
+best_ep28,28,4.378708,4.345197,5.562686,6.410930,0.033512,0.013194,5.642467,5.634698,6.213570,0.075078,0.000051,0.730912,0.488045
+last_ep125,125,9.059201,6.266860,25.692471,45.676804,2.792342,0.032949,5.583928,5.574473,6.147190,0.044840,0.083659,0.289554,0.373767

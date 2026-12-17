@@ -1,0 +1,48 @@
+{
+ "protocol": {
+  "feature_extractor": "torchvision InceptionV3 IMAGENET1K_V1, fc->Identity (2048-d pool3)",
+  "resize": "64 -> 299 bilinear antialias=True",
+  "range": "images kept in [-1, 1], transform_input=False",
+  "real": "100000 train images, dequantised without dither",
+  "gen": "model.sample_from_prior temperature=1.0, clamped to [-1, 1]",
+  "counts_sweep": "fid recomputed on the first n samples of the same pool",
+  "weights_md5_first8": "d1b275de",
+  "torch": "2.15.0+cu134"
+ },
+ "best_ep28": {
+  "checkpoint": "/home/cs/jet_run/floma_v3/checkpoints/floma_v3_50ep/best.pt",
+  "epoch": 28,
+  "n_samples": 50000,
+  "n_real": 100000,
+  "fid": 301.8303629082616,
+  "fid_sweep_n": {
+   "2000": 305.7545210822633,
+   "5000": 302.7107880501207,
+   "10000": 302.15200149744373,
+   "50000": 301.8303629082616
+  },
+  "mu_norm_gen": 15.624481201171875,
+  "cov_trace_gen": 46.71307897024189,
+  "cov_trace_gen_10k": 46.914424403348626,
+  "real_cov_rank": 2048.0,
+  "gen_cov_rank": 2048.0
+ },
+ "last_ep125": {
+  "checkpoint": "/home/cs/jet_run/floma_v3/checkpoints/floma_v3_50ep/last.pt",
+  "epoch": 125,
+  "n_samples": 50000,
+  "n_real": 100000,
+  "fid": 300.99283708423656,
+  "fid_sweep_n": {
+   "2000": 305.38665151417507,
+   "5000": 302.0218245492986,
+   "10000": 301.134535962767,
+   "50000": 300.99283708423656
+  },
+  "mu_norm_gen": 15.916940689086914,
+  "cov_trace_gen": 50.24403241063076,
+  "cov_trace_gen_10k": 50.52302709334505,
+  "real_cov_rank": 2048.0,
+  "gen_cov_rank": 2048.0
+ }
+}

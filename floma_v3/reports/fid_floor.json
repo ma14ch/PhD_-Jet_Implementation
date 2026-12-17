@@ -1,0 +1,49 @@
+{
+ "real_features": [
+  100000,
+  2048
+ ],
+ "shuffle_seed": 0,
+ "disjoint_halves_of_real": {
+  "2000": 32.907338252276304,
+  "5000": 13.343773727186829,
+  "10000": 6.550496242783936,
+  "20000": 3.2941564820039275,
+  "50000": 1.3143454269662698
+ },
+ "real_50k_vs_real_100k": 0.32991427020090214,
+ "note": "FID(shuffled disjoint halves of real) is the protocol's own noise floor at that n; a model FID can only be read against it and against the same n",
+ "gen_pool": {
+  "fid_gen_best_ep28_50000": {
+   "shape": [
+    50000,
+    2048
+   ],
+   "mu_norm": 15.624481201171875,
+   "cov_trace": 46.71307897024189
+  },
+  "fid_gen_last_ep125_50000": {
+   "shape": [
+    50000,
+    2048
+   ],
+   "mu_norm": 15.916940689086914,
+   "cov_trace": 50.24403241063076
+  }
+ },
+ "gen_vs_gen": {
+  "n": 50000,
+  "fid_best_vs_last": 9.226826612992653,
+  "sweep": {
+   "2000": 11.925060418276189,
+   "5000": 10.284109919158453,
+   "10000": 9.731383709141923,
+   "20000": 9.452774299973626,
+   "50000": 9.226826612992653
+  }
+ },
+ "fid_at_matched_n": {
+  "fid_gen_best_ep28_50000": 301.6837870967104,
+  "fid_gen_last_ep125_50000": 300.8843305891428
+ }
+}
