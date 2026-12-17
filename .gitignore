@@ -29,3 +29,4 @@ outputs/**
 # `reports/**/*.png` is anchored at the repo root, so it never matched a
 # nested arm such as floma/reports/. `**/` makes the exception reach both.
 !**/reports/**/*.png
+.qwen/tmp/*
