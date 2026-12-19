@@ -476,7 +476,7 @@ summary     outputs/&lt;run&gt;/results.json     (status, elapsed, best)</pre>
 <tr><td class="l">BatchNorm پیش از هد</td><td>208</td><td>416</td><td class="l">موقعیت مرجع</td></tr>
 <tr><td class="l">دیکودر up3 / up2 / up1</td><td>&mdash;</td><td>383,656</td><td class="l">هر یک: کانولوشن 3&times;3 + BN + GELU</td></tr>
 <tr><td class="l">LayerNorm2d نهایی + هد 1&times;1</td><td><span dir="ltr">26&rarr;48</span></td><td>1,348</td><td class="l">هد با مقداردهی صفر</td></tr>
-<tr><td class="l"><b>مجموع به ازای هر کوپلینگ</b></td><td></td><td><b>3,224,836</b></td><td class="l">&times;16 = 51,597,376</td></tr>
+<tr><td class="l"><b>مجموع به ازای هر کوپلینگ</b></td><td></td><td><b>3,224,836</b></td><td class="l">در 16 کوپلینگ: 51,597,376</td></tr>
 </table>
 <div class="tnote">در <code>out_dim=12</code> (شاخه‌های 32&sup2;) تنها stem و هد کوچک می‌شوند: 3,218,680 به ازای هر کوپلینگ و 51,498,880 برای شانزده. شمارش توجه در هر مرحله تفاوت دارد چون تعداد هد تفاوت دارد (8 در عرض 104، 16 در عرض 208)، که همان طرح حفظ‌کننده‌ی <code>head_dim</code> در مرجع است.</div>
 </div>
