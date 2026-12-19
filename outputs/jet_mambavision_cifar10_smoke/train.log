@@ -1,0 +1,16 @@
+[2026-12-17T18:35:02] run start config=/home/cs/jet_run/jet_mambavision_cifar10/configs/cifar10_32_mambavision_smoke.json device=cuda:0 amp=True params=51,498,880 train=4096 val=512 steps_per_epoch=4 total_steps=8 stop_step=8 micro_batch=512 grad_accum=2 effective_batch=1024
+[2026-12-17T18:35:02] logs: /home/cs/jet_run/outputs/jet_mambavision_cifar10_smoke/train.log | metrics: /home/cs/jet_run/outputs/jet_mambavision_cifar10_smoke/metrics.jsonl | results: /home/cs/jet_run/outputs/jet_mambavision_cifar10_smoke/results.json
+[2026-12-17T18:35:04] epoch=1/2 step=1/8 train_bpd=8.5059 lr=3.00e-04 step_time=1.08s img/s=946 gpu=8.89GiB elapsed=0h00m eta=0h00m
+[2026-12-17T18:35:04] epoch=1/2 step=2/8 train_bpd=8.5067 lr=2.85e-04 step_time=0.70s img/s=1461 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-17T18:35:05] epoch=1/2 step=3/8 train_bpd=8.5121 lr=2.44e-04 step_time=0.70s img/s=1465 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-17T18:35:06] epoch=1/2 step=4/8 train_bpd=8.4960 lr=1.83e-04 step_time=0.70s img/s=1463 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-17T18:35:13] epoch=1/2 done step=4/8 train_bpd=8.5052 val_bpd=8.4362 val_nll=8.5144 val_logdet=0.0781 latent_std=0.519 latent_energy=0.269 minitrain_bpd=8.4345 epoch_time=0h00m best_val_bpd=inf
+[2026-12-17T18:35:14] new best checkpoint epoch=1 val_bpd=8.4362 -> /home/cs/jet_run/checkpoints/jet_mambavision_cifar10_smoke/best.pt
+[2026-12-17T18:35:15] epoch=2/2 step=5/8 train_bpd=8.4737 lr=1.17e-04 step_time=0.77s img/s=1331 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-17T18:35:15] epoch=2/2 step=6/8 train_bpd=8.4581 lr=5.65e-05 step_time=0.79s img/s=1289 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-17T18:35:16] epoch=2/2 step=7/8 train_bpd=8.4481 lr=1.49e-05 step_time=0.71s img/s=1445 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-17T18:35:17] epoch=2/2 step=8/8 train_bpd=8.4421 lr=0.00e+00 step_time=0.71s img/s=1451 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-17T18:35:24] epoch=2/2 done step=8/8 train_bpd=8.4555 val_bpd=8.3861 val_nll=8.5108 val_logdet=0.1247 latent_std=0.514 latent_energy=0.264 minitrain_bpd=8.3847 epoch_time=0h00m best_val_bpd=8.4362
+[2026-12-17T18:35:25] new best checkpoint epoch=2 val_bpd=8.3861 -> /home/cs/jet_run/checkpoints/jet_mambavision_cifar10_smoke/best.pt
+[2026-12-17T18:35:25] run finished best_val_bpd=8.3861 best_epoch=2 global_step=8/8 wall=0h00m checkpoints=/home/cs/jet_run/checkpoints/jet_mambavision_cifar10_smoke
+[2026-12-17T18:35:25] files: log=/home/cs/jet_run/outputs/jet_mambavision_cifar10_smoke/train.log metrics=/home/cs/jet_run/outputs/jet_mambavision_cifar10_smoke/metrics.jsonl csv=/home/cs/jet_run/outputs/jet_mambavision_cifar10_smoke/metrics.csv results=/home/cs/jet_run/outputs/jet_mambavision_cifar10_smoke/results.json

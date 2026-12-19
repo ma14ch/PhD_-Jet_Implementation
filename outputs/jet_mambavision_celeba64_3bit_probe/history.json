@@ -1,0 +1,27 @@
+[
+  {
+    "epoch": 1,
+    "global_step": 158,
+    "train_bpd": 2.056464100940318,
+    "val_images": 512,
+    "val_bpd": 1.5517042428255081,
+    "val_nll": 3.688086748123169,
+    "val_logdet": 2.136382520198822,
+    "val_latent_mean": -0.002812093233999271,
+    "val_latent_energy": 0.7693710199247749,
+    "val_latent_std": 0.8771334630809716,
+    "val_latent_mean_abs": 0.6768281005923821,
+    "val_reconstruction_mse": 2.9451493901433423e-06,
+    "minitrain_bpd": 1.534373128786683,
+    "minitrain_nll": 3.6859800033271313,
+    "minitrain_logdet": 2.151606936007738,
+    "minitrain_latent_mean": -0.006987626017225713,
+    "minitrain_latent_energy": 0.7664504359958918,
+    "minitrain_latent_std": 0.8754436641375247,
+    "minitrain_latent_mean_abs": 0.6756451477633111,
+    "evaluated": 1,
+    "val_at_epoch": 1,
+    "learning_rate": 0.0,
+    "epoch_seconds": 122.54496192932129
+  }
+]
