@@ -116,6 +116,7 @@ python jet_mambavision_celeba32/prepare_data.py --kind celeba \
 | `configs/celeba32_mambavision_200ep.json` | تولیدشده از config کنترل با assert: تغییری = `data.root`, `train.output_dir`, `train.checkpoint_dir` |
 | `configs/celeba32_mambavision_smoke.json` | 2 اپوک، 4096 train / 512 val |
 | `fetch_data.sh`, `write_manifest.py`, `celeba_manifest.tsv` | ابزار دانلود قابل‌تکرار (manifest از API بازتولید و با `diff` یکسان تأیید شد) |
+| `scripts/watchdog_celeba32.sh`, `scripts/test_watchdog_gates.sh` | واچ‌داگ بازنشانی + هارنس گیت‌هایش (§۵٫۱). هیچ‌کدام در `campaign.sh`/`watchdog.sh` کمپین ظاهر نمی‌شوند |
 
 ## ۴. اعتبارسنجی اجراشده روی jet5090 (کارت بیکار بود: ۰٪، ۶۴ MiB)
 
@@ -146,7 +147,7 @@ avg 0.741 s/step (steady 0.708) · 1,447 img/s · peak 9.28 GiB
 دو عددی که با `run_spec.json` هر دو ران تطبیق داده شد: `steps_per_epoch=158`,
 `total_steps=31600`.
 
-## ۵. اجرا (با شما)
+## ۵. اجرا (با شما — همین حالا ران شده)
 
 ```bash
 ssh jet5090
@@ -158,15 +159,51 @@ screen -L -Logfile logs/celeba32.out -S celeba32 \
     --device cuda:0 --resume auto
 ```
 
-کد و داده **همین حالا** روی باکس است (`/home/cs/jet_run/jet_mambavision_celeba32/` و
-`/home/cs/jet_run/datasets/celeba-32/`؛ md5 کد با این ماشین برابری می‌کند). این arm
-در `jet_paper_arms_campaign/scripts/{campaign,watchdog}.sh` و در
-`logs/campaign.queue` **نیامده**، پس کرون ۵-دقیقه‌ای هیچ کاری با آن نمی‌کند و سه arm
-تمام‌شده را هم دست نمی‌زند. اگر watchdog می‌خواهید بگویید تا اضافه‌اش کنم.
+`--resume auto` یعنی اگر `checkpoints/jet_mambavision_celeba32_200ep/last.pt` باشد،
+از همان‌جا ادامه می‌دهد (نه از صفر) — همان چیزی که §۵٫۱ رویش سوار شده.
 
-`epochs` را روی این ران عوض **نکنید**: `train.py` اگر `total_steps` چک‌پوینت با
-planِ config نخورد resume را رد می‌کند، و کلید warm-start ندارد. ادامه‌ی همان
-`last.pt` تنها حالت مجاز است.
+کد و داده روی باکس است (`/home/cs/jet_run/jet_mambavision_celeba32/` و
+`/home/cs/jet_run/datasets/celeba-32/`؛ md5 کد با این ماشین برابری می‌کند).
+
+## ۵٫۱ پایداری در برابر قطع و کرش
+
+**وضعیت فعلی:** ران از ۲۰۲۶-۱۲-۱۹ ۰۸:۳۲:۴۶ (زمان باکس) داخل
+`screen` به نام `celeba32` با hardlog روی `logs/celeba32.out` در حال اجراست.
+
+سه لایه، سه شکست متفاوت:
+
+| شکست | چه اتفاقی می‌افتد |
+|---|---|
+| قطع SSH / بستن ترمینال | `screen` یتیم می‌ماند و ران ادامه می‌دهد؛ با `screen -r celeba32` (یا `-d -r`) برمی‌گردید |
+| مرگ پروسه (OOM، استثنا، ری‌بوت باکس) | کرون هر ۵ دقیقه `scripts/watchdog_celeba32.sh` را می‌زند و همان فرمان را **detached** بازنشانی می‌کند |
+| کرش حین یک اپوک | `train.py:798` هر اپوک `last.pt` را اتمیک می‌نویسد و یک اپوک ≈ ۱۱۷ ثانیه است ⇒ بیشترین کار از‌دست‌رفته ~۲ دقیقه |
+
+واچ‌داگ با `--resume auto` ادامه می‌دهد، پس `epochs` را روی این ران عوض **نکنید**:
+`train.py` اگر `total_steps` چک‌پوینت با planِ config نخورد resume را رد می‌کند و
+کلید warm-start هم ندارد؛ ادامه‌ی همان `last.pt` تنها حالت مجاز است.
+
+گیت‌های واچ‌داگ (به ترتیب، هر کدام خروج زودهنگام است تا ران تمام‌شده هرگز
+باززنده نشود): `flock` → فایل توقف → `metrics.csv` به ۲۰۰ اپوک رسیده → رانِ زنده یا
+`screen` موجود → **تریمر دیگر روی کارت** (با هم‌خانه‌ی GPU نمی‌جنگد) → ترمز حلقه‌ی
+کرش. ترمز یعنی اگر سه تیک پشت‌سرهم هیچ اپوکی جلو نرود، واچ‌داگ با پیام
+`STAND DOWN` می‌ایستد تا یک آدم نگاه کند، نه اینکه کارت را روی یک کرش قطعی بسوزاند.
+
+هارنس گیت‌ها `scripts/test_watchdog_gates.sh` است (فایل‌محور، چون `pgrep -f` خطوط
+فرمان خودِ پوسته‌ی فراخوان را هم می‌گیرد؛ و مسیر relaunch با یک stub برای `screen`
+سنجیده می‌شود تا ران دوم روی GPU ساخته نشود): **۱۹/۱۹ PASS** روی باکس.
+
+```bash
+ssh jet5090 'tail -5 /home/cs/jet_run/logs/watchdog_celeba32.log'   # چه کاری کرده
+ssh jet5090 'touch /home/cs/jet_run/logs/celeba32.stop'             # واچ‌داگ را خاموش کن
+ssh jet5090 'rm    /home/cs/jet_run/logs/celeba32.stop'             # دوباره روشن کن
+```
+
+این arm در `jet_paper_arms_campaign/scripts/{campaign,watchdog}.sh` و در
+`logs/campaign.queue` **نیامده**، پس واچ‌داگ کمپین کاری با آن ندارد و سه arm
+تمام‌شده هم دست‌نخورده‌اند. تنها حلقه‌ای که عمداً آزمایش **نشده** بازنشانی واقعی پس از
+کشتن ران زنده است — چون `last.pt` را در پوشه‌ی همان ران آلوده می‌کرد؛ اگر می‌خواهید،
+با پذیرش از‌دست‌رفتن یک اپوک و ~۵ دقیقه GPU بیکار، امتحانش می‌کنیم.
+
 
 ## ۶. تفسیر و مرزها
 
