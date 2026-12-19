@@ -1,0 +1,16 @@
+[2026-12-19T08:12:04] run start config=/home/cs/jet_run/jet_mambavision_celeba32/configs/celeba32_mambavision_smoke.json device=cuda:0 amp=True params=51,498,880 train=4096 val=512 steps_per_epoch=4 total_steps=8 stop_step=8 micro_batch=512 grad_accum=2 effective_batch=1024
+[2026-12-19T08:12:04] logs: /home/cs/jet_run/outputs/jet_mambavision_celeba32_smoke/train.log | metrics: /home/cs/jet_run/outputs/jet_mambavision_celeba32_smoke/metrics.jsonl | results: /home/cs/jet_run/outputs/jet_mambavision_celeba32_smoke/results.json
+[2026-12-19T08:12:05] epoch=1/2 step=1/8 train_bpd=8.5671 lr=3.00e-04 step_time=1.09s img/s=939 gpu=8.89GiB elapsed=0h00m eta=0h00m
+[2026-12-19T08:12:06] epoch=1/2 step=2/8 train_bpd=8.5663 lr=2.85e-04 step_time=0.72s img/s=1424 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-19T08:12:07] epoch=1/2 step=3/8 train_bpd=8.5712 lr=2.44e-04 step_time=0.72s img/s=1430 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-19T08:12:07] epoch=1/2 step=4/8 train_bpd=8.5555 lr=1.83e-04 step_time=0.72s img/s=1422 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-19T08:12:15] epoch=1/2 done step=4/8 train_bpd=8.5650 val_bpd=8.5034 val_nll=8.5621 val_logdet=0.0587 latent_std=0.574 latent_energy=0.335 minitrain_bpd=8.5094 epoch_time=0h00m best_val_bpd=inf
+[2026-12-19T08:12:16] new best checkpoint epoch=1 val_bpd=8.5034 -> /home/cs/jet_run/checkpoints/jet_mambavision_celeba32_smoke/best.pt
+[2026-12-19T08:12:17] epoch=2/2 step=5/8 train_bpd=8.5356 lr=1.17e-04 step_time=0.78s img/s=1318 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-19T08:12:17] epoch=2/2 step=6/8 train_bpd=8.5133 lr=5.65e-05 step_time=0.81s img/s=1263 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-19T08:12:18] epoch=2/2 step=7/8 train_bpd=8.5086 lr=1.49e-05 step_time=0.73s img/s=1407 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-19T08:12:19] epoch=2/2 step=8/8 train_bpd=8.4987 lr=0.00e+00 step_time=0.73s img/s=1412 gpu=9.28GiB elapsed=0h00m eta=0h00m
+[2026-12-19T08:12:26] epoch=2/2 done step=8/8 train_bpd=8.5141 val_bpd=8.4464 val_nll=8.5469 val_logdet=0.1005 latent_std=0.558 latent_energy=0.314 minitrain_bpd=8.4510 epoch_time=0h00m best_val_bpd=8.5034
+[2026-12-19T08:12:27] new best checkpoint epoch=2 val_bpd=8.4464 -> /home/cs/jet_run/checkpoints/jet_mambavision_celeba32_smoke/best.pt
+[2026-12-19T08:12:28] run finished best_val_bpd=8.4464 best_epoch=2 global_step=8/8 wall=0h00m checkpoints=/home/cs/jet_run/checkpoints/jet_mambavision_celeba32_smoke
+[2026-12-19T08:12:28] files: log=/home/cs/jet_run/outputs/jet_mambavision_celeba32_smoke/train.log metrics=/home/cs/jet_run/outputs/jet_mambavision_celeba32_smoke/metrics.jsonl csv=/home/cs/jet_run/outputs/jet_mambavision_celeba32_smoke/metrics.csv results=/home/cs/jet_run/outputs/jet_mambavision_celeba32_smoke/results.json

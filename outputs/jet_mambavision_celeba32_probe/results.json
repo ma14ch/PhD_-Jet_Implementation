@@ -1,0 +1,21 @@
+{
+  "status": "stopped",
+  "updated_at": "2026-12-19T08:13:32",
+  "elapsed_seconds": 15.737114906311035,
+  "elapsed": "0h00m",
+  "best_val_bpd": null,
+  "best_epoch": null,
+  "global_step": 20,
+  "total_steps": 31600,
+  "epochs_completed": 0,
+  "last_epoch": null,
+  "config": "/home/cs/jet_run/jet_mambavision_celeba32/configs/celeba32_mambavision_200ep.json",
+  "output_dir": "/home/cs/jet_run/outputs/jet_mambavision_celeba32_probe",
+  "checkpoint_dir": "/home/cs/jet_run/checkpoints/jet_mambavision_celeba32_probe",
+  "files": {
+    "train_log": "/home/cs/jet_run/outputs/jet_mambavision_celeba32_probe/train.log",
+    "metrics_jsonl": "/home/cs/jet_run/outputs/jet_mambavision_celeba32_probe/metrics.jsonl",
+    "metrics_csv": "/home/cs/jet_run/outputs/jet_mambavision_celeba32_probe/metrics.csv",
+    "history_json": "/home/cs/jet_run/outputs/jet_mambavision_celeba32_probe/history.json"
+  }
+}
