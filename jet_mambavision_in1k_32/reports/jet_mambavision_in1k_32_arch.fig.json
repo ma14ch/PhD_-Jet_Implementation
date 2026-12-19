@@ -1,0 +1,557 @@
+{
+  "schema": 2,
+  "kind": "pipeline",
+  "title": "JET MambaVision — ImageNet-1k at 32×32",
+  "subtitle": "16 couplings · 256 tokens × 12 dims · 51,498,880 params",
+  "caption": "The 32×32 arm keeps the paper's token budget: patch_size 2 makes the same 16×16 (256-token) grid the 64×64 arm uses, shrinking only the token width (12 vs 48). Cost is tokens × couplings, so wall-time matches the 64×64 arm (~0.70 s/step, RTX 5090). The coupling cycle is [C,C,C,C,S] → 13 channel + 3 spatial layers. All coupling heads are zero-initialized, so the flow starts as the exact identity (logdet = 0, forward∘inverse error 0.0, verified on commit 1ae503b). Prior is an isotropic Gaussian — no learned prior term. Reference band: paper's 16-coupling ImageNet-32 row ≈ 3.99–4.03 BPD at 200 epochs.",
+  "lang": "en",
+  "repository": {
+    "url": "https://github.com/ma14ch/PhD_-Jet_Implementation",
+    "revision": "1ae503bbd4719b655c36c882afa631fa2ff05cd4",
+    "linkMode": "web"
+  },
+  "cards": [
+    {
+      "title": "Measured 2026-12-18",
+      "items": [
+        "Params: 51,498,880 total = 16 × 3,218,680 per coupling (instantiated on CPU)",
+        "Coupling cycle CCCC·S → 13 channel + 3 spatial layers",
+        "Identity at init: logdet 0, roundtrip max error 0.0",
+        "Throughput (smoke, RTX 5090, mb512×acc2, bf16): ~1,400 img/s, ≈915 s/epoch"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "img",
+      "kind": "data",
+      "label": "Images 32×32",
+      "note": "Pre-downsampled ImageNet-1k, no augmentation. 1,281,167 train / 50,000 val",
+      "metrics": {
+        "dataset": "datasets/imagenet-1k-32 (memmap)"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/configs/imagenet1k_32_mambavision.json",
+          "lines": [
+            55,
+            71
+          ],
+          "symbol": "data"
+        }
+      ]
+    },
+    {
+      "id": "deq",
+      "kind": "operator",
+      "label": "Dequantize",
+      "note": "x = I/127.5 − 1 + U(0, 1/127.5); the +log(127.5) per-element term keeps BPD paper-canonical",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/data.py",
+          "lines": [
+            294,
+            307
+          ],
+          "symbol": "dequantize"
+        }
+      ]
+    },
+    {
+      "id": "patch",
+      "kind": "module",
+      "label": "Patchify p=2",
+      "note": "2×2×3 = 12 dims per token → 256 tokens on a 16×16 grid",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/jet.py",
+          "lines": [
+            238,
+            253
+          ],
+          "symbol": "patchify"
+        }
+      ]
+    },
+    {
+      "id": "flow16",
+      "kind": "module",
+      "label": "16 couplings",
+      "state": "trainable",
+      "focal": true,
+      "note": "Type cycle [C,C,C,C,S] → 13 channel + 3 spatial; per-coupling params 3,218,680. Boxed detail below is one coupling",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/jet.py",
+          "lines": [
+            197,
+            228
+          ],
+          "symbol": "blocks"
+        },
+        {
+          "path": "jet_mambavision_in1k_32/jet.py",
+          "lines": [
+            274,
+            300
+          ],
+          "symbol": "forward"
+        }
+      ]
+    },
+    {
+      "id": "z",
+      "kind": "artifact",
+      "label": "Latent z",
+      "note": "256 × 12 tensor; prior is isotropic Gaussian (no learned prior term)"
+    },
+    {
+      "id": "nll",
+      "kind": "operator",
+      "label": "BPD loss",
+      "note": "(NLL(z) − logdet) / (dims · log 2), sums taken before division; eval every 10 epochs on all 50,000 val + train[:4096] minitrain",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/data.py",
+          "lines": [
+            309,
+            326
+          ],
+          "symbol": "likelihood_terms"
+        }
+      ]
+    },
+    {
+      "id": "sample",
+      "kind": "module",
+      "label": "Inverse pass",
+      "note": "z → image for the qualitative sample grid (sample.py)",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/jet.py",
+          "lines": [
+            302,
+            329
+          ],
+          "symbol": "inverse"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "kind": "operator",
+      "label": "Permute & split",
+      "note": "Channel: seeded randperm of the 12 dims → 6+6. Spatial: checkerboard/vstripes/hstripes (±inv) permutation → 128+128 tokens, interleaved to 256×6",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/jet.py",
+          "lines": [
+            37,
+            61
+          ],
+          "symbol": "get_channel_coupling"
+        },
+        {
+          "path": "jet_mambavision_in1k_32/jet.py",
+          "lines": [
+            63,
+            120
+          ],
+          "symbol": "get_spatial_coupling"
+        },
+        {
+          "path": "jet_mambavision_in1k_32/jet.py",
+          "lines": [
+            358,
+            390
+          ],
+          "symbol": "_split_channels"
+        }
+      ]
+    },
+    {
+      "id": "cond",
+      "kind": "data",
+      "label": "x₁ 256×6",
+      "note": "the untouched half conditions the transform"
+    },
+    {
+      "id": "affine",
+      "kind": "operator",
+      "label": "x₂ ← (x₂+b)·s",
+      "note": "s = 2·σ(raw_scale), b = bias (head output chunked into two 6-dim halves); logdet += log σ(raw)+log 2 per element. Zero-init head ⇒ identity at init",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/jet.py",
+          "lines": [
+            404,
+            441
+          ],
+          "symbol": "_setup"
+        }
+      ]
+    },
+    {
+      "id": "merge",
+      "kind": "operator",
+      "label": "Merge",
+      "note": "inverse permutation reassembles the token",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/jet.py",
+          "lines": [
+            368,
+            402
+          ],
+          "symbol": "_merge_channels"
+        }
+      ]
+    },
+    {
+      "id": "stem",
+      "kind": "module",
+      "label": "Stem",
+      "note": "two stride-1 convs 6→32→26 + BN + ReLU (reference stem, stride dropped: patchify already did the /4)",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            119,
+            135
+          ],
+          "symbol": "PatchEmbed"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "module",
+      "label": "S1 · Conv×1",
+      "note": "26-dim @ 16², residual pre-act ConvBlocks; downsample to S2 is a bare strided conv 3×3 (no norm/act)",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            137,
+            173
+          ],
+          "symbol": "Downsample"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "module",
+      "label": "S2 · Conv×3",
+      "note": "52-dim @ 8²; depths [1,3,4,4], widths dim·2ⁱ from dim=26",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            413,
+            470
+          ],
+          "symbol": "__init__"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "module",
+      "label": "S3 · Hybrid×4",
+      "note": "104-dim @ 4²: 2× MambaVisionMixer (d_state 8, d_conv 3, expand 1, pure-loop scan) + 2× Attention (8 heads, qkv_bias, no QK-norm). Window 14 clamped to 4 ⇒ one global window",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            327,
+            352
+          ],
+          "symbol": "Block"
+        },
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            195,
+            281
+          ],
+          "symbol": "MambaVisionMixer"
+        },
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            382,
+            403
+          ],
+          "symbol": "run_blocks"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "module",
+      "label": "S4 · Hybrid×4",
+      "note": "208-dim @ 2²: 2× mixer + 2× attention (16 heads); window 7 clamped to 2; BatchNorm after the trunk",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            298,
+            325
+          ],
+          "symbol": "Attention"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "kind": "module",
+      "label": "Up3 + skip S3",
+      "note": "nearest-upsample, concat, conv3×3+BN+GELU: 312→104",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            475,
+            521
+          ],
+          "symbol": "_up_block"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "kind": "module",
+      "label": "Up2 + skip S2",
+      "note": "nearest-up + concat: 156→52 @ 8²"
+    },
+    {
+      "id": "u1",
+      "kind": "module",
+      "label": "Up1 + skip S1",
+      "note": "nearest-up + concat: 78→26 @ 16²"
+    },
+    {
+      "id": "head",
+      "kind": "module",
+      "label": "Zero-init head",
+      "note": "LayerNorm2d + 1×1 conv 26→12, chunk → (bias, raw_scale); zeroed AFTER _init_weights so the coupling starts as identity",
+      "sources": [
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            478,
+            482
+          ],
+          "symbol": "final_proj"
+        },
+        {
+          "path": "jet_mambavision_in1k_32/mambavision.py",
+          "lines": [
+            523,
+            539
+          ],
+          "symbol": "forward"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "coupling",
+      "label": "One coupling (×16)",
+      "members": [
+        "split",
+        "cond",
+        "affine",
+        "merge",
+        "dnnbox"
+      ]
+    },
+    {
+      "id": "dnnbox",
+      "label": "MambaVisionDNN conditioner",
+      "members": [
+        "stem",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "u3",
+        "u2",
+        "u1",
+        "head"
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "img",
+      "deq"
+    ],
+    [
+      "deq",
+      "patch",
+      "uint8→ℝ"
+    ],
+    [
+      "patch",
+      "flow16",
+      "256×12"
+    ],
+    [
+      "flow16",
+      "z"
+    ],
+    [
+      "z",
+      "nll",
+      "logdet Σ"
+    ],
+    [
+      "z",
+      "sample",
+      "z∼N(0,I)"
+    ],
+    {
+      "from": "flow16",
+      "to": "coupling",
+      "kind": "contains",
+      "label": "expand ×16"
+    },
+    [
+      "split",
+      "cond"
+    ],
+    [
+      "cond",
+      "dnnbox",
+      "x₁"
+    ],
+    {
+      "from": "split",
+      "to": "affine",
+      "kind": "skip",
+      "label": "x₂"
+    },
+    [
+      "affine",
+      "merge"
+    ],
+    {
+      "from": "merge",
+      "to": "z",
+      "kind": "async"
+    },
+    [
+      "stem",
+      "s1"
+    ],
+    [
+      "s1",
+      "s2",
+      "ds"
+    ],
+    [
+      "s2",
+      "s3",
+      "ds"
+    ],
+    [
+      "s3",
+      "s4",
+      "ds"
+    ],
+    [
+      "s4",
+      "u3"
+    ],
+    {
+      "from": "s3",
+      "to": "u3",
+      "kind": "skip"
+    },
+    {
+      "from": "s2",
+      "to": "u2",
+      "kind": "skip"
+    },
+    {
+      "from": "s1",
+      "to": "u1",
+      "kind": "skip"
+    },
+    [
+      "u3",
+      "u2"
+    ],
+    [
+      "u2",
+      "u1"
+    ],
+    [
+      "u1",
+      "head"
+    ],
+    {
+      "from": "head",
+      "to": "affine",
+      "kind": "feedback",
+      "label": "(b, s)"
+    }
+  ],
+  "mainPath": [
+    "img",
+    "deq",
+    "patch",
+    "flow16",
+    "z",
+    "nll"
+  ],
+  "layout": {
+    "wrap": 2
+  },
+  "views": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "focus": [
+        "img",
+        "deq",
+        "patch",
+        "flow16",
+        "z",
+        "nll",
+        "sample"
+      ]
+    },
+    {
+      "id": "coupling",
+      "label": "One coupling",
+      "focus": [
+        "flow16",
+        "coupling",
+        "split",
+        "cond",
+        "affine",
+        "merge"
+      ]
+    },
+    {
+      "id": "conditioner",
+      "label": "Conditioner",
+      "focus": [
+        "dnnbox",
+        "stem",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "u3",
+        "u2",
+        "u1",
+        "head"
+      ]
+    }
+  ]
+}

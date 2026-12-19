@@ -1,0 +1,348 @@
+{
+ "schema": 1,
+ "tool": "figure-studio",
+ "version": "0.1.0",
+ "name": "jet_mambavision_in1k_32_arch",
+ "status": "pass",
+ "medium": "web.interactive",
+ "style": "product-light",
+ "gates": {
+  "struct": "pass",
+  "geom": "warn",
+  "type": "pass",
+  "color": "pass",
+  "medium": "warn",
+  "style": "pass"
+ },
+ "figure": {
+  "width": 5813.65,
+  "height": 930.82,
+  "unit": "px",
+  "widthMm": 1538.2,
+  "heightMm": 246.3,
+  "labelSize": 15,
+  "smallestText": 11.67,
+  "density": "normal",
+  "pattern": "pipeline",
+  "flow": "right",
+  "bands": 2,
+  "nodes": 20,
+  "edges": 24,
+  "groups": 2,
+  "notes": 0,
+  "labelUnits": 115,
+  "longestLabel": 8
+ },
+ "layout": {
+  "chosen": "right/w2/z",
+  "reason": "kept the layout chosen last time",
+  "candidates": [
+   {
+    "variant": "right/w2/z",
+    "labelSize": 15,
+    "density": "normal",
+    "fits": true,
+    "width": 5813.7,
+    "height": 930.8,
+    "score": 304.54,
+    "crossings": 0,
+    "bends": 29,
+    "parts": {
+     "bends": 31.9,
+     "length": 148.22,
+     "wrap": 4,
+     "aspect": 14.61,
+     "legibility": 99.82,
+     "detour": 6
+    },
+    "kept": true
+   }
+  ],
+  "auto": {
+   "tried": [
+    "folded into 2 rows (Z)",
+    "kept the layout chosen last time (run with --relayout to try the others)"
+   ],
+   "stillOff": [
+    {
+     "code": "geom/label-route-clearance",
+     "count": 5
+    },
+    {
+     "code": "geom/near-miss",
+     "count": 1
+    },
+    {
+     "code": "screen/first-screen-legibility",
+     "count": 1,
+     "detail": "labels open at 3.9 px, need 11"
+    },
+    {
+     "code": "screen/first-screen-measured",
+     "count": 1,
+     "detail": "measured at 1600×1000: labels 11 px, 36% of the figure in view"
+    }
+   ],
+   "summary": "Tried automatically: folded into 2 rows (Z); kept the layout chosen last time (run with --relayout to try the others). Still off after the best of them: geom/label-route-clearance ×5, geom/near-miss, screen/first-screen-legibility (labels open at 3.9 px, need 11), screen/first-screen-measured (measured at 1600×1000: labels 11 px, 36% of the figure in view). Try a layout intent (layout.wrap, near, side, axis.breaks, views) before cutting content."
+  }
+ },
+ "fonts": {
+  "used": [
+   "Arial"
+  ],
+  "outlinedGlyphs": 0,
+  "liveFallbackRuns": 0
+ },
+ "pen": {
+  "tool": "clean",
+  "maxDisplacement": 0,
+  "limit": 0
+ },
+ "mediumNote": {
+  "status": "house",
+  "caveat": null
+ },
+ "checks": {
+  "automated": [
+   "struct",
+   "geom",
+   "type",
+   "color",
+   "medium",
+   "style"
+  ],
+  "visual": "not-reviewed"
+ },
+ "diagnostics": [
+  {
+   "code": "geom/label-route-clearance",
+   "gate": "geom",
+   "severity": "warn",
+   "subject": "edge:z--nll-4",
+   "message": "The label of edge z--nll-4 is closer than 4 px to edge z--sample-5.",
+   "evidence": {
+    "edge": "z--nll-4",
+    "foreignEdge": "z--sample-5",
+    "required": 4
+   },
+   "fixes": [
+    {
+     "op": "shorten",
+     "target": "z--nll-4.label",
+     "maxUnits": 4
+    }
+   ]
+  },
+  {
+   "code": "geom/label-route-clearance",
+   "gate": "geom",
+   "severity": "warn",
+   "subject": "edge:flow16--coupling-6",
+   "message": "The label of edge flow16--coupling-6 is closer than 4 px to edge flow16--z-3.",
+   "evidence": {
+    "edge": "flow16--coupling-6",
+    "foreignEdge": "flow16--z-3",
+    "required": 4
+   },
+   "fixes": [
+    {
+     "op": "shorten",
+     "target": "flow16--coupling-6.label",
+     "maxUnits": 4
+    }
+   ]
+  },
+  {
+   "code": "geom/label-route-clearance",
+   "gate": "geom",
+   "severity": "warn",
+   "subject": "edge:s1--s2-13",
+   "message": "The label of edge s1--s2-13 is closer than 4 px to edge s1--u1-19.",
+   "evidence": {
+    "edge": "s1--s2-13",
+    "foreignEdge": "s1--u1-19",
+    "required": 4
+   },
+   "fixes": [
+    {
+     "op": "shorten",
+     "target": "s1--s2-13.label",
+     "maxUnits": 4
+    }
+   ]
+  },
+  {
+   "code": "geom/label-route-clearance",
+   "gate": "geom",
+   "severity": "warn",
+   "subject": "edge:s2--s3-14",
+   "message": "The label of edge s2--s3-14 is closer than 4 px to edge s2--u2-18.",
+   "evidence": {
+    "edge": "s2--s3-14",
+    "foreignEdge": "s2--u2-18",
+    "required": 4
+   },
+   "fixes": [
+    {
+     "op": "shorten",
+     "target": "s2--s3-14.label",
+     "maxUnits": 4
+    }
+   ]
+  },
+  {
+   "code": "geom/label-route-clearance",
+   "gate": "geom",
+   "severity": "warn",
+   "subject": "edge:s3--s4-15",
+   "message": "The label of edge s3--s4-15 is closer than 4 px to edge s3--u3-17.",
+   "evidence": {
+    "edge": "s3--s4-15",
+    "foreignEdge": "s3--u3-17",
+    "required": 4
+   },
+   "fixes": [
+    {
+     "op": "shorten",
+     "target": "s3--s4-15.label",
+     "maxUnits": 4
+    }
+   ]
+  },
+  {
+   "code": "geom/near-miss",
+   "gate": "geom",
+   "severity": "warn",
+   "subject": "fig.nodes",
+   "message": "3 pairs of boxes almost line up.",
+   "evidence": {
+    "pairs": [
+     {
+      "pair": [
+       "s1",
+       "head"
+      ],
+      "axis": "y",
+      "off": 1
+     },
+     {
+      "pair": [
+       "u1",
+       "head"
+      ],
+      "axis": "y",
+      "off": 1
+     },
+     {
+      "pair": [
+       "split",
+       "nll"
+      ],
+      "axis": "y",
+      "off": 0.62
+     }
+    ]
+   },
+   "fixes": [
+    {
+     "op": "shorten",
+     "hint": "make the labels of aligned boxes similar in length"
+    }
+   ]
+  },
+  {
+   "code": "screen/first-screen-legibility",
+   "gate": "medium",
+   "severity": "warn",
+   "subject": "fig",
+   "message": "Opened whole in a 1500 × 800 window, labels read at 3.9 px (under 11). The viewer opens it fitted to the width (3.9 px) at the start of the main line instead.",
+   "evidence": {
+    "width": 5813.65,
+    "height": 930.82,
+    "fit": 0.258,
+    "effectiveLabel": 3.9,
+    "min": 11
+   },
+   "fixes": [
+    {
+     "op": "layout-intent",
+     "hint": "wrap a long chain (\"layout\": { \"wrap\": 2 })"
+    },
+    {
+     "op": "add-views",
+     "hint": "an overview plus one view per area"
+    },
+    {
+     "op": "split-figure"
+    }
+   ]
+  },
+  {
+   "code": "screen/first-screen-measured",
+   "gate": "medium",
+   "severity": "warn",
+   "subject": "fig",
+   "message": "Opened in a 1600 × 1000 browser window, the viewer opens at a readable size but shows 36% of the figure; the rest needs panning.",
+   "evidence": {
+    "window": [
+     1600,
+     1000
+    ],
+    "labelPx": 11,
+    "smallestPx": 8.96,
+    "coverage": 0.73,
+    "visible": 0.36,
+    "figure": [
+     4263,
+     683
+    ],
+    "texts": 58
+   },
+   "fixes": [
+    {
+     "op": "layout-intent",
+     "hint": "wrap a long chain (\"layout\": { \"wrap\": 2 }), \"near\"/\"side\" for far boxes"
+    },
+    {
+     "op": "add-views",
+     "hint": "an overview plus one view per area"
+    },
+    {
+     "op": "split-figure"
+    }
+   ]
+  }
+ ],
+ "outputs": {
+  "html": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/jet_mambavision_in1k_32/reports/out/jet_mambavision_in1k_32_arch.html",
+  "scene": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/jet_mambavision_in1k_32/reports/out/jet_mambavision_in1k_32_arch.scene.json"
+ },
+ "firstScreen": {
+  "window": [
+   1600,
+   1000
+  ],
+  "labelPx": 11,
+  "smallestPx": 8.96,
+  "coverage": 0.73,
+  "visible": 0.36,
+  "figure": [
+   4263,
+   683
+  ],
+  "texts": 58
+ },
+ "exports": [
+  {
+   "format": "html",
+   "bytes": 921859,
+   "engine": true
+  }
+ ],
+ "repository": {
+  "verified": true,
+  "revision": "1ae503bb",
+  "sources": 22,
+  "diagnostics": []
+ }
+}
