@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Replacing JET's ViT Conditioner with Mamba: A Complete Experimental Record</title>
+<style>
+  @page { size: A4; margin: 15mm 13mm 16mm 13mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: #fff; color: #000;
+    font-family: "Nimbus Roman", "Liberation Serif", "DejaVu Serif", serif;
+    font-size: 9.6pt; line-height: 1.27; text-align: justify;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .titleblock { text-align: center; margin: 0 0 9px 0; }
+  .title { font-size: 18.5pt; line-height: 1.16; font-weight: 400; margin: 0 0 9px 0; }
+  .authors { font-size: 10.4pt; margin: 2px 0 2px 0; }
+  .affil { font-size: 9.1pt; font-style: italic; margin: 0 0 2px 0; }
+  .date { font-size: 8.8pt; margin: 0 0 7px 0; }
+  .abstract { font-size: 9pt; margin: 6px 0 4px 0; text-align: justify; }
+  .abstract b { font-weight: 700; }
+  .keywords { font-size: 9pt; margin: 0 0 9px 0; }
+  .keywords i { font-style: italic; }
+  .columns { column-count: 2; column-gap: 6.5mm; }
+  h2 {
+    font-size: 9.5pt; font-weight: 400; font-variant: small-caps;
+    letter-spacing: .2px; margin: 9px 0 3px 0; page-break-after: avoid;
+  }
+  h3 { font-size: 9.3pt; font-style: italic; font-weight: 400; margin: 6px 0 2px 0; page-break-after: avoid; }
+  p { margin: 0 0 4px 0; }
+  .eq { text-align: center; font-size: 9.3pt; margin: 4px 0 5px 0; page-break-inside: avoid; }
+  .m { white-space: nowrap; font-style: italic; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.8pt; }
+  .tablecap { font-size: 8pt; font-variant: small-caps; text-align: center; margin: 5px 0 3px 0; page-break-after: avoid; break-after: avoid; }
+  .tabblock { page-break-inside: avoid; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.5pt; line-height: 1.24; page-break-inside: avoid; margin-bottom: 4px; }
+  th { border-top: 1.1px solid #000; border-bottom: .5px solid #000; padding: 2px 2px; font-weight: 400; text-align: center; }
+  td { border: none; padding: 1.7px 2px; text-align: center; vertical-align: middle; }
+  tr:last-child td { border-bottom: 1.1px solid #000; }
+  td.l, th.l { text-align: left; }
+  td.r, th.r { text-align: right; }
+  .wide { column-span: all; -webkit-column-span: all; }
+  figure { margin: 4px 0 6px 0; page-break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 7.8pt; text-align: justify; margin-top: 3px; line-height: 1.26; }
+  .tnote { font-size: 7.3pt; text-align: left; margin: 5px 0 6px 0; line-height: 1.22; }
+  .note { border-left: 2px solid #000; padding: 4px 6px; margin: 5px 0; font-size: 8.4pt; page-break-inside: avoid; }
+  ul, ol { margin: 2px 0 5px 13px; padding: 0; }
+  li { margin: 0 0 2px 0; }
+  .refs { font-size: 7.6pt; line-height: 1.2; }
+  .refs p { margin: 0 0 3px 0; padding-left: 12px; text-indent: -12px; text-align: left; }
+  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7pt; line-height: 1.28; background: #f5f5f5; border: 1px solid #ccc; padding: 4px 5px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; page-break-inside: avoid; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <div class="title">What It Costs to Replace JET's Transformer Conditioner<br>with a Mamba Backbone: Five Conditioners, Sixteen Runs,<br>One Decomposition</div>
+  <div class="authors">Mohammad Abbasi</div>
+  <div class="affil">Faculty of Mathematical Sciences, Tarbiat Modares University, Tehran, Iran</div>
+  <div class="date">Technical Report · December 2026 · all numbers recomputable from the repository's <code>outputs/*/metrics.csv</code></div>
+</div>
+
+<div class="abstract"><b>Abstract—</b><span>Jet (JET) is a patch-based normalizing flow whose source of expressiveness is the network inside each invertible coupling. The published model uses a vision transformer there. This report replaces that network with a Mamba state-space model and with MambaVision — a hierarchical hybrid of state-space blocks and attention — and records every run performed to settle the question, including the arms that failed. Because the likelihood of a flow factorises exactly into a Gaussian term on the latent and a log-determinant term, every comparison decomposes into “how well the latent is modelled” and “how much volume the transform moves”, and the second term is where the answer lies. In a fully matched 200-epoch run on Tiny-ImageNet at equal parameter count (51.90 M versus 51.60 M), matched schedule, batch and seed, the transformer reaches 3.2049 bits/dim and the faithful MambaVision port 3.9929. The 0.788 bit gap is flat from epoch 100 to 200 (0.793 &plusmn; 0.011), the port's latent is in fact 0.065 bits <i>easier</i> to model, and its log-determinant is 0.853 bits smaller; the gap correlates with the log-determinant difference at &minus;0.985 and with the latent difference at &minus;0.20. We then prove a ceiling that makes this interpretable: because each affine coupling multiplies by &sigma;(s)&middot;m with m = 2 and &sigma; &lt; 1, no coupling can contribute more than one bit per transformed element, so an L-layer JET can move at most L/2 bits/dim of volume. The transformer reaches 72.6&thinsp;% of that ceiling at 200 epochs and the port 62.0&thinsp;%, which locates the deficit in the volume map rather than in optimisation. A pure-PyTorch selective scan costs 21.4 s per optimiser step at 1.27 M parameters, so the 29.4 M bidirectional Mamba arm is reported as measured-and-abandoned (four epochs) rather than as a result, and we explain why that arm is not comparable to any entry in the tables. The same port is then run unchanged on five further datasets (CIFAR-10, ImageNet-1k at 32&sup2; and 64&sup2;, CelebA at 32&sup2; and 3-bit 64&sup2;), which confirms that JET cost is set by token count, not pixel count, and that the architecture reproduced here sits 0.49 bits from the published ImageNet-64 number after a quarter of its training budget. We close with an explicit comparison against Jet and Flow++ that separates what this record can and cannot claim.</span></div>
+
+<div class="keywords"><i>Index Terms—</i>normalizing flows, Jet, Mamba, MambaVision, state-space models, bits per dimension, log-determinant, Tiny-ImageNet, dequantization</div>
+
+<div class="columns">
+
+<h2>I. Introduction</h2>
+<p>Jet is a normalizing flow: a stack of invertible couplings that maps an image to a Gaussian latent, trained by exact maximum likelihood [11]. Its design choice is unusual but simple — every coupling conditions on a small transformer applied to all patch-tokens at once, with no autoregressive ordering and no conditioning on labels. The published model is therefore a transformer in disguise, and the natural question for anyone interested in efficient sequence models is whether the transformer inside the coupling can be replaced by a state-space model without losing likelihood.</p>
+<p>This report answers that question with measurements rather than arguments, and it does so at the level of detail that makes the measurements reusable. It records sixteen runs over five conditioners and five datasets, the configurations that produced them, the two failed arms and why they failed, and the arithmetic that turns a bits-per-dimension number into a statement about a specific part of the model. Three things distinguish it from a single comparison paper.</p>
+<p>First, every comparison is reported in the regime that actually holds. Jet's training schedule interacts strongly with model capacity: at epoch 28 of a 200-epoch cosine the same transformer reads 3.9955, while a 28-epoch cosine that has annealed to zero reads 4.7883 for a comparable port. Mixing those two numbers produces a gap of 0.79 by accident; matching them produces 0.97 at the same epoch and 0.788 at convergence. Section VII reports both, labelled.</p>
+<p>Second, the report proves and uses a structural bound. An affine coupling in this family multiplies one half of its input by &sigma;(s)&middot;m, with &sigma; the logistic function and m = 2 fixed. The logistic is below one, so the multiplier is below two, so each transformed element contributes at most one bit to the log-determinant. Since each layer transforms half the elements and there are L layers, the flow cannot move more than L/2 bits per dimension of volume, regardless of how the conditioner is built. Measured against that ceiling, the 200-epoch runs sit at 72.6&thinsp;% and 62.0&thinsp;%, and the shape of the difference is informative: both models are still climbing, and the port climbs slower.</p>
+<p>Third, the report is honest about the arm that did not finish. A Mamba coupling written in pure PyTorch, with the recurrence solved as a banded triangular system, runs at 47 images per second on the available GPU — 21.4 seconds per optimiser step — so the 29.4 M bidirectional arm never left step zero and the 1.27 M arm stopped after four epochs at the request of the operator. That is a result about the cost of a reference implementation, not about state-space models, and it is reported as such.</p>
+
+<h2>II. The Flow</h2>
+<h3>A. Patchify and split</h3>
+<p>A 64&times;64 RGB image is cut into a 16&times;16 grid of 4&times;4 patches; each patch becomes a token of 48 dimensions, so the flow sees a matrix <span class="m">X</span> &isin; R<sup>256&times;48</sup> and the number of data dimensions is D = 256&middot;48 = 12,288. A coupling layer splits the token matrix along channels into two halves of 24 dimensions, or along space into two complementary sets of tokens. Channel splits are random but frozen per layer; spatial splits use checkerboard, vertical-stripe or horizontal-stripe partitions, with an inverted variant that swaps the two halves. The four channel couplings and one spatial coupling per five layers are repeated to fill the stack, giving 13 channel and 3 spatial couplings at L = 16 (Section IX returns to this ratio, because it is not the 4:1 the paper's ablation assumes).</p>
+
+<h3>B. Affine coupling and the exact log-determinant</h3>
+<p>With <span class="m">x</span><sub>1</sub> the untouched half and <span class="m">x</span><sub>2</sub> the transformed half, one layer computes</p>
+<div class="eq"><span class="m">y</span><sub>1</sub> = <span class="m">x</span><sub>1</sub>,&nbsp;&nbsp;&nbsp;<span class="m">y</span><sub>2</sub> = (<span class="m">x</span><sub>2</sub> + <span class="m">b</span>(<span class="m">x</span><sub>1</sub>)) &odot; &sigma;(<span class="m">s</span>(<span class="m">x</span><sub>1</sub>)) &middot; m</div>
+<p>where <span class="m">b</span> and <span class="m">s</span> are produced by the conditioner and m = 2 is a fixed multiplier. The Jacobian is block triangular, its determinant is the product of the per-element multipliers, and the layer contributes</p>
+<div class="eq">log|det <span class="m">J</span><sub>&#8467;</sub>| = &sum;<sub>i</sub> [ log &sigma;(<span class="m">s</span><sub>&#8467;i</sub>) + log m ]</div>
+<p>to the total, summed over the elements the layer transforms. The inverse needs no inverse of the conditioner,</p>
+<div class="eq"><span class="m">x</span><sub>2</sub> = <span class="m">y</span><sub>2</sub> / (&sigma;(<span class="m">s</span>(<span class="m">x</span><sub>1</sub>)) &middot; m) &minus; <span class="m">b</span>(<span class="m">x</span><sub>1</sub>),</div>
+<p>which is why sampling costs the same as a forward pass. This is the structure the whole report leans on: a flow's likelihood is a sum of a latent term and a volume term, and the volume term is bounded by construction.</p>
+
+<h3>C. Bits per dimension, and dequantization</h3>
+<p>Trained on images with integer pixels, the model is a density over a continuous relaxation: uniform noise is added inside each pixel bin, <span class="m">x</span> = (<span class="m">I</span> + <span class="m">u</span>)/127.5 &minus; 1 with <span class="m">u</span> &sim; U[0,1), and the bin width contributes ln(127.5) per dimension [5]. The objective, normalised by D and reported in base-2 logarithms, is</p>
+<div class="eq">BPD = <sup>1</sup>&frasl;<sub>D ln 2</sub> [ &sum;<sub>i</sub> &frac12;(<span class="m">z</span><sub>i</sub><sup>2</sup> + ln 2&pi;) + D ln 127.5 &minus; log|det <span class="m">J</span>| ]</div>
+<p>so that BPD = NLL(<span class="m">z</span>) &minus; log<sub>2</sub>|det <span class="m">J</span>|/D exactly, with both terms logged separately by every trainer in this repository. A model that has learned nothing is the identity, and scores about 8.55 bits/dim on 8-bit data; this is used as a numerical gate at start-up (<code>train.py</code> refuses to run if the untrained model scores below 8.0), which is how the dequantization convention in Section IX-C was caught.</p>
+
+<h3>D. Identity initialisation</h3>
+<p>The final projection of every conditioner is zero-initialised, so <span class="m">b</span> = 0 and <span class="m">s</span> = 0, hence &sigma;(0)&middot;m = 1 and the layer is the identity with zero log-determinant. The whole stack therefore starts as an exact identity map and the initial BPD is the Gaussian-plus-bin-width value above. This removes the need for ActNorm and makes step zero expensive in likelihood, not unstable.</p>
+
+<h3>E. The volume ceiling</h3>
+<p>Because &sigma;(<span class="m">s</span>) &isin; (0,1) and m = 2, each transformed element satisfies log &sigma;(s) + log m &le; log 2, i.e. at most one bit. In a stack of L layers every data dimension is transformed in exactly L/2 of them (each layer touches half the elements), so</p>
+<div class="eq">log<sub>2</sub>|det <span class="m">J</span>| / D &le; L / 2&nbsp;&nbsp;&nbsp;(bits per dimension)</div>
+<p>independent of the conditioner, the width, the depth inside the coupling, or the data. For the 16-layer models of this report the ceiling is 8.0 bits/dim; for the 8-layer Mamba arm it is 4.0; for the 32-layer paper-size configuration it is 16.0. Equivalently, the effective geometric-mean multiplier of a run with measured log-determinant &ell; is <span class="m">s</span><sub>eff</sub> = 2<sup>&ell;/(L/2) &minus; 1</sup>, since &sigma;(s)m = 2&sigma;(s). The transformer at 200 epochs has &ell; = 5.811, so <span class="m">s</span><sub>eff</sub> = 0.827; the MambaVision port has &ell; = 4.959, so <span class="m">s</span><sub>eff</sub> = 0.768. Both are contracting on average; the port contracts more.</p>
+<p>Two cautions. The bound is necessary, not a target: a model can reach the same BPD through many (&ell;, NLL) combinations, and pushing &ell; to the ceiling is only useful if the latent stays Gaussian. Section VII-D shows the other extreme: a 1.27 M Mamba coupling that reaches 89.7&thinsp;% of its own, much lower, ceiling after four epochs while its latent NLL (8.735) is still <i>worse</i> than the identity initialisation's (8.55). Volume is cheap to take and worth nothing on its own. The bound is nevertheless the right yardstick for “is this architecture moving volume as fast as it could”, which is precisely the question a conditioner swap asks.</p>
+
+<h2>III. Conditioner 1: the Vision Transformer</h2>
+<p>The baseline conditioner is a transformer encoder of 4 blocks, width 256, 4 heads, applied to all 256 tokens of the untouched half, with a learned positional embedding, LayerNorm and GELU. It projects 24 dimensions up to 256 at the entrance and back down to 48 at the exit (24 for the bias, 24 for the raw scale). Attention is global over 256 tokens in every layer, so the conditioner is quadratic in the token count; at 256 tokens that is 65,536 pair interactions per head, which is cheap on a modern GPU and was never the bottleneck of this project.</p>
+<p>Each of the 16 couplings owns its own transformer — no weights are shared — for 3,243,824 parameters per coupling and 51,901,184 in total, which is the rung this project keeps fixed. Attention is the only mixing mechanism, and it is permutation-equivariant except for the positional embedding, which is the design the paper chose for patch-token flows.</p>
+
+<h2>IV. Conditioner 2: Mamba</h2>
+<h3>A. The state-space recurrence</h3>
+<p>A continuous linear time-invariant system <span class="m">h</span>&prime;(t) = <span class="m">A h</span>(t) + <span class="m">B x</span>(t), <span class="m">y</span>(t) = <span class="m">C h</span>(t) + <span class="m">D x</span>(t) is discretised with a step &Delta; by zero-order hold, giving</p>
+<div class="eq"><span class="m">a</span><sub>t</sub> = exp(&Delta;<sub>t</sub> <span class="m">A</span>),&nbsp;&nbsp; <span class="m">b</span><sub>t</sub> = &Delta;<sub>t</sub> <span class="m">B</span><sub>t</sub> <span class="m">x</span><sub>t</sub>,&nbsp;&nbsp; <span class="m">h</span><sub>t</sub> = <span class="m">a</span><sub>t</sub> &odot; <span class="m">h</span><sub>t&minus;1</sub> + <span class="m">b</span><sub>t</sub>,&nbsp;&nbsp; <span class="m">y</span><sub>t</sub> = &lang;<span class="m">C</span><sub>t</sub>, <span class="m">h</span><sub>t</sub>&rang; + <span class="m">D x</span><sub>t</sub>.</div>
+<p>Mamba's contribution is to make &Delta;, <span class="m">B</span> and <span class="m">C</span> functions of the input at each step — selectivity — so the model can decide, per token, how much history to keep [9]. With <span class="m">A</span> = &minus;exp(<span class="m">A</span><sub>log</sub>) diagonal and negative, and &Delta; = softplus(&middot;) positive, every <span class="m">a</span><sub>t</sub> lies in (0,1], which is what makes the recurrence stable enough to unroll in a flow, where gradients must survive 16 coupling layers.</p>
+
+<h3>B. The scan we can afford</h3>
+<p>The official CUDA kernels were not available in the environment used for these runs (no compiler toolchain for the fused scan, and the Python package does not install against the installed PyTorch build), so the recurrence is solved exactly in PyTorch. Within a chunk of c = 8 tokens, the recursion <span class="m">h</span><sub>t</sub> &minus; <span class="m">a</span><sub>t</sub><span class="m">h</span><sub>t&minus;1</sub> = <span class="m">b</span><sub>t</sub> is a lower-triangular linear system whose <span class="m">t</span>,<span class="m">s</span> entry is the product &prod;<sub>u=s+1..t</sub> <span class="m">a</span><sub>u</sub>; it is solved by a banded triangular solve, and the state is carried across chunks. The result is exact and differentiable — the gradient flows through the same solve — but it is a sequence of small matrix operations rather than one fused kernel, and the measured cost is <b>21.4 s per optimiser step</b> at 1.27 M parameters on the 8 GB GPU of the workstation, i.e. 47 images/s at an effective batch of 1024.</p>
+<p>For calibration, the 51.9 M transformer moves 132 images/s on the same device, and the 51.6 M MambaVision port 160 images/s. A model forty times smaller than the baseline is three times slower. Sixteen epochs of the 8-layer arm would cost 9.3 hours and the full 28 epochs 16.2 hours; the 29.4 M bidirectional arm was killed at step zero and never restarted. This is the honest reason the Mamba arm of this report is four epochs long: the reference implementation, not the architecture, is what is expensive.</p>
+
+<h3>C. Bidirectional scanning, and what it costs</h3>
+<p>A flow coupling predicts bias and scale for every patch simultaneously; nothing is autoregressive. A single causal scan therefore sees only the row-major past of each token, which is an artefact of an ordering the data does not have. The arm in this repository sums a forward and a backward scan over shared weights, which restores bidirectional context at the cost of two passes and a flip. The 16-layer variant that was configured but not run used this bidirectional form with width 256, 4 blocks and d_state 16, at 29,405,952 parameters — 43&thinsp;% below the transformer rung, which is itself a finding: a Mamba mixer is cheaper per unit width than attention plus MLP, so matching 52 M would require widening rather than narrowing.</p>
+
+<h2>V. Conditioner 3: MambaVision</h2>
+<h3>A. A hierarchical hybrid</h3>
+<p>MambaVision [10] is not a stack of state-space blocks. It is a four-stage hierarchical backbone in which each stage mixes tokens with state-space mixers in its first half and with full attention in its second half, with convolutional downsampling between stages. Inside a JET coupling the input is already a token grid, so the port removes the patch-embedding stride and starts from a two-convolution, stride-1 stem with BatchNorm and ReLU at 16&times;16. Widths then double per stage (26, 52, 104, 208), depths are [1, 3, 4, 4] blocks, and the last stage is upsampled back through a U-Net decoder with skip connections to a zero-initialised 1&times;1 head, which preserves the identity initialisation of Section II-D.</p>
+<p>The mixer follows the reference implementation exactly: <code>in_proj</code> to a doubled inner width, a depthwise causal convolution of kernel 3, SiLU, projections to &Delta;, <span class="m">B</span> and <span class="m">C</span>, a softplus step size, the selective scan, and a gated output projection with d_state = 8, expand = 1, and no biases — the values hard-coded in the NVlabs <code>Block</code>, which differ from the paper's Algorithm 1 in two places that the reference code itself ignores. Attention blocks use one fused qkv projection, <span class="m">F</span>.scaled_dot_product_attention, head dimension 13, and no QK-normalisation or LayerScale (both <code>None</code> in this configuration).</p>
+<p>Three structural rules are easy to state wrongly, and each changes how the numbers should be read. First, the first two stages are convolutional: the reference sets <code>conv = i in (0,1)</code>, which replaces every block of those stages with a ConvBlock, so stages 1 and 2 contain no mixer, no attention and no windowing at all. Second, in the two transformer stages the mixer/attention split is fixed by <code>transformer_blocks = range(depth//2 + 1, depth)</code> for odd depth and <code>range(depth//2, depth)</code> for even depth; at depth 4 that is counters 2 and 3, so stages 3 and 4 each contribute two mixers followed by two attention blocks — four of each per coupling, which is where the “four attention blocks” of any such description comes from. Third, inside the mixer <code>dt_rank = &lceil;d/16&rceil;</code>, which at width 104 is 7 rather than a round number; <code>A_log = log(1&hellip;N)</code> fixes N decaying timescales; <code>D</code> is a vector of ones; and <code>bias = bool(conv_bias // 2)</code> evaluates to zero in Python, so both depthwise convolutions carry no bias. The reference initialiser then zeroes every linear bias, which sets the initial step size to softplus(0) = 0.693 instead of the log-uniform range that the mixer constructor appears to install.</p>
+<p>The resulting parameter distribution bounds any claim about state-space modelling, so it belongs in the description rather than in a footnote. Of the 3,224,836 parameters in one faithful coupling, 53.9&thinsp;% are MLP, 13.5&thinsp;% attention, 11.9&thinsp;% decoder convolutions, 7.9&thinsp;% downsampling, 7.2&thinsp;% state-space mixers and 4.9&thinsp;% convolutional blocks, with the remainder in the stem and the normalisation layers. The mixer — the only component that is Mamba — holds 7.2&thinsp;% of the weights. A comparison in which the port loses therefore does not show that a selective scan models images 0.79 bits worse; it shows that a U-Net whose token mixing is one-seventh Mamba, one-seventh attention and over half MLP does.</p>
+<p>Two consequences of the hierarchy matter for what follows. First, the window is clamped to the feature map, so attention operates on <b>16 tokens</b> at 4&times;4 and <b>4 tokens</b> at 2&times;2: it is global within a stage, not windowed, and it is never a long-sequence operation. Second, the state-space mixer never sees a sequence longer than 256 tokens either. The regime in which a selective scan beats attention in cost — long sequences — does not exist at 256 patch-tokens, so this port tests Mamba as an <i>inductive bias</i> for image coupling, not as an efficiency device. That distinction is the main interpretive constraint on every number in Section VII.</p>
+
+<h3>B. Three variants, one per question</h3>
+<p>Three MambaVision couplings were built, each answering a different question, and conflating them is the easiest mistake to make with these results. The <i>parametric</i> variant fixes widths to [46, 71, 124, 264] so that the total is exactly 51,901,184 — the transformer's parameter count to the digit — and uses d_state 16 with a learned positional embedding, one mixer-attention pair per stage 3 and 4, and a parameter-counting gate. The <i>fast</i> variant uses round widths [32, 64, 128, 256], one block per stage, d_state 16, at 46,497,536 parameters; it exists to measure what a cheaper, shallower port does. The <i>faithful</i> variant restores the NVlabs widths and depths (dim 26 &rarr; [26, 52, 104, 208], depths [1, 3, 4, 4]), d_state 8, no biases in the projections, trunc-normal initialisation at 0.02, GELU with the tanh approximation, a bare strided downsampling convolution, no positional embedding and no output gate — at 51,597,376 parameters, 0.59&thinsp;% below the transformer. DropPath is the one reference component deliberately omitted, because 0.2 was tuned for 300-epoch ImageNet and these runs are 28 and 200 epochs on 100,000 images. Table V lists the three side by side.</p>
+
+<div class="tabblock">
+<div class="tablecap">TABLE V<br>The three MambaVision couplings, item by item</div>
+<table>
+<tr><th class="l">Item</th><th>Parametric</th><th>Fast</th><th>Faithful</th></tr>
+<tr><td class="l">Question asked</td><td class="l">exact parameter match</td><td class="l">cheapest port</td><td class="l">reference fidelity</td></tr>
+<tr><td class="l">Stage widths</td><td>46/71/124/264</td><td>32/64/128/256</td><td>26/52/104/208</td></tr>
+<tr><td class="l">Blocks per stage</td><td>1/3/2/2</td><td>1/1/2/2</td><td>1/3/4/4</td></tr>
+<tr><td class="l">Mixer : attention per stage 3–4</td><td>1 : 1</td><td>1 : 1</td><td>2 : 2</td></tr>
+<tr><td class="l">d_state</td><td>16</td><td>16</td><td>8</td></tr>
+<tr><td class="l">Head dimension</td><td>4 / 8 heads</td><td>4 / 8 heads</td><td>13, 8 / 16 heads</td></tr>
+<tr><td class="l">Projection biases</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td class="l">Initialisation</td><td>xavier</td><td>xavier</td><td>trunc-normal 0.02</td></tr>
+<tr><td class="l">Positional embedding</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td class="l">Output gate</td><td>yes (+1 param to hit target)</td><td>yes</td><td>no</td></tr>
+<tr><td class="l">Stem</td><td>2-conv, stride 1</td><td>2-conv, stride 1</td><td>2-conv, stride 1, BN 1e-4, ReLU</td></tr>
+<tr><td class="l">Parameters / coupling</td><td>3,243,824</td><td>2,906,096</td><td>3,224,836</td></tr>
+<tr><td class="l">Total</td><td>51,901,184</td><td>46,497,536</td><td>51,597,376</td></tr>
+<tr><td class="l">Val BPD, 28 ep</td><td>4.3748</td><td>4.6625</td><td>4.7883</td></tr>
+</table>
+<div class="tnote">The parametric variant's output gate exists only to close the parameter count to the transformer's digit-for-digit total; with no exact target it disappears, which is what the faithful variant does. All three share the coupling stack, the dequantization, the schedule and the seed.</div>
+</div>
+
+<div class="tabblock">
+<div class="tablecap">TABLE I<br>Configuration of the five Tiny-ImageNet conditioners</div>
+<table>
+<tr><th class="l">Item</th><th>ViT</th><th>MV parametric</th><th>MV fast</th><th>MV faithful</th><th>BiMamba</th></tr>
+<tr><td class="l">Parameters</td><td>51,901,184</td><td>51,901,184</td><td>46,497,536</td><td>51,597,376</td><td>1,273,216</td></tr>
+<tr><td class="l">Per coupling</td><td>3,243,824</td><td>3,243,824</td><td>2,906,096</td><td>3,224,836</td><td>159,152</td></tr>
+<tr><td class="l">Widths</td><td>256</td><td>46/71/124/264</td><td>32/64/128/256</td><td>26/52/104/208</td><td>128</td></tr>
+<tr><td class="l">Depth in coupling</td><td>4 blocks</td><td>1/3/2/2</td><td>1/1/2/2</td><td>1/3/4/4</td><td>1 block</td></tr>
+<tr><td class="l">Token mixer</td><td>attention</td><td>SSM + attention</td><td>SSM + attention</td><td>SSM + attention</td><td>SSM (bidir.)</td></tr>
+<tr><td class="l">Attention tokens</td><td>256</td><td>16 / 4</td><td>16 / 4</td><td>16 / 4</td><td>&mdash;</td></tr>
+<tr><td class="l">d_state / expand</td><td>&mdash;</td><td>16 / 1</td><td>16 / 1</td><td>8 / 1</td><td>16 / 2</td></tr>
+<tr><td class="l">Norm / pos-emb</td><td>LN / yes</td><td>BN / yes</td><td>BN / yes</td><td>BN / no</td><td>LN / yes</td></tr>
+<tr><td class="l">Coupling layers</td><td>16</td><td>16</td><td>16</td><td>16</td><td>8</td></tr>
+<tr><td class="l">DropPath</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>omitted</td><td>&mdash;</td></tr>
+</table>
+<div class="tnote">Widths are stage widths inside the coupling for the MambaVision variants and the embedding width for ViT and BiMamba. “Depth in coupling” lists blocks per stage. Attention token counts for the MambaVision variants follow from the window clamp w = min(window, H, W) at 4&times;4 and 2&times;2 feature maps; see Section V-A.</div>
+</div>
+
+<h2>VI. Protocol</h2>
+<p>All Tiny-ImageNet runs use 100,000 training and 10,000 validation images at 64&times;64, no augmentation, patch size 4 and 256 tokens, AdamW with learning rate 3&times;10<sup>&minus;4</sup>, &beta; = (0.9, 0.95), weight decay 10<sup>&minus;5</sup>, gradient clipping at 1.0, 10&thinsp;% linear warm-up followed by cosine decay, bf16 autocast, seed 0, and an effective batch of 1024. Ninety-seven optimiser steps per epoch fall out of 100,000 images and that batch, so the step index — and therefore the learning rate at every step — is identical across arms; this is verified rather than assumed, since the logged learning rates agree to three digits (2.985&times;10<sup>&minus;4</sup> at epoch 28, 2.799&times;10<sup>&minus;4</sup> at epoch 50 for both 200-epoch arms). Validation uses all 10,000 images with a fixed noise realisation per image, so checkpoint selection is comparable across epochs.</p>
+<p>Micro-batch differs across arms because the graphs differ: 64&times;16 for the ViT on the 8 GB GPU, 512&times;2 for the MambaVision ports on the 32 GB GPU, 16&times;64 for BiMamba. For the ViT and the SSM this changes only floating-point reduction order; for MambaVision it is not neutral, because BatchNorm statistics are estimated over 512 samples instead of 64. That is flagged in Section IX rather than hidden, and it is one of the reasons the 28-epoch ladder and the 200-epoch pair are reported separately.</p>
+
+<div class="tabblock">
+<div class="tablecap">TABLE II<br>Shared protocol, all Tiny-ImageNet arms</div>
+<table>
+<tr><td class="l">Data</td><td class="l">Tiny-ImageNet-200, 100k train / 10k val, 64&times;64, no augmentation</td></tr>
+<tr><td class="l">Representation</td><td class="l">patch 4&times;4, 256 tokens, 48 dims/token, D = 12,288</td></tr>
+<tr><td class="l">Dequantization</td><td class="l">U(0, 1/127.5) noise, +ln 127.5 per element, applied in train and eval</td></tr>
+<tr><td class="l">Optimiser</td><td class="l">AdamW, lr 3&times;10<sup>&minus;4</sup>, &beta; (0.9, 0.95), wd 10<sup>&minus;5</sup>, clip 1.0</td></tr>
+<tr><td class="l">Schedule</td><td class="l">10&thinsp;% linear warm-up, cosine to zero, bf16 autocast</td></tr>
+<tr><td class="l">Batch</td><td class="l">effective 1024, 97 optimiser steps/epoch, seed 0</td></tr>
+<tr><td class="l">Evaluation</td><td class="l">all 10k val images, fixed per-image noise, BPD = NLL &minus; log<sub>2</sub>|det J|/D</td></tr>
+<tr><td class="l">Gate</td><td class="l">untrained model must score &ge; 8.0 BPD or the trainer aborts</td></tr>
+</table>
+</div>
+
+<h2>VII. Results</h2>
+<h3>A. The 28-epoch ladder</h3>
+<p>Table III gives the five arms that ran to a stop, and Fig. 1 their validation curves. Two facts must be read together with the numbers. The transformer row is <i>not</i> a 28-epoch run: it is epoch 28 of a 200-epoch cosine, at learning rate 2.985&times;10<sup>&minus;4</sup>, and the three MambaVision rows are 28-epoch cosines that annealed to zero. The comparison therefore favours the MambaVision ports, which had their full schedule, and the transformer still leads by 0.38 to 0.79 bits/dim. Held at the same epoch of the same schedule (Section VII-B), the gap is larger, 0.97.</p>
+
+<figure><img src="assets/fig1_ladder28.png" alt="28 epoch ladder">
+<figcaption><b>Fig. 1.</b> Validation BPD for the four 28-epoch arms plus the four-epoch Mamba trace. The transformer (blue) is at epoch 28 of a 200-epoch cosine and has not annealed; the three MambaVision arms (red, amber, green) completed a 28-epoch cosine. The BiMamba arm (purple, dashed) is a 1.27 M-parameter model at 4 of 28 epochs and is not comparable to any other curve.</figcaption></figure>
+
+<div class="tabblock">
+<div class="tablecap">TABLE III<br>The 28-epoch ladder, and the four-epoch Mamba trace</div>
+<table>
+<tr><th class="l">Arm</th><th>Ep.</th><th>LR at end</th><th>Val BPD</th><th>NLL</th><th>log<sub>2</sub>|det J|/D</th><th>&sigma;(z)</th></tr>
+<tr><td class="l">ViT 52M</td><td>28/200</td><td>2.99&times;10<sup>&minus;4</sup></td><td>3.9955</td><td>9.0019</td><td>5.0064</td><td>0.972</td></tr>
+<tr><td class="l">MambaVision parametric</td><td>28/28</td><td>0</td><td>4.3748</td><td>8.9050</td><td>4.5302</td><td>0.900</td></tr>
+<tr><td class="l">MambaVision fast</td><td>28/28</td><td>0</td><td>4.6625</td><td>8.8976</td><td>4.2350</td><td>0.895</td></tr>
+<tr><td class="l">MambaVision faithful</td><td>28/28</td><td>0</td><td>4.7883</td><td>8.9107</td><td>4.1224</td><td>0.905</td></tr>
+<tr><td class="l">BiMamba 8L (1.27 M)</td><td>4/28</td><td>2.98&times;10<sup>&minus;4</sup></td><td>5.1463</td><td>8.7351</td><td>3.5888</td><td>0.758</td></tr>
+</table>
+<div class="tnote">The transformer row is epoch 28 of a 200-epoch cosine (identical to row 28 of the 200-epoch run in Table IV); the three MambaVision rows are separate 28-epoch cosines. Read the last two columns as a decomposition, not as independent scores: every arm's latent is modelled better than the transformer's, and every arm loses more on volume.</div>
+</div>
+
+<p>The pattern in the three MambaVision rows is monotone in how closely the port follows the reference: the parametric variant, which keeps positional embedding, a learned gate and one mixer-attention pair per stage with round widths, is best; the fast variant, shallower and thinner, is 0.29 worse; the faithful variant, with d_state 8, no biases, no positional embedding and the NVlabs widths, is another 0.13 worse. That ordering is the opposite of what an efficiency-first reading would predict, since the fast variant is the cheapest, and it is consistent with the faithful port being the one that most literally reproduces an architecture tuned for classification at a different scale.</p>
+
+<h3>B. The matched 200-epoch comparison</h3>
+<p>Fig. 2 shows the two runs that share a schedule end to end. The transformer ends at 3.2049, the faithful port at 3.9929 (best 3.9908 at epoch 197), and both have annealed to zero; the last twenty epochs average 3.2060 &plusmn; 0.0012 and 3.9943 &plusmn; 0.0018, so both are converged and neither is a lucky checkpoint. Fig. 3 plots the difference: after the transient of the first twenty epochs it settles, and over epochs 100–200 it is <b>0.793 &plusmn; 0.011</b>. Over the last twenty epochs it is 0.7884 &plusmn; 0.0014, i.e. flat to one part in four hundred. The two largest excursions after epoch 20 are 1.198 at epoch 50 and 1.574 at epoch 52, and they are a BatchNorm-statistics transient on the port side rather than a divergence: the port's validation &sigma;(z) overshoots to 1.02 and 1.12 on those epochs, its log-determinant drops by 0.24 and 0.44 bits, and it recovers within one epoch.</p>
+
+<figure><img src="assets/fig2_curves200.png" alt="200 epoch curves">
+<figcaption><b>Fig. 2.</b> Validation BPD over the full 200-epoch cosine. Both arms anneal to zero learning rate and both are flat at the end. The vertical distance is what Fig. 3 analyses.</figcaption></figure>
+
+<figure><img src="assets/fig3_gap.png" alt="gap">
+<figcaption><b>Fig. 3.</b> BPD(MambaVision) &minus; BPD(ViT) per epoch. The red line is the mean over epochs 100–200 with a &plusmn;1 s.d. band; the shaded band is barely visible because the spread is 0.011. The spike at epoch 3 (2.397) is an early optimisation transient; the spikes near epochs 26, 50 and 52 are BatchNorm-statistics excursions, identified by the simultaneous overshoot of the port's validation &sigma;(z) above 1.</figcaption></figure>
+
+<p>Fig. 4 decomposes the gap into its two exact halves. The port's latent NLL is <i>lower</i> throughout most of training — it is better in 174 of the 180 epochs from 21 to 200 — and ends 0.0646 bits/dim below the transformer's. Its log-determinant is 0.853 bits/dim below, and since the two terms enter BPD with opposite signs, the net is 0.788. Across the last hundred epochs the correlation between the gap and the log-determinant difference is &minus;0.985, and between the gap and the latent difference &minus;0.203. In words: the port fits the latent slightly better and moves substantially less volume, and only the second of those two facts is large enough to matter. Fig. 10 adds the latent's own statistics: the transformer ends closer to the prior on both &sigma;(z) (0.982 versus 0.936) and E|z| (0.776 versus 0.715), so the port's better NLL is achieved with a latent that is, marginally, more concentrated than the prior requires.</p>
+
+<figure class="wide"><img src="assets/fig4_decomp.png" alt="decomposition">
+<figcaption><b>Fig. 4.</b> The two terms of the exact decomposition, per epoch. (a) Latent negative log-likelihood under the standard Gaussian prior: the MambaVision port (green) is slightly <i>lower</i> from about epoch 20 onward. (b) Log-determinant in bits per dimension, with the structural ceiling of Section II-E at 8.0: the transformer climbs faster and further. BPD is (a) minus (b).</figcaption></figure>
+
+<figure class="wide"><img src="assets/fig10_latent.png" alt="latent statistics">
+<figcaption><b>Fig. 10.</b> Validation latent statistics. Left: standard deviation of the latent, against the value of 1 required by the prior. Right: mean absolute latent value. The transformer ends closer to the prior on both — &sigma;(z) = 0.982 versus 0.936, E|z| = 0.776 versus 0.715 — which is the opposite ordering from the NLL term and is consistent with the port preferring a tighter, more compressive latent.</figcaption></figure>
+
+<div class="tabblock">
+<div class="tablecap">TABLE IV<br>The 200-epoch pair: final state and decomposition</div>
+<table>
+<tr><th class="l">Metric</th><th>ViT 52M</th><th>MV faithful</th><th>Diff.</th></tr>
+<tr><td class="l">Validation BPD, final</td><td>3.2049</td><td>3.9929</td><td>+0.7880</td></tr>
+<tr><td class="l">Validation BPD, best (epoch)</td><td>3.2049 (200)</td><td>3.9908 (197)</td><td>+0.7859</td></tr>
+<tr><td class="l">Epochs 181–200, mean &plusmn; s.d.</td><td>3.2060 &plusmn; 0.0012</td><td>3.9943 &plusmn; 0.0018</td><td>+0.7883</td></tr>
+<tr><td class="l">Latent NLL (bits/dim)</td><td>9.0163</td><td>8.9517</td><td>&minus;0.0646</td></tr>
+<tr><td class="l">log<sub>2</sub>|det J|/D (bits/dim)</td><td>5.8114</td><td>4.9588</td><td>&minus;0.8526</td></tr>
+<tr><td class="l">Fraction of the L/2 = 8 ceiling</td><td>72.6&thinsp;%</td><td>62.0&thinsp;%</td><td>&minus;10.6 pts</td></tr>
+<tr><td class="l">Effective multiplier <span class="m">s</span><sub>eff</sub></td><td>0.827</td><td>0.768</td><td>&minus;0.059</td></tr>
+<tr><td class="l">&sigma;(z) / E|z| on validation</td><td>0.982 / 0.776</td><td>0.936 / 0.715</td><td>&mdash;</td></tr>
+<tr><td class="l">Parameters</td><td>51,901,184</td><td>51,597,376</td><td>&minus;0.59&thinsp;%</td></tr>
+<tr><td class="l">Peak GPU memory</td><td>10.67 GiB</td><td>10.07 GiB</td><td>&minus;0.60 GiB</td></tr>
+<tr><td class="l">Throughput (RTX 5090, single run)</td><td>739 img/s</td><td>1361 img/s</td><td>1.84&times;</td></tr>
+<tr><td class="l">Wall time</td><td>13.1 h</td><td>5.0 h</td><td>2.65&times;</td></tr>
+</table>
+<div class="tnote">The transformer's 13.1 h is split across two machines: epochs 1–28 on the 8 GB GPU (6.4 h) and 29–200 on the 32 GB GPU (6.8 h). Throughput is the median over epochs of training images divided by <code>epoch_seconds</code>, which excludes validation and checkpointing; the two arms' ratios are stable to &plusmn;2&thinsp;% across the last fifty epochs.</div>
+</div>
+
+<p>Two further observations from Table IV. The port improves <i>more</i> after epoch 28 than the transformer does — 0.972 versus 0.791 bits/dim — because it starts that stretch further behind; the gap nevertheless narrows only from 0.969 to 0.788 and then stops narrowing. And the port is 1.84&times; faster per image while using 0.6 GiB less, which is the one axis on which the swap clearly wins: at 51.6 M parameters it costs 3.5 h of wall time per 100 epochs less than the transformer.</p>
+
+<h3>C. The ceiling, and what the fraction means</h3>
+<p>Fig. 5 puts every converged or near-converged run against its structural ceiling. The transformer is at 72.6&thinsp;% of 8.0; the faithful port at 200 epochs at 62.0&thinsp;%; the three 28-epoch ports between 51.5 and 56.6&thinsp;%; and the 1.27 M Mamba at 89.7&thinsp;% of its own, much lower, ceiling of 4.0. The implied average multipliers are 0.827, 0.768 and 0.931 respectively.</p>
+
+<figure><img src="assets/fig5_ceiling.png" alt="ceiling">
+<figcaption><b>Fig. 5.</b> Measured log-determinant against the L/2 ceiling of Section II-E (horizontal marks). The percentage is the fraction of the ceiling reached. A small model can saturate its own ceiling early — the 1.27 M Mamba is at 89.7&thinsp;% after four epochs — which is why the fraction is meaningful only at comparable training budgets.</figcaption></figure>
+
+<p>The fraction is the most compact statement of the finding: at equal parameters and equal schedule, the transformer's conditioner produces scale outputs that let the flow expand more, while the port's produces more contraction. The port is not failing to optimise — its latent is better modelled — it is choosing, or being forced into, a transform with a smaller volume gain per layer. Whether the cause is the convolutional hierarchical path, the BatchNorm statistics estimated over a larger micro-batch, the absence of positional embedding, or the depth distribution inside the coupling cannot be separated from these runs alone; Section IX lists the experiments that would separate them, none of which has been run.</p>
+
+<h3>D. The Mamba arm: four epochs, and the arithmetic of why</h3>
+<p>The only Mamba coupling that produced any validation numbers is the 8-layer, width-128, single-block bidirectional model at 1,273,216 parameters. It reached 7.2968 at epoch 1, 5.6965 at 2, 5.3163 at 3 and 5.1463 at 4, at a learning rate of 2.98&times;10<sup>&minus;4</sup> — that is, 14&thinsp;% of the way into a 28-epoch cosine, with the schedule doing almost none of its work yet. Its log-determinant after four epochs is 3.5888 of a 4.0 ceiling, the 89.7&thinsp;% in Fig. 5, and its latent standard deviation is 0.758, far from the prior.</p>
+<p>That trace is not comparable with anything else in this report, and it is included for one reason: it is the only measured evidence available about how a Mamba-conditioned JET behaves, and it shows the two things the arithmetic predicts. Volume rises fast — the log-determinant is nearly saturated by epoch 4 — while the latent fit is not merely poor but worse than at initialisation: the latent NLL of 8.735 exceeds the 8.55 that the identity map scores, so the model has expanded the transform while moving its latent away from the prior. This is the mirror image of the MambaVision regime and it is consistent with the volume ceiling being a real constraint: with only 8 layers, there are 4 bits/dim of volume available in total, and they are cheap to take.</p>
+<p>The reason there is no 28-epoch Mamba result is cost, quantified in Section IV-B: 21.4 s per optimiser step at 1.27 M parameters. The 29.4 M bidirectional configuration was launched and died at step zero; its log records the start line and nothing else. No number from either arm enters Tables III, IV or VIII.</p>
+
+<h3>E. Efficiency</h3>
+<p>Fig. 6 places every run on the throughput-memory plane, and Table VII collects the same numbers with the caveats. On the 32 GB GPU the MambaVision ports are the fastest thing in the project: 1361–1419 images/s at 9.3–10.1 GiB, against 739 images/s at 10.67 GiB for the transformer. On the 8 GB GPU the picture inverts for the faithful port: 160 images/s against the transformer's 132, only 1.21&times; faster, because the port's 512-sample micro-batches no longer fit and it falls back to smaller ones with more launch overhead. This is the concrete reason the faithful port's 28-epoch run took 5.0 h where the parametric variant took 3.0 h with the same parameter count.</p>
+
+<figure><img src="assets/fig6_pareto.png" alt="pareto">
+<figcaption><b>Fig. 6.</b> Throughput against peak memory for all completed runs; the label gives the run identifier and its final validation BPD. Points on the 8 GB GPU (R1, R3, R4, R5, R7) are not directly comparable with points on the 32 GB GPU (R2, R6, R10–R13). R11 and R12 share a GPU sequentially but not concurrently; R10's first twenty epochs co-ran with R11 and are excluded from its throughput.</figcaption></figure>
+
+<div class="tabblock">
+<div class="tablecap">TABLE VII<br>Measured cost per run</div>
+<table>
+<tr><th class="l">Run</th><th>GPU</th><th>img/s</th><th>Peak GiB</th><th>Wall</th><th>Note</th></tr>
+<tr><td class="l">R1 ViT 28 ep</td><td>8 GB</td><td>132</td><td>5.65</td><td>6.4 h</td><td class="l">micro-batch 32&times;32</td></tr>
+<tr><td class="l">R2 ViT 200 ep</td><td>32 GB</td><td>739</td><td>10.67</td><td>13.1 h</td><td class="l">incl. 6.4 h on 8 GB</td></tr>
+<tr><td class="l">R3 MV parametric</td><td>8 GB</td><td>266</td><td>2.24</td><td>3.0 h</td><td class="l">64&times;16</td></tr>
+<tr><td class="l">R4 MV fast</td><td>8 GB</td><td>306</td><td>1.84</td><td>2.6 h</td><td class="l">64&times;16</td></tr>
+<tr><td class="l">R5 MV faithful 28 ep</td><td>8 GB</td><td>160</td><td>2.01</td><td>5.0 h</td><td class="l">64&times;16</td></tr>
+<tr><td class="l">R6 MV faithful 200 ep</td><td>32 GB</td><td>1361</td><td>10.07</td><td>5.0 h</td><td class="l">512&times;2</td></tr>
+<tr><td class="l">R7 BiMamba 8L</td><td>8 GB</td><td>47</td><td>5.83</td><td>2.4 h</td><td class="l">21.4 s/step, 4 epochs</td></tr>
+<tr><td class="l">R10 CIFAR-10</td><td>32 GB</td><td>1417</td><td>9.28</td><td>2.5 h</td><td class="l">epochs 21+ single</td></tr>
+<tr><td class="l">R11 ImageNet-1k 64</td><td>32 GB</td><td>1398</td><td>9.87</td><td>13.3 h</td><td class="l">epochs 21+ single</td></tr>
+<tr><td class="l">R12 ImageNet-1k 32</td><td>32 GB</td><td>1411</td><td>9.28</td><td>12.9 h</td><td class="l">sequential, not co-tenant</td></tr>
+<tr><td class="l">R13 CelebA-32</td><td>32 GB</td><td>1419</td><td>9.48</td><td>4.0 h</td><td class="l">121/200 epochs</td></tr>
+<tr><td class="l">R14 CelebA-64 3-bit</td><td>32 GB</td><td>1372</td><td>&mdash;</td><td>3.3 h</td><td class="l">100/100 epochs</td></tr>
+</table>
+<div class="tnote">Throughput is training images divided by the median <code>epoch_seconds</code>, which excludes validation and checkpoint writing; wall time is the run's reported elapsed time and therefore includes both. 8 GB GPU = RTX 3070, 32 GB GPU = RTX 5090, both on the same university cluster. Runs whose windows overlapped are marked; a co-tenant window is 20&thinsp;% slower, which is why R10's first twenty epochs (1086 img/s) are excluded.</div>
+</div>
+
+<h3>F. The data axis</h3>
+<p>The same faithful port, unchanged except for patch size and pixel depth, was run on four further datasets, chosen so that the token count stays at 256 everywhere: CIFAR-10 at 32&sup2; with patch 2 (200 epochs), ImageNet-1k at 32&sup2; with patch 2 and at 64&sup2; with patch 4 (50 epochs each, a quarter of the protocol budget), and CelebA at 32&sup2; with patch 2 (stopped at 121 of 200) plus 64&sup2; 3-bit with patch 4 (100 epochs). Table VI and Fig. 7 summarise them.</p>
+
+<div class="tabblock">
+<div class="tablecap">TABLE VI<br>The data axis at fixed token count (256 tokens, 12,288 dimensions at 3 channels)</div>
+<table>
+<tr><th class="l">Dataset</th><th>Res.</th><th>Patch</th><th>Dim/token</th><th>Bit</th><th>Epochs</th><th>Val BPD</th><th>Params</th></tr>
+<tr><td class="l">Tiny-ImageNet</td><td>64</td><td>4</td><td>48</td><td>8</td><td>200/200</td><td>3.9929</td><td>51,597,376</td></tr>
+<tr><td class="l">CIFAR-10</td><td>32</td><td>2</td><td>12</td><td>8</td><td>200/200</td><td>3.9862</td><td>51,498,880</td></tr>
+<tr><td class="l">ImageNet-1k</td><td>32</td><td>2</td><td>12</td><td>8</td><td>50/50</td><td>4.1757</td><td>51,498,880</td></tr>
+<tr><td class="l">ImageNet-1k</td><td>64</td><td>4</td><td>48</td><td>8</td><td>50/50</td><td>4.1545</td><td>51,597,376</td></tr>
+<tr><td class="l">CelebA</td><td>32</td><td>2</td><td>12</td><td>8</td><td>121/200</td><td>4.0431</td><td>51,498,880</td></tr>
+<tr><td class="l">CelebA</td><td>64</td><td>4</td><td>48</td><td>3</td><td>100/100</td><td>0.9386</td><td>51,597,376</td></tr>
+</table>
+<div class="tnote">BPD is per image dimension, so it depends on pixel depth and on how much of each image is predictable; the rows are a protocol check, not a ranking. The 3-bit row cannot be compared with any 8-bit row: reducing depth from 256 to 8 levels removes 5 bits of entropy per pixel before the model sees it. Best checkpoints for the rows that did not end at their minimum: CIFAR-10 3.9836 (epoch 180), ImageNet-1k 32&sup2; 4.1753 (epoch 45), CelebA-32 4.0384 (epoch 110).</div>
+</div>
+
+<figure class="wide"><img src="assets/fig7_crossdata.png" alt="cross dataset">
+<figcaption><b>Fig. 7.</b> (a) Validation curves for four datasets with the same architecture. The stepped appearance comes from evaluating every tenth epoch outside the Tiny-ImageNet runs. (b) Final validation BPD with the epoch budget annotated. The two ImageNet-1k resolutions differ by 0.021 bits/dim at equal token count and equal wall time, which is the token-not-pixel statement in numbers: quadrupling the pixels costs nothing if the patch size grows with them.</figcaption></figure>
+
+<p>Three things follow. First, at fixed token count the two ImageNet-1k resolutions are within 0.021 bits/dim of each other and within 0.5&thinsp;% in wall time, which is a direct confirmation of the paper's own statement that cost is set by patches, not pixels. Second, CIFAR-10 and Tiny-ImageNet converge to nearly the same BPD (3.986 versus 3.993) despite differing in resolution, channel count and dataset size, which says more about the fixed 12,288-dimension bottleneck than about the datasets. Third, the 50-epoch ImageNet-1k runs sit at 4.15–4.18, i.e. 0.49 bits above the published 3.656 for this dataset (Section VIII), and the published model needed 200 epochs to get there — the curve in Fig. 7(a) is still descending steeply at epoch 50, so this is an intermediate point on a known trajectory, not a comparison.</p>
+
+<h3>G. Faces: what the same port does when the data are easy</h3>
+<p>CelebA-64 at 3 bits per pixel is the only dataset in this record where the samples are recognisable. The port reaches 0.9386 bits/dim in 100 epochs (Fig. 12), with latent statistics essentially at the prior (&sigma;(z) = 1.0005) and reconstructions that are visually exact. This is worth stating plainly because it bounds the interpretation of everything above: the 0.79-bit deficit of the MambaVision port on Tiny-ImageNet is not a defect that prevents the model from modelling images. On data with a strong low-frequency structure and a 3-bit palette the same architecture, unchanged, produces faces; on 200-class natural images at 8 bits it produces textures with local colour structure and no object identity, which is what a 52 M coupling flow does at this budget regardless of conditioner.</p>
+
+<figure class="wide"><img src="assets/fig8_samples.png" alt="samples">
+<figcaption><b>Fig. 8.</b> Unconditional samples from the same 64 latent vectors, with a real validation grid for scale. (a) Transformer at epoch 200. (b) Faithful MambaVision port at epoch 196. (c) Parametric variant at epoch 28. (d) Faithful port at epoch 28. (e) Real Tiny-ImageNet validation images. None of the four models produces object identity; the transformer's samples have more coherent large-scale structure, the 28-epoch ports are visibly noisier, and the difference between (a) and (b) is much smaller than the 0.79 bits/dim would suggest to a reader who expects BPD to track visual quality linearly.</figcaption></figure>
+
+<figure><img src="assets/fig12_celeba.png" alt="celeba">
+<figcaption><b>Fig. 12.</b> (a) Real CelebA-32 crops. (b) Samples from the 3-bit 64&sup2; port at epoch 100. (c) Validation BPD on the two CelebA arms, on separate axes because the bit depths differ; the 8-bit arm is at epoch 121 of 200 and still improving slowly, the 3-bit arm is finished.</figcaption></figure>
+
+<figure><img src="assets/fig9_recon.png" alt="reconstructions">
+<figcaption><b>Fig. 9.</b> Reconstructions <span class="m">x</span> &rarr; <span class="m">z</span> &rarr; <span class="m">x&#770;</span> through the exact inverse. A flow reconstructs by construction, so these grids are a check that the inverse path and the checkpoint agree, not evidence about sample quality.</figcaption></figure>
+
+<h3>H. MNIST: a capacity ladder and a convention that mattered</h3>
+<p>The earliest runs in this repository are on MNIST and MNIST-M with the PyTorch port of the flow, not with the dedicated trainers used above. They are included for completeness and for one methodological lesson. A 200-epoch capacity study was configured at 8&times;1, 16&times;2 and 32&times;2 couplings at width 128 on 28&times;28 digits; it actually ran 50 epochs, and its logged validation BPD is negative for all three arms, &minus;2.1987, &minus;5.1789 and &minus;5.5573.</p>
+<p>A negative BPD is impossible — it would mean the model assigns more than unit probability mass per dimension to a discrete code — and the cause is a reduction-order error in the likelihood function of that trainer: the dequantization correction is added once after the sum over dimensions instead of once per dimension. For D = 784 the resulting shift is 7&middot;783/784 = 6.9854 bits/dim, a constant that leaves training untouched and only moves the reported number. Adding it back gives the ladder in Table IX, which is monotone and sensible, and whose latent statistics tell the same story: &sigma;(z) rises from 0.339 to 0.696 to 0.992 as capacity grows.</p>
+
+<div class="tabblock">
+<div class="tablecap">TABLE IX<br>MNIST capacity study, logged and corrected</div>
+<table>
+<tr><th class="l">Arm</th><th>Layers&times;blocks</th><th>Logged BPD</th><th>Corrected</th><th>&sigma;(z)</th><th>E[z<sup>2</sup>]</th></tr>
+<tr><td class="l">A_8x1</td><td>8&times;1</td><td>&minus;2.1987</td><td>4.787</td><td>0.339</td><td>0.190</td></tr>
+<tr><td class="l">B_16x2</td><td>16&times;2</td><td>&minus;5.1789</td><td>1.807</td><td>0.696</td><td>0.505</td></tr>
+<tr><td class="l">C_32x2</td><td>32&times;2</td><td>&minus;5.5573</td><td>1.428</td><td>0.992</td><td>0.985</td></tr>
+</table>
+<div class="tnote">50 epochs each, width 128, 4 heads, patch 2, 196 tokens, D = 784. Correction: +6.9854 bits/dim = 7&middot;(D&minus;1)/D, derived from the exact shift of the scalar-versus-per-element correction and verified against the identity-initialisation value on this dataset. The 50-epoch MNIST and MNIST-M runs from the project's first implementation (4.8152 and 4.6704) predate this trainer and have no documented convention; they appear nowhere in this report.</div>
+</div>
+
+<figure><img src="assets/fig13_mnist.png" alt="mnist capacity">
+<figcaption><b>Fig. 13.</b> MNIST capacity ladder after the convention correction, with the latent standard deviation on the right axis. Twelve extra couplings buy 3.4 bits/dim and move the latent almost exactly onto the prior. This is the cleanest available demonstration that depth in the flow is what closes the latent gap, and it is the reason the 16-layer arms of this report are at &sigma;(z) = 0.90–0.98 rather than 1.0.</figcaption></figure>
+
+<p>The lesson is not the MNIST numbers, which are weak by modern standards. It is that a constant offset in a likelihood metric can hide a pathologically bad run for months: the negative values were read as “excellent” at the time. Every trainer used in Sections VII-A to VII-G therefore carries a numerical gate that refuses to start if an untrained model scores below 8.0 bits/dim on 8-bit data, and every table in this report was rebuilt from <code>metrics.csv</code> rather than from stored summaries.</p>
+
+<h2>VIII. Comparison with Jet and Flow++</h2>
+<p>Table VIII places the published numbers next to the closest runs in this record. The published entries are as reported: Jet on ImageNet-1k at 64&sup2; and 32&sup2;, and Flow++ on the same datasets, both from Table 1 of the Jet paper [11], with the ImageNet-21k-pretrained Jet variant listed separately because it is not the same training budget.</p>
+
+<div class="tabblock">
+<div class="tablecap">TABLE VIII<br>Published numbers and the closest runs available here</div>
+<table>
+<tr><th class="l">Model</th><th class="l">Data</th><th>Epochs</th><th>BPD</th><th class="l">Source</th></tr>
+<tr><td class="l">Flow++</td><td class="l">ImageNet-1k 64&sup2;</td><td>n/r</td><td>3.69</td><td class="l">[11], Table 1a</td></tr>
+<tr><td class="l">Jet (ViT)</td><td class="l">ImageNet-1k 64&sup2;</td><td>200</td><td>3.656</td><td class="l">[11], Table 1a</td></tr>
+<tr><td class="l">Jet, ImageNet-21k pretrain</td><td class="l">ImageNet-1k 64&sup2;</td><td>30 ft</td><td>3.580</td><td class="l">[11], Table 1a</td></tr>
+<tr><td class="l">Flow++</td><td class="l">ImageNet-1k 32&sup2;</td><td>n/r</td><td>3.86</td><td class="l">[11], Table 1b</td></tr>
+<tr><td class="l">Jet (ViT)</td><td class="l">ImageNet-1k 32&sup2;</td><td>200</td><td>3.931</td><td class="l">[11], Table 1b</td></tr>
+<tr><td class="l">Flow++</td><td class="l">CIFAR-10</td><td>n/r</td><td>3.08</td><td class="l">[11], Table 1c</td></tr>
+<tr><td class="l">Jet, ImageNet-21k pretrain</td><td class="l">CIFAR-10</td><td>100 ft</td><td>3.018</td><td class="l">[11], Table 1c</td></tr>
+<tr><td class="l">This work: MV faithful</td><td class="l">ImageNet-1k 64&sup2;</td><td>50</td><td>4.1545</td><td class="l">Table VI</td></tr>
+<tr><td class="l">This work: MV faithful</td><td class="l">ImageNet-1k 32&sup2;</td><td>50</td><td>4.1757</td><td class="l">Table VI</td></tr>
+<tr><td class="l">This work: MV faithful</td><td class="l">CIFAR-10</td><td>200</td><td>3.9862</td><td class="l">Table VI</td></tr>
+<tr><td class="l">This work: ViT</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>200</td><td>3.2049</td><td class="l">Table IV</td></tr>
+<tr><td class="l">This work: MV faithful</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>200</td><td>3.9929</td><td class="l">Table IV</td></tr>
+</table>
+<div class="tnote">n/r = not reported as an epoch budget in the cited table. The last two rows are a different dataset from every other row and are included for completeness, not comparison.</div>
+</div>
+
+<p>Five separations have to be respected before any number in this table is used as a claim.</p>
+<p><b>Dataset.</b> The Tiny-ImageNet rows are on 200 classes at 64&sup2; with 100,000 training images; the published rows are on ImageNet-1k with 1.28 M images. Tiny-ImageNet is not a subset of ImageNet-1k and its images are not the Chrabaszcz downsampled preprocessing that the reference protocol uses. The transformer's 3.2049 on Tiny-ImageNet is therefore <i>not</i> a claim of beating Jet's 3.656 on ImageNet-64, and the fact that it is lower is a dataset effect of roughly the same size as the gap this report is about.</p>
+<p><b>Budget.</b> The published ImageNet-1k numbers are at 200 epochs. The ImageNet-1k rows here are at 50, i.e. a quarter of the cosine, and the curve is still steeply descending. The right reading is: an untuned faithfulness port, with no pretraining, at 25&thinsp;% of the published budget, lands 0.49 bits above the published 3.656 and 0.46 above Flow++'s 3.69. Extrapolating the remaining 150 epochs would be dishonest; the trajectory does not support a prediction, only the observation that the deficit is not catastrophic.</p>
+<p><b>Prior.</b> Jet's published protocol pairs the flow with JetFormer, an autoregressive mixture-of-Gaussians over the latent [11]; the paper's headline numbers include that modelling of <span class="m">z</span>. Every run here uses an isotropic Gaussian prior, which is the flow-only setting and is why the latent NLL term sits near 9.0 bits/dim rather than near the entropy of the data. This affects all rows of this report equally and none of the published ones, so it inflates our BPD relative to a full Jet pipeline by whatever the AR prior would recover — a quantity this project does not measure.</p>
+<p><b>Dequantization.</b> Flow++ uses variational dequantization, Jet uses uniform noise with a per-element correction, and this report follows Jet. Variational dequantization is worth a few hundredths of a bit, in Flow++'s favour, so the Flow++ entries are if anything slightly pessimistic as comparators.</p>
+<p><b>Capacity.</b> The published sweep spans 16–64 couplings and widths 256–768, i.e. up to hundreds of millions of parameters; every run here is a 16-layer, 52 M model. The two published 32&sup2; numbers that ours can be lined up against were produced by models of unknown size, so the CIFAR-10 row (3.9862 versus Flow++'s 3.08 and Jet's 3.018) should be read as “the 52 M rung of this project is 0.9 bits behind a tuned state-of-the-art flow on the same dataset”, not as a failure of the architecture.</p>
+<p>The one comparison this report can make cleanly is internal: at identical data, tokens, parameters, schedule and seed, replacing the transformer conditioner with a faithful MambaVision port costs 0.788 bits/dim and runs 1.84&times; faster per image on the same GPU. That statement needs none of the five separations above, and it is the contribution.</p>
+
+<h2>IX. Threats to validity</h2>
+<p><b>BatchNorm under a large micro-batch.</b> The MambaVision ports are batch-normalised and were trained with 512-sample micro-batches on the 32 GB GPU but 64-sample micro-batches on the 8 GB GPU. The 200-epoch port therefore has its normalisation statistics estimated over a different sample size than its 28-epoch sibling, and its validation numbers at matched epochs differ slightly for that reason alone. The transformer has no batch-normalised layer and is unaffected, which makes this a confound specific to the comparison the report cares about. It cannot be removed without retraining; it is bounded by the observation that the epoch-28 values of the two port runs (4.9648 at 512&times;2 versus 4.7883 at 64&times;16, different schedules) bracket the effect at about 0.18 bits/dim, an order of magnitude below the gap under study.</p>
+<p><b>DropPath removed.</b> The faithful port omits stochastic depth (reference default 0.2, tuned for 300-epoch ImageNet). At 200 epochs on 100,000 images, including it would have changed the regularisation regime and made the port less, not more, comparable to the transformer, which has no such regularisation. This is a deliberate deviation, stated in the port's README.</p>
+<p><b>Coupling composition.</b> The type list (four channel, one spatial) is tiled to 16 layers as 13 channel and 3 spatial couplings, and the projection list is consumed by spatial index, so only checkerboard, inverted checkerboard and vertical stripes are active; the two horizontal-stripe partitions listed in the config are never instantiated at L = 16. Both arms of the main comparison share this, so the comparison is unaffected, but the report cannot claim to have reproduced the paper's 4:1 ratio. At L = 32 (the paper-size configuration that was configured and never trained) all six projections are active and the ratio is 26:6.</p>
+<p><b>One seed.</b> Every run uses seed 0. The 200-epoch pair is converged and flat at the level of 0.002 bits/dim, so the gap's magnitude is not obviously a seed artefact, but no seed sweep exists to bound run-to-run variance. The natural estimate from the two ImageNet-1k resolutions (independent runs of the same architecture differing by 0.021) suggests seed noise below 0.05, again well below 0.788.</p>
+<p><b>Co-tenancy.</b> CIFAR-10's first twenty epochs shared the GPU with an ImageNet run and were 20&thinsp;% slower; all throughput numbers in Table VII were restricted to single-run windows. No BPD number is affected: co-tenancy changes wall time, not the arithmetic.</p>
+<p><b>Unseparated causes.</b> The report shows <i>that</i> the port's volume map is weaker, not <i>why</i>. Candidate causes — the convolutional hierarchical path, BatchNorm vs LayerNorm, the absent positional embedding, the depth distribution inside the coupling, or the clamped windows turning stage-3 attention into a 16-token operation — are not separable from these runs. The experiment that would separate them (a port with LayerNorm and a learned positional embedding but identical SSM geometry, at 200 epochs) has not been run and would cost about 5 GPU-hours.</p>
+
+<h2>X. Conclusions</h2>
+<p>The question was whether a Mamba backbone can replace the transformer inside a Jet coupling without losing likelihood. On the evidence gathered here, at matched parameters, data, schedule and seed, it cannot: a faithful MambaVision port costs 0.788 bits/dim, stable to 0.011 across the last hundred epochs. The decomposition localises the cost precisely. The port's latent is easier to model than the transformer's by 0.065 bits/dim; its log-determinant is 0.853 bits/dim smaller; the gap equals the difference of those two numbers, correlates with the second at &minus;0.985 and with the first at &minus;0.20.</p>
+<p>The volume ceiling of Section II-E turns that localisation into an architectural statement. Because a coupling multiplies by at most 2, an L-layer flow can move at most L/2 bits per dimension, and the port reaches 62.0&thinsp;% of that bound where the transformer reaches 72.6&thinsp;%. The port is not under-optimised — it fits better — it expands less, and the deficit is in the conditioner's scale outputs.</p>
+<p>Three secondary results follow. The swap buys 1.84&times; throughput and 0.6 GiB on the large GPU, and loses that advantage on the small one, where the port's micro-batch no longer fits. The 52 M architecture, unchanged, reaches 3.9862 on CIFAR-10 and 4.15 on ImageNet-1k at a quarter of the published budget, which fixes its position relative to Jet's 3.656 and Flow++'s 3.69 without inviting an extrapolation. And the Mamba coupling proper is not measured, only costed: a pure-PyTorch selective scan runs at 21.4 s per step, which is why the arm that would have answered the most interesting question is four epochs long.</p>
+<p>The next experiment this record argues for is not another dataset. It is a conditioner that keeps MambaVision's geometry but restores LayerNorm, a positional embedding and a scale head with a wider dynamic range, trained for 200 epochs against the same transformer — because if the 0.85-bit log-determinant deficit is a property of the normalisation and the output head rather than of the state-space mixer, a five-hour run would show it.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] L. Dinh, D. Krueger, Y. Bengio, “NICE: Non-linear independent components estimation,” ICLR 2015.</p>
+<p>[2] L. Dinh, J. Sohl-Dickstein, S. Bengio, “Density estimation using Real NVP,” ICLR 2017.</p>
+<p>[3] D. P. Kingma, P. Dhariwal, “Glow: Generative flow with invertible 1&times;1 convolutions,” NeurIPS 2018.</p>
+<p>[4] J. Ho, X. Chen, A. Srinivas, Y. Duan, P. Abbeel, “Flow++: Improving flow-based generative models with variational dequantization and architecture design,” ICML 2019.</p>
+<p>[5] L. Theis, A. van den Oord, M. Bethge, “A note on the evaluation of generative models,” ICLR 2016.</p>
+<p>[6] G. Papamakarios, E. Nalisnick, D. J. Rezende, S. Mohamed, B. Lakshminarayanan, “Normalizing flows for probabilistic modeling and inference,” JMLR 22(57), 2021.</p>
+<p>[7] P. Chrabaszcz, I. Loshchilov, F. Hutter, “A downsampled variant of ImageNet as an alternative to the CIFAR datasets,” arXiv:1707.08819, 2017.</p>
+<p>[8] A. Dosovitskiy et al., “An image is worth 16&times;16 words: Transformers for image recognition at scale,” ICLR 2021.</p>
+<p>[9] A. Gu, T. Dao, “Mamba: Linear-time sequence modeling with selective state spaces,” arXiv:2312.00752, 2023.</p>
+<p>[10] A. Hatamizadeh, J. Kautz, “MambaVision: A hybrid Mamba-Transformer vision backbone,” arXiv:2407.08083, 2024.</p>
+<p>[11] A. Kolesnikov, A. Susano Pinto, M. Tschannen, “Jet: A modern transformer-based normalizing flow,” arXiv:2412.15129, 2024.</p>
+</div>
+
+<h2>Appendix A: Reproducibility</h2>
+<p>Every number in this report is re-derivable from files in the repository. The machine-readable registry is <code>reports/jet_mamba_mambavision_ieee/runs_registry.csv</code> (one row per run, with the source path of every value), the ledger of summary-versus-history disagreements is <code>best_vs_final.csv</code>, and the plotting code is reproduced in <code>FIGURE_SOURCES.md</code>. Per run:</p>
+<pre>config      &lt;arm&gt;/configs/&lt;name&gt;.json
+resolved    outputs/&lt;run&gt;/resolved_config.json
+log         outputs/&lt;run&gt;/train.log        (run start line: params, batch, steps)
+metrics     outputs/&lt;run&gt;/metrics.csv      (per-epoch BPD, NLL, logdet, latent stats)
+summary     outputs/&lt;run&gt;/results.json     (status, elapsed, best)</pre>
+<figure class="wide"><img src="assets/fig11_timeline.png" alt="run timeline">
+<figcaption><b>Fig. 11.</b> When each run actually happened, with bar length equal to reported wall time. The transformer's 200-epoch run is shown as two bars because it spans two machines with an eleven-day gap between them; the bar lengths are the two sessions, not the calendar interval. The December 17–19 block is the JET-protocol campaign on the 32 GB GPU: CIFAR-10, then the two ImageNet-1k arms sequentially, then CelebA.</figcaption></figure>
+
+<p>Launch form, identical for every arm:</p>
+<pre>python &lt;arm&gt;/train.py --config &lt;arm&gt;/configs/&lt;name&gt;.json \
+       --device cuda:0 --resume auto</pre>
+<p>The two runs whose artifacts lived only on the cluster were copied with <code>rsync</code> before this report was written: ImageNet-1k 32&sup2; (50 epochs) and CelebA-32 (121 epochs). The 3-bit CelebA run lives under <code>reports/celeba64_3bit_final/</code> with <code>history.json</code> as its per-epoch record rather than <code>metrics.csv</code>.</p>
+
+<h2>Appendix B: Summary-versus-history audit</h2>
+<p>Each run's <code>results.json</code> stores a best-validation field written during training, and each run's <code>metrics.csv</code> stores every epoch. For fifteen of sixteen runs the two agree to six decimals. One does not: the fast MambaVision arm reports a best of 4.6796 at epoch 25, while its history reaches 4.6625 at epoch 28, so the stored summary is stale by one update. All tables in this report use the minimum over <code>metrics.csv</code>, and this note exists so that a reader comparing a table against a <code>results.json</code> does not conclude that a number is wrong. Three runs have no meaningful best field at all: the two arms that never trained (a Mamba configuration killed at step zero and the paper-size 32-layer configuration that was launched but never completed an epoch) and the CelebA-64 arm, whose run directory holds a report rather than a trainer summary.</p>
+
+<h2>Appendix C: Likelihood conventions in this repository</h2>
+<p>Two conventions coexist and must not be mixed. The dedicated trainers used in this report add the dequantization correction per element, before reduction, and gate themselves against an untrained score below 8.0 bits/dim on 8-bit data. The earliest PyTorch port adds it once after reduction, which shifts every reported BPD by &minus;7&middot;(D&minus;1)/D — &minus;6.9854 for 28&sup2; single-channel digits and &minus;6.9911 for 64&sup2; RGB — and produces negative values that are impossible. Section VII-H gives the corrected MNIST ladder; the two earliest MNIST and MNIST-M runs predate both trainers and carry no documented convention, so they are mentioned here and used nowhere else. Any BPD quoted in this report without an epoch budget and a dataset should be assumed to come from Table III, IV or VI, all of which are on the per-element convention.</p>
+
+<h2>Appendix D: Complete run ledger</h2>
+<p>Every run in this repository that touches the flow, including the ones that never produced a number, so that the record is complete rather than selective. “Ep.” is completed epochs over the configured budget; a dash means no validation epoch was ever written.</p>
+<div class="tabblock">
+<div class="tablecap">TABLE X<br>All sixteen runs</div>
+<table>
+<tr><th class="l">Run</th><th class="l">Conditioner</th><th class="l">Dataset</th><th>Ep.</th><th>Val BPD</th><th class="l">Status</th></tr>
+<tr><td class="l">R1</td><td class="l">ViT 4&times;256, 16L</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>28/200</td><td>3.9955</td><td class="l">stopped mid-cosine; = R2 ep 28</td></tr>
+<tr><td class="l">R2</td><td class="l">ViT 4&times;256, 16L</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>200/200</td><td>3.2049</td><td class="l">finished</td></tr>
+<tr><td class="l">R3</td><td class="l">MV parametric</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>28/28</td><td>4.3748</td><td class="l">finished</td></tr>
+<tr><td class="l">R4</td><td class="l">MV fast</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>28/28</td><td>4.6625</td><td class="l">finished (summary stale)</td></tr>
+<tr><td class="l">R5</td><td class="l">MV faithful</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>28/28</td><td>4.7883</td><td class="l">finished</td></tr>
+<tr><td class="l">R6</td><td class="l">MV faithful</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>200/200</td><td>3.9929</td><td class="l">finished</td></tr>
+<tr><td class="l">R7</td><td class="l">BiMamba 8L, w128</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>4/28</td><td>5.1463</td><td class="l">aborted: 21.4 s/step</td></tr>
+<tr><td class="l">R8</td><td class="l">BiMamba 16L, w256</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>0/200</td><td>&mdash;</td><td class="l">died at step 0</td></tr>
+<tr><td class="l">R9</td><td class="l">ViT 2&times;512, 32L</td><td class="l">Tiny-ImageNet 64&sup2;</td><td>0/200</td><td>&mdash;</td><td class="l">paper-size arm, never ran</td></tr>
+<tr><td class="l">R10</td><td class="l">MV faithful</td><td class="l">CIFAR-10 32&sup2;</td><td>200/200</td><td>3.9862</td><td class="l">finished</td></tr>
+<tr><td class="l">R11</td><td class="l">MV faithful</td><td class="l">ImageNet-1k 64&sup2;</td><td>50/50</td><td>4.1545</td><td class="l">finished</td></tr>
+<tr><td class="l">R12</td><td class="l">MV faithful</td><td class="l">ImageNet-1k 32&sup2;</td><td>50/50</td><td>4.1757</td><td class="l">finished</td></tr>
+<tr><td class="l">R13</td><td class="l">MV faithful</td><td class="l">CelebA 32&sup2;, 8-bit</td><td>121/200</td><td>4.0431</td><td class="l">stopped by operator</td></tr>
+<tr><td class="l">R14</td><td class="l">MV faithful</td><td class="l">CelebA 64&sup2;, 3-bit</td><td>100/100</td><td>0.9386</td><td class="l">finished</td></tr>
+<tr><td class="l">R15</td><td class="l">MV faithful</td><td class="l">CelebA 32&sup2; (4,096 imgs)</td><td>2/2</td><td>8.4464</td><td class="l">smoke test</td></tr>
+<tr><td class="l">R16</td><td class="l">MV faithful</td><td class="l">CelebA 32&sup2;</td><td>20 steps</td><td>&mdash;</td><td class="l">timing probe</td></tr>
+</table>
+<div class="tnote">R15's 8.4464 is close to the 8.55 identity value because two epochs on 4,096 images cannot move the transform; it is reported to show that the numerical gate behaves. R16 exists only to measure step time on the 32 GB GPU (0.70 s per step at 512&times;2, 1,450 img/s) before the CelebA arm was launched. Every row is re-derivable from <code>runs_registry.csv</code>.</div>
+</div>
+
+<h2>Appendix E: Parameter anatomy of one coupling</h2>
+<p>The faithful port at 64&sup2;, layer by layer, as built by <code>MambaVisionDNN</code> with <code>out_dim=48, in_dim=32, dim=26, depths=[1,3,4,4]</code>. Every number is a count of parameters, and the column of totals closes exactly to the reported 3,224,836 per coupling and 51,597,376 for sixteen couplings. Note that all sixteen couplings instantiate the same backbone with the same <code>in_dim=32</code>, including the thirteen channel couplings that only see 24 channels; that is why the arithmetic is a clean multiplication.</p>
+<div class="tabblock">
+<div class="tablecap">TABLE XI<br>One faithful coupling, block by block</div>
+<table>
+<tr><th class="l">Component</th><th>Width</th><th>Count</th><th class="l">Composition</th></tr>
+<tr><td class="l">stem (2 conv, stride 1)</td><td>26</td><td>14,516</td><td class="l">BN 1e-4 + ReLU</td></tr>
+<tr><td class="l">stage 1, 1 ConvBlock</td><td>26</td><td>12,324</td><td class="l">2 conv 3&times;3 + 2 BN</td></tr>
+<tr><td class="l">downsample 1</td><td>26&rarr;52</td><td>12,168</td><td class="l">bare conv, stride 2</td></tr>
+<tr><td class="l">stage 2, 3 ConvBlocks</td><td>52</td><td>146,952</td><td class="l">48,984 each</td></tr>
+<tr><td class="l">downsample 2</td><td>52&rarr;104</td><td>48,672</td><td class="l"></td></tr>
+<tr><td class="l">stage 3, 2 mixers</td><td>104</td><td>222,976</td><td class="l">mixer 24,024 + MLP 87,048 + 2 LN</td></tr>
+<tr><td class="l">stage 3, 2 attention</td><td>104</td><td>262,288</td><td class="l">attn 43,680 (8 heads, head_dim 13) + MLP</td></tr>
+<tr><td class="l">downsample 3</td><td>104&rarr;208</td><td>194,688</td><td class="l"></td></tr>
+<tr><td class="l">stage 4, 2 mixers</td><td>208</td><td>881,088</td><td class="l">mixer 92,560 + MLP 347,152</td></tr>
+<tr><td class="l">stage 4, 2 attention</td><td>208</td><td>1,043,744</td><td class="l">attn 173,888 (16 heads) + MLP</td></tr>
+<tr><td class="l">pre-head BatchNorm</td><td>208</td><td>416</td><td class="l">reference position</td></tr>
+<tr><td class="l">decoder up3 / up2 / up1</td><td>&mdash;</td><td>383,656</td><td class="l">conv 3&times;3 + BN + GELU each</td></tr>
+<tr><td class="l">final LayerNorm2d + 1&times;1 head</td><td>26&rarr;48</td><td>1,348</td><td class="l">head zero-initialised</td></tr>
+<tr><td class="l"><b>Total per coupling</b></td><td></td><td><b>3,224,836</b></td><td class="l">&times;16 = 51,597,376</td></tr>
+</table>
+<div class="tnote">At <code>out_dim=12</code> (32&sup2; arms) only the stem and the head shrink: 3,218,680 per coupling, 51,498,880 for sixteen. The attention counts differ per stage because the head count does (8 at width 104, 16 at width 208), which is the reference's <code>head_dim</code>-preserving scheme.</div>
+</div>
+
+</div>
+</body>
+</html>
