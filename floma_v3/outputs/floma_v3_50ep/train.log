@@ -1,0 +1,1375 @@
+device=cuda:0 amp=True scan=fused noise_max=0.1 clean_prob=0.5
+params: flow=51,599,768 prior=28,230,216 (backbone=21,121,736 local_flow=7,107,456) total=79,829,984
+train images=100000 val images=10000
+steps/epoch=97 x accum=4 effective_batch=1024 epochs=50
+epoch=1/50 step=10/4850 train_bpd=8.5336 clean_bpd=8.5303 prior=1.5393 neg_logdet=0.0000 lr=6.19e-06 step_s=18.28 mem=22.9GB
+epoch=1/50 step=20/4850 train_bpd=8.4264 clean_bpd=8.4248 prior=1.4275 neg_logdet=0.0045 lr=1.24e-05 step_s=18.23 mem=22.9GB
+epoch=1/50 step=30/4850 train_bpd=8.3037 clean_bpd=8.3025 prior=1.2972 neg_logdet=0.0122 lr=1.86e-05 step_s=18.26 mem=22.9GB
+epoch=1/50 step=40/4850 train_bpd=8.1473 clean_bpd=8.1457 prior=1.1421 neg_logdet=0.0108 lr=2.47e-05 step_s=18.24 mem=22.9GB
+epoch=1/50 step=50/4850 train_bpd=7.9437 clean_bpd=7.9405 prior=0.9539 neg_logdet=-0.0045 lr=3.09e-05 step_s=18.26 mem=22.9GB
+epoch=1/50 step=60/4850 train_bpd=7.6984 clean_bpd=7.6936 prior=0.7341 neg_logdet=-0.0301 lr=3.71e-05 step_s=18.22 mem=22.9GB
+epoch=1/50 step=70/4850 train_bpd=7.4222 clean_bpd=7.4115 prior=0.4967 neg_logdet=-0.0689 lr=4.33e-05 step_s=18.22 mem=22.9GB
+epoch=1/50 step=80/4850 train_bpd=7.1301 clean_bpd=7.1115 prior=0.2597 neg_logdet=-0.1239 lr=4.95e-05 step_s=18.28 mem=22.9GB
+epoch=1/50 step=90/4850 train_bpd=6.8396 clean_bpd=6.8096 prior=0.0389 neg_logdet=-0.1936 lr=5.57e-05 step_s=18.21 mem=22.9GB
+epoch=1 done train_bpd=7.7390 val_bpd=6.4499 val_prior=-0.2405 val_neg_logdet=-0.3040 train_seconds=1769.6 val_seconds=71.8
+new best val_bpd=6.4499
+epoch=2/50 step=100/4850 train_bpd=6.4867 clean_bpd=6.4360 prior=-0.2056 neg_logdet=-0.3021 lr=6.19e-05 step_s=18.42 mem=22.9GB
+epoch=2/50 step=110/4850 train_bpd=6.3516 clean_bpd=6.2706 prior=-0.2936 neg_logdet=-0.3492 lr=6.80e-05 step_s=18.23 mem=22.9GB
+epoch=2/50 step=120/4850 train_bpd=6.1742 clean_bpd=6.0528 prior=-0.4107 neg_logdet=-0.4095 lr=7.42e-05 step_s=18.25 mem=22.9GB
+epoch=2/50 step=130/4850 train_bpd=6.0428 clean_bpd=5.8703 prior=-0.4924 neg_logdet=-0.4591 lr=8.04e-05 step_s=18.25 mem=22.9GB
+epoch=2/50 step=140/4850 train_bpd=5.9616 clean_bpd=5.7407 prior=-0.5333 neg_logdet=-0.4995 lr=8.66e-05 step_s=18.25 mem=22.9GB
+epoch=2/50 step=150/4850 train_bpd=5.8980 clean_bpd=5.6504 prior=-0.5694 neg_logdet=-0.5270 lr=9.28e-05 step_s=18.25 mem=22.9GB
+epoch=2/50 step=160/4850 train_bpd=5.8696 clean_bpd=5.5940 prior=-0.5812 neg_logdet=-0.5436 lr=9.90e-05 step_s=18.24 mem=22.9GB
+epoch=2/50 step=170/4850 train_bpd=5.8516 clean_bpd=5.5592 prior=-0.5915 neg_logdet=-0.5512 lr=1.05e-04 step_s=18.23 mem=22.9GB
+epoch=2/50 step=180/4850 train_bpd=5.8454 clean_bpd=5.5585 prior=-0.5897 neg_logdet=-0.5593 lr=1.11e-04 step_s=18.24 mem=22.9GB
+epoch=2/50 step=190/4850 train_bpd=5.8378 clean_bpd=5.5470 prior=-0.5904 neg_logdet=-0.5661 lr=1.18e-04 step_s=18.26 mem=22.9GB
+epoch=2 done train_bpd=5.9925 val_bpd=5.9377 val_prior=-0.4830 val_neg_logdet=-0.5737 train_seconds=1770.3 val_seconds=71.9
+new best val_bpd=5.9377
+epoch=3/50 step=200/4850 train_bpd=5.8772 clean_bpd=5.6022 prior=-0.5455 neg_logdet=-0.5717 lr=1.24e-04 step_s=18.28 mem=22.9GB
+epoch=3/50 step=210/4850 train_bpd=5.9434 clean_bpd=5.6941 prior=-0.4720 neg_logdet=-0.5790 lr=1.30e-04 step_s=18.25 mem=22.9GB
+epoch=3/50 step=220/4850 train_bpd=5.9368 clean_bpd=5.6647 prior=-0.4799 neg_logdet=-0.5777 lr=1.36e-04 step_s=18.27 mem=22.9GB
+epoch=3/50 step=230/4850 train_bpd=5.8966 clean_bpd=5.6258 prior=-0.5135 neg_logdet=-0.5842 lr=1.42e-04 step_s=18.25 mem=22.9GB
+epoch=3/50 step=240/4850 train_bpd=5.9774 clean_bpd=5.7547 prior=-0.4144 neg_logdet=-0.6025 lr=1.48e-04 step_s=18.27 mem=22.9GB
+epoch=3/50 step=250/4850 train_bpd=5.9150 clean_bpd=5.6515 prior=-0.4629 neg_logdet=-0.6164 lr=1.55e-04 step_s=18.24 mem=22.9GB
+epoch=3/50 step=260/4850 train_bpd=5.8998 clean_bpd=5.6454 prior=-0.4751 neg_logdet=-0.6194 lr=1.61e-04 step_s=18.24 mem=22.9GB
+epoch=3/50 step=270/4850 train_bpd=5.9545 clean_bpd=5.6897 prior=-0.4106 neg_logdet=-0.6292 lr=1.67e-04 step_s=18.24 mem=22.9GB
+epoch=3/50 step=280/4850 train_bpd=5.9328 clean_bpd=5.6617 prior=-0.4261 neg_logdet=-0.6354 lr=1.73e-04 step_s=18.26 mem=22.9GB
+epoch=3/50 step=290/4850 train_bpd=5.9355 clean_bpd=5.6782 prior=-0.4146 neg_logdet=-0.6442 lr=1.79e-04 step_s=18.24 mem=22.9GB
+epoch=3 done train_bpd=5.9288 val_bpd=5.8715 val_prior=-0.5219 val_neg_logdet=-0.6010 train_seconds=1770.4 val_seconds=71.8
+new best val_bpd=5.8715
+epoch=4/50 step=300/4850 train_bpd=5.8964 clean_bpd=5.6187 prior=-0.4368 neg_logdet=-0.6611 lr=1.86e-04 step_s=18.28 mem=22.9GB
+epoch=4/50 step=310/4850 train_bpd=5.9111 clean_bpd=5.6628 prior=-0.4140 neg_logdet=-0.6693 lr=1.92e-04 step_s=18.27 mem=22.9GB
+epoch=4/50 step=320/4850 train_bpd=5.9115 clean_bpd=5.6538 prior=-0.3957 neg_logdet=-0.6871 lr=1.98e-04 step_s=18.26 mem=22.9GB
+epoch=4/50 step=330/4850 train_bpd=5.8923 clean_bpd=5.6267 prior=-0.4193 neg_logdet=-0.6827 lr=2.04e-04 step_s=18.25 mem=22.9GB
+epoch=4/50 step=340/4850 train_bpd=5.9093 clean_bpd=5.6532 prior=-0.3893 neg_logdet=-0.6958 lr=2.10e-04 step_s=18.24 mem=22.9GB
+epoch=4/50 step=350/4850 train_bpd=5.9399 clean_bpd=5.6853 prior=-0.3510 neg_logdet=-0.7034 lr=2.16e-04 step_s=18.24 mem=22.9GB
+epoch=4/50 step=360/4850 train_bpd=5.8902 clean_bpd=5.6203 prior=-0.3968 neg_logdet=-0.7074 lr=2.23e-04 step_s=18.25 mem=22.9GB
+epoch=4/50 step=370/4850 train_bpd=5.9118 clean_bpd=5.6548 prior=-0.3638 neg_logdet=-0.7187 lr=2.29e-04 step_s=18.26 mem=22.9GB
+epoch=4/50 step=380/4850 train_bpd=5.8558 clean_bpd=5.5703 prior=-0.4047 neg_logdet=-0.7339 lr=2.35e-04 step_s=18.26 mem=22.9GB
+epoch=4 done train_bpd=5.9066 val_bpd=5.8638 val_prior=-0.4243 val_neg_logdet=-0.7063 train_seconds=1770.8 val_seconds=71.5
+new best val_bpd=5.8638
+epoch=5/50 step=390/4850 train_bpd=5.9775 clean_bpd=5.7407 prior=-0.2805 neg_logdet=-0.7363 lr=2.41e-04 step_s=18.50 mem=22.9GB
+epoch=5/50 step=400/4850 train_bpd=5.9261 clean_bpd=5.6673 prior=-0.3022 neg_logdet=-0.7661 lr=2.47e-04 step_s=18.23 mem=22.9GB
+epoch=5/50 step=410/4850 train_bpd=5.8940 clean_bpd=5.6260 prior=-0.3530 neg_logdet=-0.7474 lr=2.54e-04 step_s=18.26 mem=22.9GB
+epoch=5/50 step=420/4850 train_bpd=5.8792 clean_bpd=5.6145 prior=-0.3442 neg_logdet=-0.7710 lr=2.60e-04 step_s=18.27 mem=22.9GB
+epoch=5/50 step=430/4850 train_bpd=5.8798 clean_bpd=5.6210 prior=-0.3339 neg_logdet=-0.7806 lr=2.66e-04 step_s=18.27 mem=22.9GB
+epoch=5/50 step=440/4850 train_bpd=5.8530 clean_bpd=5.5832 prior=-0.3478 neg_logdet=-0.7935 lr=2.72e-04 step_s=18.26 mem=22.9GB
+epoch=5/50 step=450/4850 train_bpd=5.8533 clean_bpd=5.5896 prior=-0.3321 neg_logdet=-0.8090 lr=2.78e-04 step_s=18.25 mem=22.9GB
+epoch=5/50 step=460/4850 train_bpd=5.8286 clean_bpd=5.5472 prior=-0.3422 neg_logdet=-0.8236 lr=2.85e-04 step_s=18.25 mem=22.9GB
+epoch=5/50 step=470/4850 train_bpd=5.8606 clean_bpd=5.5862 prior=-0.3088 neg_logdet=-0.8249 lr=2.91e-04 step_s=18.27 mem=22.9GB
+epoch=5/50 step=480/4850 train_bpd=5.8257 clean_bpd=5.5522 prior=-0.3149 neg_logdet=-0.8538 lr=2.97e-04 step_s=18.23 mem=22.9GB
+epoch=5 done train_bpd=5.8663 val_bpd=5.7716 val_prior=-0.4195 val_neg_logdet=-0.8032 train_seconds=1771.1 val_seconds=72.0
+new best val_bpd=5.7716
+epoch=6/50 step=490/4850 train_bpd=5.8106 clean_bpd=5.5408 prior=-0.3142 neg_logdet=-0.8696 lr=3.00e-04 step_s=18.30 mem=22.9GB
+epoch=6/50 step=500/4850 train_bpd=5.8128 clean_bpd=5.5348 prior=-0.3106 neg_logdet=-0.8710 lr=3.00e-04 step_s=18.27 mem=22.9GB
+epoch=6/50 step=510/4850 train_bpd=5.7985 clean_bpd=5.5124 prior=-0.3095 neg_logdet=-0.8864 lr=3.00e-04 step_s=18.27 mem=22.9GB
+epoch=6/50 step=520/4850 train_bpd=5.7372 clean_bpd=5.4412 prior=-0.3724 neg_logdet=-0.8847 lr=3.00e-04 step_s=18.27 mem=22.9GB
+epoch=6/50 step=530/4850 train_bpd=5.7416 clean_bpd=5.4460 prior=-0.3391 neg_logdet=-0.9136 lr=3.00e-04 step_s=18.26 mem=22.9GB
+epoch=6/50 step=540/4850 train_bpd=5.7394 clean_bpd=5.4367 prior=-0.3433 neg_logdet=-0.9117 lr=3.00e-04 step_s=18.24 mem=22.9GB
+epoch=6/50 step=550/4850 train_bpd=5.7078 clean_bpd=5.3962 prior=-0.3497 neg_logdet=-0.9369 lr=3.00e-04 step_s=18.25 mem=22.9GB
+epoch=6/50 step=560/4850 train_bpd=5.6925 clean_bpd=5.3824 prior=-0.3607 neg_logdet=-0.9412 lr=3.00e-04 step_s=18.27 mem=22.9GB
+epoch=6/50 step=570/4850 train_bpd=5.6923 clean_bpd=5.3778 prior=-0.3421 neg_logdet=-0.9599 lr=3.00e-04 step_s=18.26 mem=22.9GB
+epoch=6/50 step=580/4850 train_bpd=5.7108 clean_bpd=5.4037 prior=-0.3107 neg_logdet=-0.9728 lr=3.00e-04 step_s=18.26 mem=22.9GB
+epoch=6 done train_bpd=5.7397 val_bpd=5.5181 val_prior=-0.5533 val_neg_logdet=-0.9230 train_seconds=1771.6 val_seconds=71.7
+new best val_bpd=5.5181
+epoch=7/50 step=590/4850 train_bpd=5.6670 clean_bpd=5.3593 prior=-0.3449 neg_logdet=-0.9824 lr=3.00e-04 step_s=18.28 mem=22.9GB
+epoch=7/50 step=600/4850 train_bpd=5.6549 clean_bpd=5.3338 prior=-0.3482 neg_logdet=-0.9912 lr=2.99e-04 step_s=18.26 mem=22.9GB
+epoch=7/50 step=610/4850 train_bpd=5.6154 clean_bpd=5.2731 prior=-0.3773 neg_logdet=-1.0016 lr=2.99e-04 step_s=18.24 mem=22.9GB
+epoch=7/50 step=620/4850 train_bpd=5.6101 clean_bpd=5.2645 prior=-0.3827 neg_logdet=-1.0016 lr=2.99e-04 step_s=18.26 mem=22.9GB
+epoch=7/50 step=630/4850 train_bpd=5.6121 clean_bpd=5.2593 prior=-0.3581 neg_logdet=-1.0241 lr=2.99e-04 step_s=18.22 mem=22.9GB
+epoch=7/50 step=640/4850 train_bpd=5.5882 clean_bpd=5.2463 prior=-0.3685 neg_logdet=-1.0376 lr=2.99e-04 step_s=18.25 mem=22.9GB
+epoch=7/50 step=650/4850 train_bpd=5.5778 clean_bpd=5.2217 prior=-0.3758 neg_logdet=-1.0407 lr=2.99e-04 step_s=18.25 mem=22.9GB
+epoch=7/50 step=660/4850 train_bpd=5.5667 clean_bpd=5.2040 prior=-0.3698 neg_logdet=-1.0579 lr=2.99e-04 step_s=18.25 mem=22.9GB
+epoch=7/50 step=670/4850 train_bpd=5.5597 clean_bpd=5.1958 prior=-0.3742 neg_logdet=-1.0605 lr=2.99e-04 step_s=18.25 mem=22.9GB
+epoch=7 done train_bpd=5.5988 val_bpd=5.3830 val_prior=-0.5976 val_neg_logdet=-1.0138 train_seconds=1770.1 val_seconds=71.6
+new best val_bpd=5.3830
+epoch=8/50 step=680/4850 train_bpd=5.5470 clean_bpd=5.2050 prior=-0.3694 neg_logdet=-1.0780 lr=2.99e-04 step_s=18.74 mem=22.9GB
+epoch=8/50 step=690/4850 train_bpd=5.5360 clean_bpd=5.1725 prior=-0.3820 neg_logdet=-1.0763 lr=2.98e-04 step_s=18.24 mem=22.9GB
+epoch=8/50 step=700/4850 train_bpd=5.5350 clean_bpd=5.1613 prior=-0.3739 neg_logdet=-1.0855 lr=2.98e-04 step_s=18.29 mem=22.9GB
+epoch=8/50 step=710/4850 train_bpd=5.5104 clean_bpd=5.1292 prior=-0.3915 neg_logdet=-1.0925 lr=2.98e-04 step_s=18.25 mem=22.9GB
+epoch=8/50 step=720/4850 train_bpd=5.5009 clean_bpd=5.1208 prior=-0.3762 neg_logdet=-1.1172 lr=2.98e-04 step_s=18.25 mem=22.9GB
+epoch=8/50 step=730/4850 train_bpd=5.5040 clean_bpd=5.1246 prior=-0.3594 neg_logdet=-1.1309 lr=2.98e-04 step_s=18.26 mem=22.9GB
+epoch=8/50 step=740/4850 train_bpd=5.4908 clean_bpd=5.1148 prior=-0.3650 neg_logdet=-1.1386 lr=2.97e-04 step_s=18.27 mem=22.9GB
+epoch=8/50 step=750/4850 train_bpd=5.4781 clean_bpd=5.0731 prior=-0.3855 neg_logdet=-1.1308 lr=2.97e-04 step_s=18.26 mem=22.9GB
+epoch=8/50 step=760/4850 train_bpd=5.4906 clean_bpd=5.1118 prior=-0.3593 neg_logdet=-1.1444 lr=2.97e-04 step_s=18.26 mem=22.9GB
+epoch=8/50 step=770/4850 train_bpd=5.4667 clean_bpd=5.0607 prior=-0.3716 neg_logdet=-1.1561 lr=2.97e-04 step_s=18.26 mem=22.9GB
+epoch=8 done train_bpd=5.5003 val_bpd=5.2949 val_prior=-0.5511 val_neg_logdet=-1.1484 train_seconds=1771.7 val_seconds=71.7
+new best val_bpd=5.2949
+epoch=9/50 step=780/4850 train_bpd=5.4887 clean_bpd=5.0819 prior=-0.3365 neg_logdet=-1.1692 lr=2.97e-04 step_s=18.32 mem=22.9GB
+epoch=9/50 step=790/4850 train_bpd=5.4834 clean_bpd=5.0794 prior=-0.3369 neg_logdet=-1.1740 lr=2.96e-04 step_s=18.29 mem=22.9GB
+epoch=9/50 step=800/4850 train_bpd=5.4566 clean_bpd=5.0438 prior=-0.3601 neg_logdet=-1.1776 lr=2.96e-04 step_s=18.25 mem=22.9GB
+epoch=9/50 step=810/4850 train_bpd=5.4279 clean_bpd=5.0270 prior=-0.3783 neg_logdet=-1.1881 lr=2.96e-04 step_s=18.24 mem=22.9GB
+epoch=9/50 step=820/4850 train_bpd=5.4476 clean_bpd=5.0395 prior=-0.3542 neg_logdet=-1.1926 lr=2.96e-04 step_s=18.27 mem=22.9GB
+epoch=9/50 step=830/4850 train_bpd=5.4221 clean_bpd=5.0056 prior=-0.3743 neg_logdet=-1.1979 lr=2.95e-04 step_s=18.25 mem=22.9GB
+epoch=9/50 step=840/4850 train_bpd=5.4413 clean_bpd=5.0374 prior=-0.3426 neg_logdet=-1.2104 lr=2.95e-04 step_s=18.26 mem=22.9GB
+epoch=9/50 step=850/4850 train_bpd=5.4284 clean_bpd=4.9995 prior=-0.3550 neg_logdet=-1.2109 lr=2.95e-04 step_s=18.27 mem=22.9GB
+epoch=9/50 step=860/4850 train_bpd=5.3743 clean_bpd=4.9512 prior=-0.3895 neg_logdet=-1.2305 lr=2.95e-04 step_s=18.25 mem=22.9GB
+epoch=9/50 step=870/4850 train_bpd=5.3800 clean_bpd=4.9516 prior=-0.3849 neg_logdet=-1.2295 lr=2.94e-04 step_s=18.26 mem=22.9GB
+epoch=9 done train_bpd=5.4295 val_bpd=5.1251 val_prior=-0.6538 val_neg_logdet=-1.2154 train_seconds=1771.1 val_seconds=71.6
+new best val_bpd=5.1251
+epoch=10/50 step=880/4850 train_bpd=5.3917 clean_bpd=4.9642 prior=-0.3455 neg_logdet=-1.2571 lr=2.94e-04 step_s=18.32 mem=22.9GB
+epoch=10/50 step=890/4850 train_bpd=5.3995 clean_bpd=4.9794 prior=-0.3374 neg_logdet=-1.2575 lr=2.94e-04 step_s=18.24 mem=22.9GB
+epoch=10/50 step=900/4850 train_bpd=5.3829 clean_bpd=4.9534 prior=-0.3663 neg_logdet=-1.2451 lr=2.93e-04 step_s=18.27 mem=22.9GB
+epoch=10/50 step=910/4850 train_bpd=5.3738 clean_bpd=4.9344 prior=-0.3535 neg_logdet=-1.2670 lr=2.93e-04 step_s=18.26 mem=22.9GB
+epoch=10/50 step=920/4850 train_bpd=5.3658 clean_bpd=4.9265 prior=-0.3588 neg_logdet=-1.2698 lr=2.93e-04 step_s=18.25 mem=22.9GB
+epoch=10/50 step=930/4850 train_bpd=5.3659 clean_bpd=4.9276 prior=-0.3521 neg_logdet=-1.2764 lr=2.92e-04 step_s=18.25 mem=22.9GB
+epoch=10/50 step=940/4850 train_bpd=5.3576 clean_bpd=4.9031 prior=-0.3496 neg_logdet=-1.2872 lr=2.92e-04 step_s=18.26 mem=22.9GB
+epoch=10/50 step=950/4850 train_bpd=5.3792 clean_bpd=4.9344 prior=-0.3326 neg_logdet=-1.2826 lr=2.92e-04 step_s=18.24 mem=22.9GB
+epoch=10/50 step=960/4850 train_bpd=5.3595 clean_bpd=4.9014 prior=-0.3387 neg_logdet=-1.2961 lr=2.91e-04 step_s=18.27 mem=22.9GB
+epoch=10/50 step=970/4850 train_bpd=5.3180 clean_bpd=4.8583 prior=-0.3814 neg_logdet=-1.2950 lr=2.91e-04 step_s=18.26 mem=22.9GB
+epoch=10 done train_bpd=5.3687 val_bpd=1074.7503 val_prior=1069.0018 val_neg_logdet=-1.2458 train_seconds=1771.3 val_seconds=71.3
+epoch=11/50 step=980/4850 train_bpd=5.3263 clean_bpd=4.8771 prior=-0.3693 neg_logdet=-1.2988 lr=2.91e-04 step_s=18.30 mem=22.9GB
+epoch=11/50 step=990/4850 train_bpd=5.3231 clean_bpd=4.8670 prior=-0.3519 neg_logdet=-1.3193 lr=2.90e-04 step_s=18.25 mem=22.9GB
+epoch=11/50 step=1000/4850 train_bpd=5.3144 clean_bpd=4.8485 prior=-0.3640 neg_logdet=-1.3160 lr=2.90e-04 step_s=18.24 mem=22.9GB
+epoch=11/50 step=1010/4850 train_bpd=5.3274 clean_bpd=4.8635 prior=-0.3527 neg_logdet=-1.3142 lr=2.89e-04 step_s=18.26 mem=22.9GB
+epoch=11/50 step=1020/4850 train_bpd=5.2933 clean_bpd=4.8245 prior=-0.3705 neg_logdet=-1.3306 lr=2.89e-04 step_s=18.27 mem=22.9GB
+epoch=11/50 step=1030/4850 train_bpd=5.2678 clean_bpd=4.7775 prior=-0.4015 neg_logdet=-1.3251 lr=2.89e-04 step_s=18.25 mem=22.9GB
+epoch=11/50 step=1040/4850 train_bpd=5.2837 clean_bpd=4.8060 prior=-0.3733 neg_logdet=-1.3373 lr=2.88e-04 step_s=18.26 mem=22.9GB
+epoch=11/50 step=1050/4850 train_bpd=5.2725 clean_bpd=4.7911 prior=-0.3542 neg_logdet=-1.3677 lr=2.88e-04 step_s=18.27 mem=22.9GB
+epoch=11/50 step=1060/4850 train_bpd=5.2839 clean_bpd=4.7918 prior=-0.3544 neg_logdet=-1.3560 lr=2.87e-04 step_s=18.27 mem=22.9GB
+epoch=11 done train_bpd=5.2964 val_bpd=4.9378 val_prior=-0.7139 val_neg_logdet=-1.3427 train_seconds=1771.7 val_seconds=71.3
+new best val_bpd=4.9378
+epoch=12/50 step=1070/4850 train_bpd=5.2626 clean_bpd=4.7480 prior=-0.3707 neg_logdet=-1.3611 lr=2.87e-04 step_s=18.34 mem=22.9GB
+epoch=12/50 step=1080/4850 train_bpd=5.2528 clean_bpd=4.7755 prior=-0.3784 neg_logdet=-1.3632 lr=2.86e-04 step_s=18.26 mem=22.9GB
+epoch=12/50 step=1090/4850 train_bpd=5.2510 clean_bpd=4.7738 prior=-0.3732 neg_logdet=-1.3702 lr=2.86e-04 step_s=18.28 mem=22.9GB
+epoch=12/50 step=1100/4850 train_bpd=5.2716 clean_bpd=4.7818 prior=-0.3408 neg_logdet=-1.3820 lr=2.86e-04 step_s=18.26 mem=22.9GB
+epoch=12/50 step=1110/4850 train_bpd=5.2605 clean_bpd=4.7674 prior=-0.3447 neg_logdet=-1.3891 lr=2.85e-04 step_s=18.27 mem=22.9GB
+epoch=12/50 step=1120/4850 train_bpd=5.2506 clean_bpd=4.7422 prior=-0.3512 neg_logdet=-1.3925 lr=2.85e-04 step_s=18.26 mem=22.9GB
+epoch=12/50 step=1130/4850 train_bpd=5.2396 clean_bpd=4.7345 prior=-0.3533 neg_logdet=-1.4014 lr=2.84e-04 step_s=18.25 mem=22.9GB
+epoch=12/50 step=1140/4850 train_bpd=5.2254 clean_bpd=4.7325 prior=-0.3589 neg_logdet=-1.4101 lr=2.84e-04 step_s=18.27 mem=22.9GB
+epoch=12/50 step=1150/4850 train_bpd=5.2200 clean_bpd=4.7156 prior=-0.3530 neg_logdet=-1.4214 lr=2.83e-04 step_s=18.25 mem=22.9GB
+epoch=12/50 step=1160/4850 train_bpd=5.2093 clean_bpd=4.7040 prior=-0.3610 neg_logdet=-1.4240 lr=2.83e-04 step_s=18.26 mem=22.9GB
+epoch=12 done train_bpd=5.2417 val_bpd=4.8403 val_prior=-0.7362 val_neg_logdet=-1.4179 train_seconds=1771.8 val_seconds=71.7
+new best val_bpd=4.8403
+epoch=13/50 step=1170/4850 train_bpd=5.1983 clean_bpd=4.7041 prior=-0.3731 neg_logdet=-1.4229 lr=2.82e-04 step_s=18.32 mem=22.9GB
+epoch=13/50 step=1180/4850 train_bpd=5.2115 clean_bpd=4.7039 prior=-0.3555 neg_logdet=-1.4274 lr=2.82e-04 step_s=18.26 mem=22.9GB
+epoch=13/50 step=1190/4850 train_bpd=5.2190 clean_bpd=4.7150 prior=-0.3366 neg_logdet=-1.4387 lr=2.81e-04 step_s=18.28 mem=22.9GB
+epoch=13/50 step=1200/4850 train_bpd=5.1997 clean_bpd=4.6836 prior=-0.3580 neg_logdet=-1.4367 lr=2.81e-04 step_s=18.25 mem=22.9GB
+epoch=13/50 step=1210/4850 train_bpd=5.1954 clean_bpd=4.6645 prior=-0.3573 neg_logdet=-1.4417 lr=2.80e-04 step_s=18.26 mem=22.9GB
+epoch=13/50 step=1220/4850 train_bpd=5.1846 clean_bpd=4.6623 prior=-0.3529 neg_logdet=-1.4569 lr=2.79e-04 step_s=18.27 mem=22.9GB
+epoch=13/50 step=1230/4850 train_bpd=5.1949 clean_bpd=4.6719 prior=-0.3364 neg_logdet=-1.4630 lr=2.79e-04 step_s=18.25 mem=22.9GB
+epoch=13/50 step=1240/4850 train_bpd=5.1645 clean_bpd=4.6570 prior=-0.3676 neg_logdet=-1.4622 lr=2.78e-04 step_s=18.26 mem=22.9GB
+epoch=13/50 step=1250/4850 train_bpd=5.1829 clean_bpd=4.6580 prior=-0.3423 neg_logdet=-1.4692 lr=2.78e-04 step_s=18.26 mem=22.9GB
+epoch=13/50 step=1260/4850 train_bpd=5.1801 clean_bpd=4.6447 prior=-0.3404 neg_logdet=-1.4739 lr=2.77e-04 step_s=18.26 mem=22.9GB
+epoch=13 done train_bpd=5.1926 val_bpd=4.7733 val_prior=-0.7467 val_neg_logdet=-1.4744 train_seconds=1771.5 val_seconds=71.4
+new best val_bpd=4.7733
+epoch=14/50 step=1270/4850 train_bpd=5.1653 clean_bpd=4.6306 prior=-0.3556 neg_logdet=-1.4734 lr=2.77e-04 step_s=18.27 mem=22.9GB
+epoch=14/50 step=1280/4850 train_bpd=5.1471 clean_bpd=4.6117 prior=-0.3749 neg_logdet=-1.4724 lr=2.76e-04 step_s=18.27 mem=22.9GB
+epoch=14/50 step=1290/4850 train_bpd=5.1813 clean_bpd=4.6550 prior=-0.3321 neg_logdet=-1.4810 lr=2.76e-04 step_s=18.26 mem=22.9GB
+epoch=14/50 step=1300/4850 train_bpd=5.1538 clean_bpd=4.6296 prior=-0.3424 neg_logdet=-1.4982 lr=2.75e-04 step_s=18.25 mem=22.9GB
+epoch=14/50 step=1310/4850 train_bpd=5.1534 clean_bpd=4.6242 prior=-0.3418 neg_logdet=-1.4991 lr=2.74e-04 step_s=18.23 mem=22.9GB
+epoch=14/50 step=1320/4850 train_bpd=5.1285 clean_bpd=4.5786 prior=-0.3758 neg_logdet=-1.4900 lr=2.74e-04 step_s=18.27 mem=22.9GB
+epoch=14/50 step=1330/4850 train_bpd=5.1608 clean_bpd=4.6191 prior=-0.3140 neg_logdet=-1.5195 lr=2.73e-04 step_s=18.25 mem=22.9GB
+epoch=14/50 step=1340/4850 train_bpd=5.1411 clean_bpd=4.6006 prior=-0.3267 neg_logdet=-1.5266 lr=2.72e-04 step_s=18.28 mem=22.9GB
+epoch=14/50 step=1350/4850 train_bpd=5.1380 clean_bpd=4.5782 prior=-0.3430 neg_logdet=-1.5134 lr=2.72e-04 step_s=18.26 mem=22.9GB
+epoch=14 done train_bpd=5.1496 val_bpd=4.7063 val_prior=-0.7127 val_neg_logdet=-1.5754 train_seconds=1771.2 val_seconds=71.6
+new best val_bpd=4.7063
+epoch=15/50 step=1360/4850 train_bpd=5.1430 clean_bpd=4.5741 prior=-0.3298 neg_logdet=-1.5216 lr=2.71e-04 step_s=18.50 mem=22.9GB
+epoch=15/50 step=1370/4850 train_bpd=5.1201 clean_bpd=4.5759 prior=-0.3470 neg_logdet=-1.5273 lr=2.71e-04 step_s=18.23 mem=22.9GB
+epoch=15/50 step=1380/4850 train_bpd=5.1203 clean_bpd=4.5687 prior=-0.3555 neg_logdet=-1.5186 lr=2.70e-04 step_s=18.29 mem=22.9GB
+epoch=15/50 step=1390/4850 train_bpd=5.1258 clean_bpd=4.5716 prior=-0.3380 neg_logdet=-1.5306 lr=2.69e-04 step_s=18.25 mem=22.9GB
+epoch=15/50 step=1400/4850 train_bpd=5.1537 clean_bpd=4.5865 prior=-0.3016 neg_logdet=-1.5391 lr=2.69e-04 step_s=18.25 mem=22.9GB
+epoch=15/50 step=1410/4850 train_bpd=5.1309 clean_bpd=4.5724 prior=-0.3222 neg_logdet=-1.5413 lr=2.68e-04 step_s=18.26 mem=22.9GB
+epoch=15/50 step=1420/4850 train_bpd=5.0900 clean_bpd=4.5334 prior=-0.3482 neg_logdet=-1.5562 lr=2.67e-04 step_s=18.24 mem=22.9GB
+epoch=15/50 step=1430/4850 train_bpd=5.0931 clean_bpd=4.5215 prior=-0.3446 neg_logdet=-1.5567 lr=2.67e-04 step_s=18.27 mem=22.9GB
+epoch=15/50 step=1440/4850 train_bpd=5.1049 clean_bpd=4.5284 prior=-0.3373 neg_logdet=-1.5521 lr=2.66e-04 step_s=18.24 mem=22.9GB
+epoch=15/50 step=1450/4850 train_bpd=5.0696 clean_bpd=4.4864 prior=-0.3580 neg_logdet=-1.5668 lr=2.65e-04 step_s=18.24 mem=22.9GB
+epoch=15 done train_bpd=5.1114 val_bpd=4.6543 val_prior=-0.7244 val_neg_logdet=-1.6157 train_seconds=1771.1 val_seconds=71.5
+new best val_bpd=4.6543
+epoch=16/50 step=1460/4850 train_bpd=5.1036 clean_bpd=4.5280 prior=-0.3302 neg_logdet=-1.5606 lr=2.65e-04 step_s=18.34 mem=22.9GB
+epoch=16/50 step=1470/4850 train_bpd=5.1002 clean_bpd=4.5392 prior=-0.3268 neg_logdet=-1.5673 lr=2.64e-04 step_s=18.25 mem=22.9GB
+epoch=16/50 step=1480/4850 train_bpd=5.0518 clean_bpd=4.4816 prior=-0.3560 neg_logdet=-1.5866 lr=2.63e-04 step_s=18.28 mem=22.9GB
+epoch=16/50 step=1490/4850 train_bpd=5.0540 clean_bpd=4.4992 prior=-0.3603 neg_logdet=-1.5800 lr=2.62e-04 step_s=18.26 mem=22.9GB
+epoch=16/50 step=1500/4850 train_bpd=5.0724 clean_bpd=4.4883 prior=-0.3378 neg_logdet=-1.5841 lr=2.62e-04 step_s=18.27 mem=22.9GB
+epoch=16/50 step=1510/4850 train_bpd=5.0572 clean_bpd=4.4759 prior=-0.3393 neg_logdet=-1.5978 lr=2.61e-04 step_s=18.26 mem=22.9GB
+epoch=16/50 step=1520/4850 train_bpd=5.0586 clean_bpd=4.4767 prior=-0.3411 neg_logdet=-1.5946 lr=2.60e-04 step_s=18.26 mem=22.9GB
+epoch=16/50 step=1530/4850 train_bpd=5.0713 clean_bpd=4.4889 prior=-0.3355 neg_logdet=-1.5875 lr=2.60e-04 step_s=18.27 mem=22.9GB
+epoch=16/50 step=1540/4850 train_bpd=5.0493 clean_bpd=4.4762 prior=-0.3423 neg_logdet=-1.6027 lr=2.59e-04 step_s=18.28 mem=22.9GB
+epoch=16/50 step=1550/4850 train_bpd=5.0511 clean_bpd=4.4728 prior=-0.3260 neg_logdet=-1.6173 lr=2.58e-04 step_s=18.25 mem=22.9GB
+epoch=16 done train_bpd=5.0656 val_bpd=4.6511 val_prior=-0.7073 val_neg_logdet=-1.6359 train_seconds=1772.2 val_seconds=72.0
+new best val_bpd=4.6511
+epoch=17/50 step=1560/4850 train_bpd=5.0462 clean_bpd=4.4428 prior=-0.3391 neg_logdet=-1.6091 lr=2.57e-04 step_s=18.30 mem=22.9GB
+epoch=17/50 step=1570/4850 train_bpd=5.0312 clean_bpd=4.4459 prior=-0.3509 neg_logdet=-1.6123 lr=2.57e-04 step_s=18.26 mem=22.9GB
+epoch=17/50 step=1580/4850 train_bpd=5.0365 clean_bpd=4.4571 prior=-0.3333 neg_logdet=-1.6246 lr=2.56e-04 step_s=18.28 mem=22.9GB
+epoch=17/50 step=1590/4850 train_bpd=5.0543 clean_bpd=4.4665 prior=-0.3180 neg_logdet=-1.6221 lr=2.55e-04 step_s=18.24 mem=22.9GB
+epoch=17/50 step=1600/4850 train_bpd=5.0621 clean_bpd=4.4790 prior=-0.3053 neg_logdet=-1.6270 lr=2.54e-04 step_s=18.26 mem=22.9GB
+epoch=17/50 step=1610/4850 train_bpd=5.0509 clean_bpd=4.4508 prior=-0.3164 neg_logdet=-1.6271 lr=2.53e-04 step_s=18.27 mem=22.9GB
+epoch=17/50 step=1620/4850 train_bpd=5.0225 clean_bpd=4.4282 prior=-0.3405 neg_logdet=-1.6313 lr=2.53e-04 step_s=18.27 mem=22.9GB
+epoch=17/50 step=1630/4850 train_bpd=5.0167 clean_bpd=4.4082 prior=-0.3429 neg_logdet=-1.6347 lr=2.52e-04 step_s=18.25 mem=22.9GB
+epoch=17/50 step=1640/4850 train_bpd=5.0208 clean_bpd=4.4082 prior=-0.3193 neg_logdet=-1.6543 lr=2.51e-04 step_s=18.25 mem=22.9GB
+epoch=17 done train_bpd=5.0354 val_bpd=4.5699 val_prior=-0.7540 val_neg_logdet=-1.6705 train_seconds=1771.3 val_seconds=72.0
+new best val_bpd=4.5699
+epoch=18/50 step=1650/4850 train_bpd=5.0327 clean_bpd=4.4251 prior=-0.3156 neg_logdet=-1.6460 lr=2.50e-04 step_s=18.56 mem=22.9GB
+epoch=18/50 step=1660/4850 train_bpd=5.0368 clean_bpd=4.4225 prior=-0.3115 neg_logdet=-1.6460 lr=2.49e-04 step_s=18.27 mem=22.9GB
+epoch=18/50 step=1670/4850 train_bpd=5.0107 clean_bpd=4.4306 prior=-0.3450 neg_logdet=-1.6387 lr=2.49e-04 step_s=18.27 mem=22.9GB
+epoch=18/50 step=1680/4850 train_bpd=5.0310 clean_bpd=4.4284 prior=-0.3158 neg_logdet=-1.6476 lr=2.48e-04 step_s=18.24 mem=22.9GB
+epoch=18/50 step=1690/4850 train_bpd=4.9960 clean_bpd=4.3756 prior=-0.3475 neg_logdet=-1.6508 lr=2.47e-04 step_s=18.26 mem=22.9GB
+epoch=18/50 step=1700/4850 train_bpd=4.9915 clean_bpd=4.3621 prior=-0.3517 neg_logdet=-1.6511 lr=2.46e-04 step_s=18.26 mem=22.9GB
+epoch=18/50 step=1710/4850 train_bpd=4.9943 clean_bpd=4.3708 prior=-0.3497 neg_logdet=-1.6503 lr=2.45e-04 step_s=18.26 mem=22.9GB
+epoch=18/50 step=1720/4850 train_bpd=4.9943 clean_bpd=4.3839 prior=-0.3374 neg_logdet=-1.6627 lr=2.45e-04 step_s=18.25 mem=22.9GB
+epoch=18/50 step=1730/4850 train_bpd=4.9861 clean_bpd=4.3725 prior=-0.3409 neg_logdet=-1.6674 lr=2.44e-04 step_s=18.26 mem=22.9GB
+epoch=18/50 step=1740/4850 train_bpd=5.0008 clean_bpd=4.3706 prior=-0.3295 neg_logdet=-1.6641 lr=2.43e-04 step_s=18.26 mem=22.9GB
+epoch=18 done train_bpd=5.0050 val_bpd=4.5482 val_prior=-0.7447 val_neg_logdet=-1.7014 train_seconds=1771.3 val_seconds=71.6
+new best val_bpd=4.5482
+epoch=19/50 step=1750/4850 train_bpd=5.0087 clean_bpd=4.3841 prior=-0.3137 neg_logdet=-1.6720 lr=2.42e-04 step_s=18.36 mem=22.9GB
+epoch=19/50 step=1760/4850 train_bpd=4.9820 clean_bpd=4.3532 prior=-0.3383 neg_logdet=-1.6740 lr=2.41e-04 step_s=18.26 mem=22.9GB
+epoch=19/50 step=1770/4850 train_bpd=4.9962 clean_bpd=4.3730 prior=-0.3265 neg_logdet=-1.6716 lr=2.40e-04 step_s=18.27 mem=22.9GB
+epoch=19/50 step=1780/4850 train_bpd=4.9844 clean_bpd=4.3565 prior=-0.3312 neg_logdet=-1.6787 lr=2.39e-04 step_s=18.27 mem=22.9GB
+epoch=19/50 step=1790/4850 train_bpd=4.9739 clean_bpd=4.3534 prior=-0.3415 neg_logdet=-1.6790 lr=2.39e-04 step_s=18.26 mem=22.9GB
+epoch=19/50 step=1800/4850 train_bpd=4.9656 clean_bpd=4.3557 prior=-0.3414 neg_logdet=-1.6873 lr=2.38e-04 step_s=18.26 mem=22.9GB
+epoch=19/50 step=1810/4850 train_bpd=4.9774 clean_bpd=4.3715 prior=-0.3257 neg_logdet=-1.6913 lr=2.37e-04 step_s=18.28 mem=22.9GB
+epoch=19/50 step=1820/4850 train_bpd=4.9695 clean_bpd=4.3393 prior=-0.3253 neg_logdet=-1.6995 lr=2.36e-04 step_s=18.28 mem=22.9GB
+epoch=19/50 step=1830/4850 train_bpd=4.9661 clean_bpd=4.3321 prior=-0.3344 neg_logdet=-1.6939 lr=2.35e-04 step_s=18.27 mem=22.9GB
+epoch=19/50 step=1840/4850 train_bpd=4.9487 clean_bpd=4.3145 prior=-0.3508 neg_logdet=-1.6949 lr=2.34e-04 step_s=18.25 mem=22.9GB
+epoch=19 done train_bpd=4.9745 val_bpd=4.5458 val_prior=-0.7080 val_neg_logdet=-1.7405 train_seconds=1771.9 val_seconds=71.7
+new best val_bpd=4.5458
+epoch=20/50 step=1850/4850 train_bpd=4.9505 clean_bpd=4.3070 prior=-0.3437 neg_logdet=-1.7001 lr=2.33e-04 step_s=18.31 mem=22.9GB
+epoch=20/50 step=1860/4850 train_bpd=4.9530 clean_bpd=4.3175 prior=-0.3446 neg_logdet=-1.6967 lr=2.32e-04 step_s=18.30 mem=22.9GB
+epoch=20/50 step=1870/4850 train_bpd=4.9586 clean_bpd=4.3085 prior=-0.3348 neg_logdet=-1.7010 lr=2.31e-04 step_s=18.26 mem=22.9GB
+epoch=20/50 step=1880/4850 train_bpd=4.9683 clean_bpd=4.3413 prior=-0.3232 neg_logdet=-1.7029 lr=2.31e-04 step_s=18.26 mem=22.9GB
+epoch=20/50 step=1890/4850 train_bpd=4.9689 clean_bpd=4.3222 prior=-0.3188 neg_logdet=-1.7067 lr=2.30e-04 step_s=18.26 mem=22.9GB
+epoch=20/50 step=1900/4850 train_bpd=4.9574 clean_bpd=4.3162 prior=-0.3276 neg_logdet=-1.7094 lr=2.29e-04 step_s=18.27 mem=22.9GB
+epoch=20/50 step=1910/4850 train_bpd=4.9502 clean_bpd=4.3150 prior=-0.3235 neg_logdet=-1.7206 lr=2.28e-04 step_s=18.24 mem=22.9GB
+epoch=20/50 step=1920/4850 train_bpd=4.9508 clean_bpd=4.2999 prior=-0.3118 neg_logdet=-1.7318 lr=2.27e-04 step_s=18.25 mem=22.9GB
+epoch=20/50 step=1930/4850 train_bpd=4.9311 clean_bpd=4.2841 prior=-0.3328 neg_logdet=-1.7304 lr=2.26e-04 step_s=18.28 mem=22.9GB
+epoch=20/50 step=1940/4850 train_bpd=4.9340 clean_bpd=4.2841 prior=-0.3348 neg_logdet=-1.7256 lr=2.25e-04 step_s=18.23 mem=22.9GB
+epoch=20 done train_bpd=4.9523 val_bpd=4.4702 val_prior=-0.7426 val_neg_logdet=-1.7815 train_seconds=1771.9 val_seconds=71.6
+new best val_bpd=4.4702
+epoch=21/50 step=1950/4850 train_bpd=4.9242 clean_bpd=4.2767 prior=-0.3408 neg_logdet=-1.7294 lr=2.24e-04 step_s=18.31 mem=22.9GB
+epoch=21/50 step=1960/4850 train_bpd=4.9353 clean_bpd=4.2913 prior=-0.3294 neg_logdet=-1.7296 lr=2.23e-04 step_s=18.24 mem=22.9GB
+epoch=21/50 step=1970/4850 train_bpd=4.9457 clean_bpd=4.2960 prior=-0.3174 neg_logdet=-1.7312 lr=2.22e-04 step_s=18.25 mem=22.9GB
+epoch=21/50 step=1980/4850 train_bpd=4.9490 clean_bpd=4.2923 prior=-0.3159 neg_logdet=-1.7295 lr=2.21e-04 step_s=18.27 mem=22.9GB
+epoch=21/50 step=1990/4850 train_bpd=4.9311 clean_bpd=4.2774 prior=-0.3293 neg_logdet=-1.7339 lr=2.20e-04 step_s=18.26 mem=22.9GB
+epoch=21/50 step=2000/4850 train_bpd=4.9279 clean_bpd=4.2653 prior=-0.3312 neg_logdet=-1.7353 lr=2.19e-04 step_s=18.25 mem=22.9GB
+epoch=21/50 step=2010/4850 train_bpd=4.9200 clean_bpd=4.2462 prior=-0.3328 neg_logdet=-1.7415 lr=2.18e-04 step_s=18.26 mem=22.9GB
+epoch=21/50 step=2020/4850 train_bpd=4.9146 clean_bpd=4.2415 prior=-0.3339 neg_logdet=-1.7458 lr=2.17e-04 step_s=18.27 mem=22.9GB
+epoch=21/50 step=2030/4850 train_bpd=4.9343 clean_bpd=4.2593 prior=-0.3231 neg_logdet=-1.7369 lr=2.16e-04 step_s=18.27 mem=22.9GB
+epoch=21 done train_bpd=4.9299 val_bpd=4.6143 val_prior=-0.5565 val_neg_logdet=-1.8235 train_seconds=1771.5 val_seconds=72.1
+epoch=22/50 step=2040/4850 train_bpd=4.9160 clean_bpd=4.2721 prior=-0.3203 neg_logdet=-1.7581 lr=2.15e-04 step_s=18.39 mem=22.9GB
+epoch=22/50 step=2050/4850 train_bpd=4.9225 clean_bpd=4.2509 prior=-0.3174 neg_logdet=-1.7544 lr=2.14e-04 step_s=18.26 mem=22.9GB
+epoch=22/50 step=2060/4850 train_bpd=4.9155 clean_bpd=4.2547 prior=-0.3284 neg_logdet=-1.7505 lr=2.14e-04 step_s=18.29 mem=22.9GB
+epoch=22/50 step=2070/4850 train_bpd=4.9013 clean_bpd=4.2462 prior=-0.3362 neg_logdet=-1.7568 lr=2.13e-04 step_s=18.27 mem=22.9GB
+epoch=22/50 step=2080/4850 train_bpd=4.9131 clean_bpd=4.2590 prior=-0.3188 neg_logdet=-1.7624 lr=2.12e-04 step_s=18.26 mem=22.9GB
+epoch=22/50 step=2090/4850 train_bpd=4.8910 clean_bpd=4.2380 prior=-0.3365 neg_logdet=-1.7668 lr=2.11e-04 step_s=18.25 mem=22.9GB
+epoch=22/50 step=2100/4850 train_bpd=4.9002 clean_bpd=4.2360 prior=-0.3354 neg_logdet=-1.7588 lr=2.10e-04 step_s=18.25 mem=22.9GB
+epoch=22/50 step=2110/4850 train_bpd=4.9037 clean_bpd=4.2203 prior=-0.3293 neg_logdet=-1.7613 lr=2.09e-04 step_s=18.26 mem=22.9GB
+epoch=22/50 step=2120/4850 train_bpd=4.8894 clean_bpd=4.2149 prior=-0.3378 neg_logdet=-1.7672 lr=2.08e-04 step_s=18.28 mem=22.9GB
+epoch=22/50 step=2130/4850 train_bpd=4.8972 clean_bpd=4.2192 prior=-0.3324 neg_logdet=-1.7647 lr=2.07e-04 step_s=18.27 mem=22.9GB
+epoch=22 done train_bpd=4.9034 val_bpd=4.4349 val_prior=-0.7425 val_neg_logdet=-1.8169 train_seconds=1772.5 val_seconds=71.7
+new best val_bpd=4.4349
+epoch=23/50 step=2140/4850 train_bpd=4.8584 clean_bpd=4.2009 prior=-0.3582 neg_logdet=-1.7777 lr=2.06e-04 step_s=18.31 mem=22.9GB
+epoch=23/50 step=2150/4850 train_bpd=4.8869 clean_bpd=4.2114 prior=-0.3343 neg_logdet=-1.7732 lr=2.05e-04 step_s=18.26 mem=22.9GB
+epoch=23/50 step=2160/4850 train_bpd=4.8979 clean_bpd=4.2079 prior=-0.3273 neg_logdet=-1.7692 lr=2.04e-04 step_s=18.26 mem=22.9GB
+epoch=23/50 step=2170/4850 train_bpd=4.8889 clean_bpd=4.2020 prior=-0.3332 neg_logdet=-1.7723 lr=2.03e-04 step_s=18.25 mem=22.9GB
+epoch=23/50 step=2180/4850 train_bpd=4.8827 clean_bpd=4.2069 prior=-0.3397 neg_logdet=-1.7719 lr=2.02e-04 step_s=18.28 mem=22.9GB
+epoch=23/50 step=2190/4850 train_bpd=4.8757 clean_bpd=4.2062 prior=-0.3485 neg_logdet=-1.7701 lr=2.01e-04 step_s=18.26 mem=22.9GB
+epoch=23/50 step=2200/4850 train_bpd=4.8928 clean_bpd=4.1816 prior=-0.3241 neg_logdet=-1.7775 lr=2.00e-04 step_s=18.25 mem=22.9GB
+epoch=23/50 step=2210/4850 train_bpd=4.8745 clean_bpd=4.1746 prior=-0.3408 neg_logdet=-1.7790 lr=1.99e-04 step_s=18.26 mem=22.9GB
+epoch=23/50 step=2220/4850 train_bpd=4.8629 clean_bpd=4.1811 prior=-0.3536 neg_logdet=-1.7778 lr=1.97e-04 step_s=18.26 mem=22.9GB
+epoch=23/50 step=2230/4850 train_bpd=4.8749 clean_bpd=4.1919 prior=-0.3377 neg_logdet=-1.7817 lr=1.96e-04 step_s=18.24 mem=22.9GB
+epoch=23 done train_bpd=4.8809 val_bpd=4.4075 val_prior=-0.7344 val_neg_logdet=-1.8524 train_seconds=1771.5 val_seconds=71.6
+new best val_bpd=4.4075
+epoch=24/50 step=2240/4850 train_bpd=4.8631 clean_bpd=4.1857 prior=-0.3456 neg_logdet=-1.7856 lr=1.95e-04 step_s=18.29 mem=22.9GB
+epoch=24/50 step=2250/4850 train_bpd=4.8520 clean_bpd=4.1784 prior=-0.3529 neg_logdet=-1.7894 lr=1.94e-04 step_s=18.30 mem=22.9GB
+epoch=24/50 step=2260/4850 train_bpd=4.8686 clean_bpd=4.2021 prior=-0.3355 neg_logdet=-1.7903 lr=1.93e-04 step_s=18.26 mem=22.9GB
+epoch=24/50 step=2270/4850 train_bpd=4.8526 clean_bpd=4.1921 prior=-0.3482 neg_logdet=-1.7935 lr=1.92e-04 step_s=18.26 mem=22.9GB
+epoch=24/50 step=2280/4850 train_bpd=4.8675 clean_bpd=4.1846 prior=-0.3300 neg_logdet=-1.7969 lr=1.91e-04 step_s=18.25 mem=22.9GB
+epoch=24/50 step=2290/4850 train_bpd=4.8664 clean_bpd=4.1592 prior=-0.3328 neg_logdet=-1.7951 lr=1.90e-04 step_s=18.26 mem=22.9GB
+epoch=24/50 step=2300/4850 train_bpd=4.8500 clean_bpd=4.1529 prior=-0.3516 neg_logdet=-1.7928 lr=1.89e-04 step_s=18.28 mem=22.9GB
+epoch=24/50 step=2310/4850 train_bpd=4.8448 clean_bpd=4.1637 prior=-0.3463 neg_logdet=-1.8033 lr=1.88e-04 step_s=18.28 mem=22.9GB
+epoch=24/50 step=2320/4850 train_bpd=4.8596 clean_bpd=4.1678 prior=-0.3351 neg_logdet=-1.7996 lr=1.87e-04 step_s=18.26 mem=22.9GB
+epoch=24 done train_bpd=4.8565 val_bpd=4.3913 val_prior=-0.7280 val_neg_logdet=-1.8750 train_seconds=1772.3 val_seconds=71.8
+new best val_bpd=4.3913
+epoch=25/50 step=2330/4850 train_bpd=4.8560 clean_bpd=4.1532 prior=-0.3429 neg_logdet=-1.7955 lr=1.86e-04 step_s=18.50 mem=22.9GB
+epoch=25/50 step=2340/4850 train_bpd=4.8480 clean_bpd=4.1593 prior=-0.3475 neg_logdet=-1.7988 lr=1.85e-04 step_s=18.26 mem=22.9GB
+epoch=25/50 step=2350/4850 train_bpd=4.8642 clean_bpd=4.1415 prior=-0.3332 neg_logdet=-1.7970 lr=1.84e-04 step_s=18.28 mem=22.9GB
+epoch=25/50 step=2360/4850 train_bpd=4.8589 clean_bpd=4.1616 prior=-0.3319 neg_logdet=-1.8036 lr=1.83e-04 step_s=18.28 mem=22.9GB
+epoch=25/50 step=2370/4850 train_bpd=4.8563 clean_bpd=4.1501 prior=-0.3319 neg_logdet=-1.8061 lr=1.82e-04 step_s=18.26 mem=22.9GB
+epoch=25/50 step=2380/4850 train_bpd=4.8590 clean_bpd=4.1405 prior=-0.3271 neg_logdet=-1.8083 lr=1.81e-04 step_s=18.27 mem=22.9GB
+epoch=25/50 step=2390/4850 train_bpd=4.8440 clean_bpd=4.1513 prior=-0.3355 neg_logdet=-1.8149 lr=1.80e-04 step_s=18.27 mem=22.9GB
+epoch=25/50 step=2400/4850 train_bpd=4.8326 clean_bpd=4.1317 prior=-0.3473 neg_logdet=-1.8145 lr=1.79e-04 step_s=18.27 mem=22.9GB
+epoch=25/50 step=2410/4850 train_bpd=4.8544 clean_bpd=4.1548 prior=-0.3301 neg_logdet=-1.8098 lr=1.78e-04 step_s=18.26 mem=22.9GB
+epoch=25/50 step=2420/4850 train_bpd=4.8404 clean_bpd=4.1351 prior=-0.3385 neg_logdet=-1.8155 lr=1.77e-04 step_s=18.27 mem=22.9GB
+epoch=25 done train_bpd=4.8508 val_bpd=4.5781 val_prior=-0.5471 val_neg_logdet=-1.8692 train_seconds=1772.6 val_seconds=72.0
+epoch=26/50 step=2430/4850 train_bpd=4.8268 clean_bpd=4.1159 prior=-0.3551 neg_logdet=-1.8124 lr=1.76e-04 step_s=18.31 mem=22.9GB
+epoch=26/50 step=2440/4850 train_bpd=4.8269 clean_bpd=4.1242 prior=-0.3544 neg_logdet=-1.8130 lr=1.74e-04 step_s=18.27 mem=22.9GB
+epoch=26/50 step=2450/4850 train_bpd=4.8341 clean_bpd=4.1271 prior=-0.3523 neg_logdet=-1.8080 lr=1.73e-04 step_s=18.28 mem=22.9GB
+epoch=26/50 step=2460/4850 train_bpd=4.8221 clean_bpd=4.1265 prior=-0.3559 neg_logdet=-1.8163 lr=1.72e-04 step_s=18.30 mem=22.9GB
+epoch=26/50 step=2470/4850 train_bpd=4.8313 clean_bpd=4.1089 prior=-0.3461 neg_logdet=-1.8170 lr=1.71e-04 step_s=18.28 mem=22.9GB
+epoch=26/50 step=2480/4850 train_bpd=4.8214 clean_bpd=4.1092 prior=-0.3563 neg_logdet=-1.8166 lr=1.70e-04 step_s=18.26 mem=22.9GB
+epoch=26/50 step=2490/4850 train_bpd=4.8172 clean_bpd=4.1033 prior=-0.3531 neg_logdet=-1.8240 lr=1.69e-04 step_s=18.26 mem=22.9GB
+epoch=26/50 step=2500/4850 train_bpd=4.8205 clean_bpd=4.1039 prior=-0.3495 neg_logdet=-1.8244 lr=1.68e-04 step_s=18.31 mem=22.9GB
+epoch=26/50 step=2510/4850 train_bpd=4.8133 clean_bpd=4.0996 prior=-0.3604 neg_logdet=-1.8207 lr=1.67e-04 step_s=18.73 mem=22.9GB
+epoch=26/50 step=2520/4850 train_bpd=4.8280 clean_bpd=4.0979 prior=-0.3490 neg_logdet=-1.8173 lr=1.66e-04 step_s=18.26 mem=22.9GB
+epoch=26 done train_bpd=4.8241 val_bpd=4.4201 val_prior=-0.6682 val_neg_logdet=-1.9060 train_seconds=1777.3 val_seconds=73.3
+epoch=27/50 step=2530/4850 train_bpd=4.8193 clean_bpd=4.0875 prior=-0.3593 neg_logdet=-1.8158 lr=1.65e-04 step_s=18.27 mem=22.9GB
+epoch=27/50 step=2540/4850 train_bpd=4.8217 clean_bpd=4.0897 prior=-0.3500 neg_logdet=-1.8226 lr=1.64e-04 step_s=18.26 mem=22.9GB
+epoch=27/50 step=2550/4850 train_bpd=4.8185 clean_bpd=4.1014 prior=-0.3509 neg_logdet=-1.8250 lr=1.63e-04 step_s=18.24 mem=22.9GB
+epoch=27/50 step=2560/4850 train_bpd=4.8090 clean_bpd=4.0928 prior=-0.3557 neg_logdet=-1.8296 lr=1.62e-04 step_s=18.25 mem=22.9GB
+epoch=27/50 step=2570/4850 train_bpd=4.8018 clean_bpd=4.0778 prior=-0.3640 neg_logdet=-1.8285 lr=1.61e-04 step_s=18.26 mem=22.9GB
+epoch=27/50 step=2580/4850 train_bpd=4.8053 clean_bpd=4.0794 prior=-0.3647 neg_logdet=-1.8243 lr=1.59e-04 step_s=18.25 mem=22.9GB
+epoch=27/50 step=2590/4850 train_bpd=4.8029 clean_bpd=4.0764 prior=-0.3661 neg_logdet=-1.8254 lr=1.58e-04 step_s=18.25 mem=22.9GB
+epoch=27/50 step=2600/4850 train_bpd=4.7942 clean_bpd=4.0782 prior=-0.3727 neg_logdet=-1.8274 lr=1.57e-04 step_s=18.24 mem=22.9GB
+epoch=27/50 step=2610/4850 train_bpd=4.7989 clean_bpd=4.0707 prior=-0.3663 neg_logdet=-1.8292 lr=1.56e-04 step_s=18.25 mem=22.9GB
+epoch=27 done train_bpd=4.8075 val_bpd=4.4580 val_prior=-0.6214 val_neg_logdet=-1.9150 train_seconds=1770.6 val_seconds=71.0
+epoch=28/50 step=2620/4850 train_bpd=4.7833 clean_bpd=4.0883 prior=-0.3798 neg_logdet=-1.8312 lr=1.55e-04 step_s=18.42 mem=22.9GB
+epoch=28/50 step=2630/4850 train_bpd=4.7969 clean_bpd=4.0668 prior=-0.3646 neg_logdet=-1.8329 lr=1.54e-04 step_s=18.27 mem=22.9GB
+epoch=28/50 step=2640/4850 train_bpd=4.7781 clean_bpd=4.0625 prior=-0.3796 neg_logdet=-1.8366 lr=1.53e-04 step_s=18.25 mem=22.9GB
+epoch=28/50 step=2650/4850 train_bpd=4.8016 clean_bpd=4.0641 prior=-0.3615 neg_logdet=-1.8312 lr=1.52e-04 step_s=18.28 mem=22.9GB
+epoch=28/50 step=2660/4850 train_bpd=4.8039 clean_bpd=4.0463 prior=-0.3610 neg_logdet=-1.8295 lr=1.51e-04 step_s=18.26 mem=22.9GB
+epoch=28/50 step=2670/4850 train_bpd=4.7869 clean_bpd=4.0411 prior=-0.3712 neg_logdet=-1.8362 lr=1.50e-04 step_s=18.28 mem=22.9GB
+epoch=28/50 step=2680/4850 train_bpd=4.7876 clean_bpd=4.0552 prior=-0.3712 neg_logdet=-1.8355 lr=1.49e-04 step_s=18.25 mem=22.9GB
+epoch=28/50 step=2690/4850 train_bpd=4.7729 clean_bpd=4.0537 prior=-0.3800 neg_logdet=-1.8415 lr=1.48e-04 step_s=18.26 mem=22.9GB
+epoch=28/50 step=2700/4850 train_bpd=4.8028 clean_bpd=4.0451 prior=-0.3521 neg_logdet=-1.8395 lr=1.46e-04 step_s=18.25 mem=22.9GB
+epoch=28/50 step=2710/4850 train_bpd=4.7769 clean_bpd=4.0459 prior=-0.3809 neg_logdet=-1.8366 lr=1.45e-04 step_s=18.25 mem=22.9GB
+epoch=28 done train_bpd=4.7894 val_bpd=4.3786 val_prior=-0.6735 val_neg_logdet=-1.9422 train_seconds=1771.3 val_seconds=71.5
+new best val_bpd=4.3786
+epoch=29/50 step=2720/4850 train_bpd=4.8177 clean_bpd=4.0591 prior=-0.3429 neg_logdet=-1.8338 lr=1.44e-04 step_s=18.29 mem=22.9GB
+epoch=29/50 step=2730/4850 train_bpd=4.7862 clean_bpd=4.0378 prior=-0.3717 neg_logdet=-1.8364 lr=1.43e-04 step_s=18.26 mem=22.9GB
+epoch=29/50 step=2740/4850 train_bpd=4.7810 clean_bpd=4.0433 prior=-0.3739 neg_logdet=-1.8395 lr=1.42e-04 step_s=18.24 mem=22.9GB
+epoch=29/50 step=2750/4850 train_bpd=4.7788 clean_bpd=4.0396 prior=-0.3721 neg_logdet=-1.8435 lr=1.41e-04 step_s=18.24 mem=22.9GB
+epoch=29/50 step=2760/4850 train_bpd=4.7826 clean_bpd=4.0376 prior=-0.3686 neg_logdet=-1.8432 lr=1.40e-04 step_s=18.24 mem=22.9GB
+epoch=29/50 step=2770/4850 train_bpd=4.7621 clean_bpd=4.0361 prior=-0.3848 neg_logdet=-1.8474 lr=1.39e-04 step_s=18.25 mem=22.9GB
+epoch=29/50 step=2780/4850 train_bpd=4.7925 clean_bpd=4.0602 prior=-0.3550 neg_logdet=-1.8468 lr=1.38e-04 step_s=18.25 mem=22.9GB
+epoch=29/50 step=2790/4850 train_bpd=4.7855 clean_bpd=4.0491 prior=-0.3625 neg_logdet=-1.8464 lr=1.37e-04 step_s=18.25 mem=22.9GB
+epoch=29/50 step=2800/4850 train_bpd=4.7577 clean_bpd=4.0355 prior=-0.3902 neg_logdet=-1.8465 lr=1.36e-04 step_s=18.23 mem=22.9GB
+epoch=29/50 step=2810/4850 train_bpd=4.7810 clean_bpd=4.0243 prior=-0.3669 neg_logdet=-1.8465 lr=1.35e-04 step_s=18.26 mem=22.9GB
+epoch=29 done train_bpd=4.7807 val_bpd=4.3834 val_prior=-0.6539 val_neg_logdet=-1.9570 train_seconds=1769.9 val_seconds=71.3
+epoch=30/50 step=2820/4850 train_bpd=4.7786 clean_bpd=4.0360 prior=-0.3703 neg_logdet=-1.8454 lr=1.34e-04 step_s=18.28 mem=22.9GB
+epoch=30/50 step=2830/4850 train_bpd=4.7662 clean_bpd=4.0235 prior=-0.3792 neg_logdet=-1.8490 lr=1.32e-04 step_s=18.25 mem=22.9GB
+epoch=30/50 step=2840/4850 train_bpd=4.7640 clean_bpd=4.0213 prior=-0.3819 neg_logdet=-1.8485 lr=1.31e-04 step_s=18.26 mem=22.9GB
+epoch=30/50 step=2850/4850 train_bpd=4.7503 clean_bpd=4.0095 prior=-0.3944 neg_logdet=-1.8496 lr=1.30e-04 step_s=18.25 mem=22.9GB
+epoch=30/50 step=2860/4850 train_bpd=4.7702 clean_bpd=4.0093 prior=-0.3735 neg_logdet=-1.8506 lr=1.29e-04 step_s=18.24 mem=22.9GB
+epoch=30/50 step=2870/4850 train_bpd=4.7558 clean_bpd=4.0140 prior=-0.3835 neg_logdet=-1.8551 lr=1.28e-04 step_s=18.24 mem=22.9GB
+epoch=30/50 step=2880/4850 train_bpd=4.7515 clean_bpd=4.0200 prior=-0.3913 neg_logdet=-1.8516 lr=1.27e-04 step_s=18.24 mem=22.9GB
+epoch=30/50 step=2890/4850 train_bpd=4.7638 clean_bpd=4.0074 prior=-0.3805 neg_logdet=-1.8501 lr=1.26e-04 step_s=18.26 mem=22.9GB
+epoch=30/50 step=2900/4850 train_bpd=4.7732 clean_bpd=4.0338 prior=-0.3737 neg_logdet=-1.8475 lr=1.25e-04 step_s=18.24 mem=22.9GB
+epoch=30/50 step=2910/4850 train_bpd=4.7830 clean_bpd=4.0193 prior=-0.3616 neg_logdet=-1.8498 lr=1.24e-04 step_s=18.24 mem=22.9GB
+epoch=30 done train_bpd=4.7652 val_bpd=4.4547 val_prior=-0.5896 val_neg_logdet=-1.9500 train_seconds=1770.2 val_seconds=71.3
+epoch=31/50 step=2920/4850 train_bpd=4.7736 clean_bpd=4.0053 prior=-0.3689 neg_logdet=-1.8519 lr=1.23e-04 step_s=18.25 mem=22.9GB
+epoch=31/50 step=2930/4850 train_bpd=4.7740 clean_bpd=4.0243 prior=-0.3661 neg_logdet=-1.8542 lr=1.22e-04 step_s=18.25 mem=22.9GB
+epoch=31/50 step=2940/4850 train_bpd=4.7699 clean_bpd=4.0049 prior=-0.3721 neg_logdet=-1.8523 lr=1.21e-04 step_s=18.28 mem=22.9GB
+epoch=31/50 step=2950/4850 train_bpd=4.7328 clean_bpd=3.9839 prior=-0.4069 neg_logdet=-1.8547 lr=1.20e-04 step_s=18.26 mem=22.9GB
+epoch=31/50 step=2960/4850 train_bpd=4.7874 clean_bpd=4.0048 prior=-0.3565 neg_logdet=-1.8505 lr=1.19e-04 step_s=18.22 mem=22.9GB
+epoch=31/50 step=2970/4850 train_bpd=4.7376 clean_bpd=3.9751 prior=-0.4000 neg_logdet=-1.8567 lr=1.18e-04 step_s=18.27 mem=22.9GB
+epoch=31/50 step=2980/4850 train_bpd=4.7352 clean_bpd=3.9959 prior=-0.3993 neg_logdet=-1.8598 lr=1.17e-04 step_s=18.25 mem=22.9GB
+epoch=31/50 step=2990/4850 train_bpd=4.7599 clean_bpd=3.9975 prior=-0.3820 neg_logdet=-1.8525 lr=1.15e-04 step_s=18.24 mem=22.9GB
+epoch=31/50 step=3000/4850 train_bpd=4.7449 clean_bpd=3.9893 prior=-0.3925 neg_logdet=-1.8570 lr=1.14e-04 step_s=18.24 mem=22.9GB
+epoch=31 done train_bpd=4.7572 val_bpd=4.3902 val_prior=-0.6418 val_neg_logdet=-1.9623 train_seconds=1770.5 val_seconds=71.6
+epoch=32/50 step=3010/4850 train_bpd=4.7588 clean_bpd=3.9914 prior=-0.3844 neg_logdet=-1.8512 lr=1.13e-04 step_s=18.31 mem=22.9GB
+epoch=32/50 step=3020/4850 train_bpd=4.7555 clean_bpd=3.9798 prior=-0.3843 neg_logdet=-1.8546 lr=1.12e-04 step_s=18.24 mem=22.9GB
+epoch=32/50 step=3030/4850 train_bpd=4.7341 clean_bpd=3.9743 prior=-0.4019 neg_logdet=-1.8584 lr=1.11e-04 step_s=18.26 mem=22.9GB
+epoch=32/50 step=3040/4850 train_bpd=4.7551 clean_bpd=3.9815 prior=-0.3821 neg_logdet=-1.8572 lr=1.10e-04 step_s=18.29 mem=22.9GB
+epoch=32/50 step=3050/4850 train_bpd=4.7429 clean_bpd=3.9773 prior=-0.3910 neg_logdet=-1.8605 lr=1.09e-04 step_s=18.24 mem=22.9GB
+epoch=32/50 step=3060/4850 train_bpd=4.7382 clean_bpd=3.9816 prior=-0.3943 neg_logdet=-1.8618 lr=1.08e-04 step_s=18.25 mem=22.9GB
+epoch=32/50 step=3070/4850 train_bpd=4.7511 clean_bpd=3.9885 prior=-0.3811 neg_logdet=-1.8622 lr=1.07e-04 step_s=18.25 mem=22.9GB
+epoch=32/50 step=3080/4850 train_bpd=4.7485 clean_bpd=3.9863 prior=-0.3844 neg_logdet=-1.8614 lr=1.06e-04 step_s=18.24 mem=22.9GB
+epoch=32/50 step=3090/4850 train_bpd=4.7448 clean_bpd=3.9769 prior=-0.3872 neg_logdet=-1.8624 lr=1.05e-04 step_s=18.26 mem=22.9GB
+epoch=32/50 step=3100/4850 train_bpd=4.7387 clean_bpd=3.9813 prior=-0.3821 neg_logdet=-1.8735 lr=1.04e-04 step_s=18.25 mem=22.9GB
+epoch=32 done train_bpd=4.7466 val_bpd=4.9128 val_prior=-0.1411 val_neg_logdet=-1.9404 train_seconds=1771.0 val_seconds=71.3
+epoch=33/50 step=3110/4850 train_bpd=4.7414 clean_bpd=3.9742 prior=-0.3767 neg_logdet=-1.8762 lr=1.03e-04 step_s=18.31 mem=22.9GB
+epoch=33/50 step=3120/4850 train_bpd=4.7492 clean_bpd=3.9799 prior=-0.3729 neg_logdet=-1.8722 lr=1.02e-04 step_s=18.25 mem=22.9GB
+epoch=33/50 step=3130/4850 train_bpd=4.7313 clean_bpd=3.9638 prior=-0.3926 neg_logdet=-1.8705 lr=1.01e-04 step_s=18.25 mem=22.9GB
+epoch=33/50 step=3140/4850 train_bpd=4.7283 clean_bpd=3.9812 prior=-0.3955 neg_logdet=-1.8706 lr=1.00e-04 step_s=18.27 mem=22.9GB
+epoch=33/50 step=3150/4850 train_bpd=4.7454 clean_bpd=3.9717 prior=-0.3790 neg_logdet=-1.8700 lr=9.90e-05 step_s=18.25 mem=22.9GB
+epoch=33/50 step=3160/4850 train_bpd=4.7416 clean_bpd=3.9729 prior=-0.3817 neg_logdet=-1.8711 lr=9.79e-05 step_s=18.24 mem=22.9GB
+epoch=33/50 step=3170/4850 train_bpd=4.7346 clean_bpd=3.9659 prior=-0.3886 neg_logdet=-1.8711 lr=9.69e-05 step_s=18.26 mem=22.9GB
+epoch=33/50 step=3180/4850 train_bpd=4.7406 clean_bpd=3.9649 prior=-0.3793 neg_logdet=-1.8745 lr=9.59e-05 step_s=18.25 mem=22.9GB
+epoch=33/50 step=3190/4850 train_bpd=4.7077 clean_bpd=3.9496 prior=-0.4100 neg_logdet=-1.8767 lr=9.49e-05 step_s=18.25 mem=22.9GB
+epoch=33/50 step=3200/4850 train_bpd=4.7264 clean_bpd=3.9546 prior=-0.3954 neg_logdet=-1.8726 lr=9.39e-05 step_s=18.24 mem=22.9GB
+epoch=33 done train_bpd=4.7338 val_bpd=4.4816 val_prior=-0.5479 val_neg_logdet=-1.9648 train_seconds=1770.8 val_seconds=71.4
+epoch=34/50 step=3210/4850 train_bpd=4.7349 clean_bpd=3.9746 prior=-0.3922 neg_logdet=-1.8673 lr=9.29e-05 step_s=18.28 mem=22.9GB
+epoch=34/50 step=3220/4850 train_bpd=4.7319 clean_bpd=3.9568 prior=-0.3960 neg_logdet=-1.8664 lr=9.19e-05 step_s=18.25 mem=22.9GB
+epoch=34/50 step=3230/4850 train_bpd=4.7322 clean_bpd=3.9504 prior=-0.3962 neg_logdet=-1.8659 lr=9.09e-05 step_s=18.24 mem=22.9GB
+epoch=34/50 step=3240/4850 train_bpd=4.7253 clean_bpd=3.9475 prior=-0.3990 neg_logdet=-1.8700 lr=8.99e-05 step_s=18.26 mem=22.9GB
+epoch=34/50 step=3250/4850 train_bpd=4.7388 clean_bpd=3.9556 prior=-0.3878 neg_logdet=-1.8677 lr=8.89e-05 step_s=18.25 mem=22.9GB
+epoch=34/50 step=3260/4850 train_bpd=4.7203 clean_bpd=3.9484 prior=-0.4056 neg_logdet=-1.8684 lr=8.80e-05 step_s=18.27 mem=22.9GB
+epoch=34/50 step=3270/4850 train_bpd=4.7315 clean_bpd=3.9527 prior=-0.3946 neg_logdet=-1.8682 lr=8.70e-05 step_s=18.27 mem=22.9GB
+epoch=34/50 step=3280/4850 train_bpd=4.7219 clean_bpd=3.9431 prior=-0.4043 neg_logdet=-1.8682 lr=8.60e-05 step_s=18.25 mem=22.9GB
+epoch=34/50 step=3290/4850 train_bpd=4.7132 clean_bpd=3.9468 prior=-0.4110 neg_logdet=-1.8702 lr=8.50e-05 step_s=18.26 mem=22.9GB
+epoch=34 done train_bpd=4.7267 val_bpd=4.5445 val_prior=-0.4865 val_neg_logdet=-1.9633 train_seconds=1771.1 val_seconds=71.2
+epoch=35/50 step=3300/4850 train_bpd=4.7216 clean_bpd=3.9567 prior=-0.3991 neg_logdet=-1.8736 lr=8.41e-05 step_s=18.45 mem=22.9GB
+epoch=35/50 step=3310/4850 train_bpd=4.7201 clean_bpd=3.9472 prior=-0.4030 neg_logdet=-1.8712 lr=8.31e-05 step_s=18.26 mem=22.9GB
+epoch=35/50 step=3320/4850 train_bpd=4.7252 clean_bpd=3.9394 prior=-0.4006 neg_logdet=-1.8685 lr=8.21e-05 step_s=18.24 mem=22.9GB
+epoch=35/50 step=3330/4850 train_bpd=4.7203 clean_bpd=3.9431 prior=-0.4059 neg_logdet=-1.8682 lr=8.12e-05 step_s=18.25 mem=22.9GB
+epoch=35/50 step=3340/4850 train_bpd=4.6928 clean_bpd=3.9397 prior=-0.4296 neg_logdet=-1.8719 lr=8.02e-05 step_s=18.24 mem=22.9GB
+epoch=35/50 step=3350/4850 train_bpd=4.7216 clean_bpd=3.9402 prior=-0.4018 neg_logdet=-1.8709 lr=7.92e-05 step_s=18.25 mem=22.9GB
+epoch=35/50 step=3360/4850 train_bpd=4.7026 clean_bpd=3.9264 prior=-0.4152 neg_logdet=-1.8766 lr=7.83e-05 step_s=18.26 mem=22.9GB
+epoch=35/50 step=3370/4850 train_bpd=4.7098 clean_bpd=3.9299 prior=-0.4102 neg_logdet=-1.8744 lr=7.73e-05 step_s=18.24 mem=22.9GB
+epoch=35/50 step=3380/4850 train_bpd=4.7173 clean_bpd=3.9368 prior=-0.4044 neg_logdet=-1.8726 lr=7.64e-05 step_s=18.24 mem=22.9GB
+epoch=35/50 step=3390/4850 train_bpd=4.7276 clean_bpd=3.9337 prior=-0.3976 neg_logdet=-1.8691 lr=7.55e-05 step_s=18.26 mem=22.9GB
+epoch=35 done train_bpd=4.7151 val_bpd=4.4719 val_prior=-0.5368 val_neg_logdet=-1.9856 train_seconds=1770.5 val_seconds=71.3
+epoch=36/50 step=3400/4850 train_bpd=4.7085 clean_bpd=3.9275 prior=-0.4167 neg_logdet=-1.8692 lr=7.45e-05 step_s=18.27 mem=22.9GB
+epoch=36/50 step=3410/4850 train_bpd=4.7152 clean_bpd=3.9314 prior=-0.4082 neg_logdet=-1.8709 lr=7.36e-05 step_s=18.25 mem=22.9GB
+epoch=36/50 step=3420/4850 train_bpd=4.7017 clean_bpd=3.9403 prior=-0.4178 neg_logdet=-1.8748 lr=7.27e-05 step_s=18.26 mem=22.9GB
+epoch=36/50 step=3430/4850 train_bpd=4.7164 clean_bpd=3.9406 prior=-0.4043 neg_logdet=-1.8736 lr=7.18e-05 step_s=18.27 mem=22.9GB
+epoch=36/50 step=3440/4850 train_bpd=4.7019 clean_bpd=3.9410 prior=-0.4211 neg_logdet=-1.8714 lr=7.08e-05 step_s=18.24 mem=22.9GB
+epoch=36/50 step=3450/4850 train_bpd=4.7137 clean_bpd=3.9488 prior=-0.4145 neg_logdet=-1.8661 lr=6.99e-05 step_s=18.25 mem=22.9GB
+epoch=36/50 step=3460/4850 train_bpd=4.7205 clean_bpd=3.9177 prior=-0.4076 neg_logdet=-1.8663 lr=6.90e-05 step_s=18.26 mem=22.9GB
+epoch=36/50 step=3470/4850 train_bpd=4.7081 clean_bpd=3.9194 prior=-0.4166 neg_logdet=-1.8697 lr=6.81e-05 step_s=18.25 mem=22.9GB
+epoch=36/50 step=3480/4850 train_bpd=4.7188 clean_bpd=3.9299 prior=-0.4072 neg_logdet=-1.8684 lr=6.72e-05 step_s=18.23 mem=22.9GB
+epoch=36/50 step=3490/4850 train_bpd=4.6930 clean_bpd=3.9268 prior=-0.4290 neg_logdet=-1.8723 lr=6.63e-05 step_s=18.25 mem=22.9GB
+epoch=36 done train_bpd=4.7097 val_bpd=5.0540 val_prior=0.0172 val_neg_logdet=-1.9575 train_seconds=1770.4 val_seconds=71.2
+epoch=37/50 step=3500/4850 train_bpd=4.7214 clean_bpd=3.9098 prior=-0.4038 neg_logdet=-1.8691 lr=6.54e-05 step_s=18.28 mem=22.9GB
+epoch=37/50 step=3510/4850 train_bpd=4.7057 clean_bpd=3.9243 prior=-0.4206 neg_logdet=-1.8680 lr=6.45e-05 step_s=18.23 mem=22.9GB
+epoch=37/50 step=3520/4850 train_bpd=4.7131 clean_bpd=3.9348 prior=-0.4110 neg_logdet=-1.8702 lr=6.36e-05 step_s=18.23 mem=22.9GB
+epoch=37/50 step=3530/4850 train_bpd=4.7009 clean_bpd=3.9105 prior=-0.4208 neg_logdet=-1.8727 lr=6.28e-05 step_s=18.25 mem=22.9GB
+epoch=37/50 step=3540/4850 train_bpd=4.7068 clean_bpd=3.9288 prior=-0.4129 neg_logdet=-1.8747 lr=6.19e-05 step_s=18.23 mem=22.9GB
+epoch=37/50 step=3550/4850 train_bpd=4.6886 clean_bpd=3.9148 prior=-0.4311 neg_logdet=-1.8746 lr=6.10e-05 step_s=18.23 mem=22.9GB
+epoch=37/50 step=3560/4850 train_bpd=4.7129 clean_bpd=3.9315 prior=-0.4085 neg_logdet=-1.8730 lr=6.01e-05 step_s=18.23 mem=22.9GB
+epoch=37/50 step=3570/4850 train_bpd=4.7011 clean_bpd=3.9091 prior=-0.4224 neg_logdet=-1.8708 lr=5.93e-05 step_s=18.24 mem=22.9GB
+epoch=37/50 step=3580/4850 train_bpd=4.6994 clean_bpd=3.9014 prior=-0.4193 neg_logdet=-1.8757 lr=5.84e-05 step_s=18.25 mem=22.9GB
+epoch=37 done train_bpd=4.7060 val_bpd=4.4599 val_prior=-0.5413 val_neg_logdet=-1.9931 train_seconds=1769.3 val_seconds=71.6
+epoch=38/50 step=3590/4850 train_bpd=4.7270 clean_bpd=3.8879 prior=-0.4006 neg_logdet=-1.8668 lr=5.76e-05 step_s=18.43 mem=22.9GB
+epoch=38/50 step=3600/4850 train_bpd=4.7031 clean_bpd=3.9122 prior=-0.4153 neg_logdet=-1.8760 lr=5.67e-05 step_s=18.24 mem=22.9GB
+epoch=38/50 step=3610/4850 train_bpd=4.6974 clean_bpd=3.9085 prior=-0.4205 neg_logdet=-1.8764 lr=5.59e-05 step_s=18.24 mem=22.9GB
+epoch=38/50 step=3620/4850 train_bpd=4.7181 clean_bpd=3.9143 prior=-0.4017 neg_logdet=-1.8745 lr=5.50e-05 step_s=18.26 mem=22.9GB
+epoch=38/50 step=3630/4850 train_bpd=4.6966 clean_bpd=3.9147 prior=-0.4221 neg_logdet=-1.8757 lr=5.42e-05 step_s=18.28 mem=22.9GB
+epoch=38/50 step=3640/4850 train_bpd=4.7097 clean_bpd=3.9104 prior=-0.4109 neg_logdet=-1.8737 lr=5.34e-05 step_s=18.25 mem=22.9GB
+epoch=38/50 step=3650/4850 train_bpd=4.7036 clean_bpd=3.9300 prior=-0.4170 neg_logdet=-1.8737 lr=5.26e-05 step_s=18.25 mem=22.9GB
+epoch=38/50 step=3660/4850 train_bpd=4.6968 clean_bpd=3.9078 prior=-0.4230 neg_logdet=-1.8746 lr=5.17e-05 step_s=18.23 mem=22.9GB
+epoch=38/50 step=3670/4850 train_bpd=4.7154 clean_bpd=3.9158 prior=-0.4018 neg_logdet=-1.8772 lr=5.09e-05 step_s=18.25 mem=22.9GB
+epoch=38/50 step=3680/4850 train_bpd=4.6941 clean_bpd=3.9037 prior=-0.4231 neg_logdet=-1.8771 lr=5.01e-05 step_s=18.28 mem=22.9GB
+epoch=38 done train_bpd=4.7050 val_bpd=4.4199 val_prior=-0.5579 val_neg_logdet=-2.0166 train_seconds=1770.6 val_seconds=71.1
+epoch=39/50 step=3690/4850 train_bpd=4.6984 clean_bpd=3.9180 prior=-0.4202 neg_logdet=-1.8758 lr=4.93e-05 step_s=18.34 mem=22.9GB
+epoch=39/50 step=3700/4850 train_bpd=4.7026 clean_bpd=3.8954 prior=-0.4213 neg_logdet=-1.8705 lr=4.85e-05 step_s=18.22 mem=22.9GB
+epoch=39/50 step=3710/4850 train_bpd=4.7030 clean_bpd=3.9220 prior=-0.4168 neg_logdet=-1.8746 lr=4.77e-05 step_s=18.26 mem=22.9GB
+epoch=39/50 step=3720/4850 train_bpd=4.6927 clean_bpd=3.8981 prior=-0.4258 neg_logdet=-1.8758 lr=4.69e-05 step_s=18.26 mem=22.9GB
+epoch=39/50 step=3730/4850 train_bpd=4.6989 clean_bpd=3.9191 prior=-0.4201 neg_logdet=-1.8754 lr=4.62e-05 step_s=18.25 mem=22.9GB
+epoch=39/50 step=3740/4850 train_bpd=4.6941 clean_bpd=3.9126 prior=-0.4244 neg_logdet=-1.8758 lr=4.54e-05 step_s=18.26 mem=22.9GB
+epoch=39/50 step=3750/4850 train_bpd=4.6997 clean_bpd=3.9079 prior=-0.4188 neg_logdet=-1.8759 lr=4.46e-05 step_s=18.25 mem=22.9GB
+epoch=39/50 step=3760/4850 train_bpd=4.6962 clean_bpd=3.9110 prior=-0.4243 neg_logdet=-1.8738 lr=4.38e-05 step_s=18.24 mem=22.9GB
+epoch=39/50 step=3770/4850 train_bpd=4.6852 clean_bpd=3.9045 prior=-0.4324 neg_logdet=-1.8767 lr=4.31e-05 step_s=18.24 mem=22.9GB
+epoch=39/50 step=3780/4850 train_bpd=4.6848 clean_bpd=3.9007 prior=-0.4312 neg_logdet=-1.8783 lr=4.23e-05 step_s=18.26 mem=22.9GB
+epoch=39 done train_bpd=4.6951 val_bpd=4.6989 val_prior=-0.3104 val_neg_logdet=-1.9851 train_seconds=1770.4 val_seconds=71.5
+epoch=40/50 step=3790/4850 train_bpd=4.7128 clean_bpd=3.9008 prior=-0.4067 neg_logdet=-1.8749 lr=4.16e-05 step_s=18.28 mem=22.9GB
+epoch=40/50 step=3800/4850 train_bpd=4.7147 clean_bpd=3.8981 prior=-0.4045 neg_logdet=-1.8752 lr=4.08e-05 step_s=18.23 mem=22.9GB
+epoch=40/50 step=3810/4850 train_bpd=4.6871 clean_bpd=3.8899 prior=-0.4308 neg_logdet=-1.8765 lr=4.01e-05 step_s=18.27 mem=22.9GB
+epoch=40/50 step=3820/4850 train_bpd=4.6927 clean_bpd=3.8887 prior=-0.4229 neg_logdet=-1.8787 lr=3.94e-05 step_s=18.23 mem=22.9GB
+epoch=40/50 step=3830/4850 train_bpd=4.7034 clean_bpd=3.9006 prior=-0.4154 neg_logdet=-1.8755 lr=3.86e-05 step_s=18.24 mem=22.9GB
+epoch=40/50 step=3840/4850 train_bpd=4.6897 clean_bpd=3.9034 prior=-0.4264 neg_logdet=-1.8782 lr=3.79e-05 step_s=18.23 mem=22.9GB
+epoch=40/50 step=3850/4850 train_bpd=4.6840 clean_bpd=3.8906 prior=-0.4314 neg_logdet=-1.8789 lr=3.72e-05 step_s=18.25 mem=22.9GB
+epoch=40/50 step=3860/4850 train_bpd=4.6966 clean_bpd=3.9040 prior=-0.4198 neg_logdet=-1.8780 lr=3.65e-05 step_s=18.24 mem=22.9GB
+epoch=40/50 step=3870/4850 train_bpd=4.6936 clean_bpd=3.8930 prior=-0.4234 neg_logdet=-1.8774 lr=3.58e-05 step_s=18.24 mem=22.9GB
+epoch=40/50 step=3880/4850 train_bpd=4.7172 clean_bpd=3.9103 prior=-0.4029 neg_logdet=-1.8742 lr=3.51e-05 step_s=18.23 mem=22.9GB
+epoch=40 done train_bpd=4.6988 val_bpd=4.6686 val_prior=-0.3365 val_neg_logdet=-1.9893 train_seconds=1769.7 val_seconds=71.0
+epoch=41/50 step=3890/4850 train_bpd=4.6834 clean_bpd=3.8852 prior=-0.4340 neg_logdet=-1.8770 lr=3.44e-05 step_s=18.26 mem=22.9GB
+epoch=41/50 step=3900/4850 train_bpd=4.7052 clean_bpd=3.8986 prior=-0.4128 neg_logdet=-1.8764 lr=3.37e-05 step_s=18.27 mem=22.9GB
+epoch=41/50 step=3910/4850 train_bpd=4.6897 clean_bpd=3.8742 prior=-0.4277 neg_logdet=-1.8770 lr=3.30e-05 step_s=18.25 mem=22.9GB
+epoch=41/50 step=3920/4850 train_bpd=4.6748 clean_bpd=3.9011 prior=-0.4384 neg_logdet=-1.8812 lr=3.24e-05 step_s=18.24 mem=22.9GB
+epoch=41/50 step=3930/4850 train_bpd=4.6945 clean_bpd=3.8942 prior=-0.4225 neg_logdet=-1.8773 lr=3.17e-05 step_s=18.24 mem=22.9GB
+epoch=41/50 step=3940/4850 train_bpd=4.6877 clean_bpd=3.9027 prior=-0.4284 neg_logdet=-1.8783 lr=3.10e-05 step_s=18.24 mem=22.9GB
+epoch=41/50 step=3950/4850 train_bpd=4.6882 clean_bpd=3.9026 prior=-0.4272 neg_logdet=-1.8790 lr=3.04e-05 step_s=18.57 mem=22.9GB
+epoch=41/50 step=3960/4850 train_bpd=4.6864 clean_bpd=3.8982 prior=-0.4309 neg_logdet=-1.8771 lr=2.97e-05 step_s=18.24 mem=22.9GB
+epoch=41/50 step=3970/4850 train_bpd=4.6864 clean_bpd=3.8835 prior=-0.4312 neg_logdet=-1.8768 lr=2.91e-05 step_s=18.24 mem=22.9GB
+epoch=41 done train_bpd=4.6882 val_bpd=4.5783 val_prior=-0.4121 val_neg_logdet=-2.0040 train_seconds=1788.7 val_seconds=71.4
+epoch=42/50 step=3980/4850 train_bpd=4.7126 clean_bpd=3.9083 prior=-0.4070 neg_logdet=-1.8747 lr=2.85e-05 step_s=18.28 mem=22.9GB
+epoch=42/50 step=3990/4850 train_bpd=4.6846 clean_bpd=3.8871 prior=-0.4328 neg_logdet=-1.8770 lr=2.78e-05 step_s=18.26 mem=22.9GB
+epoch=42/50 step=4000/4850 train_bpd=4.6928 clean_bpd=3.8796 prior=-0.4264 neg_logdet=-1.8752 lr=2.72e-05 step_s=18.28 mem=22.9GB
+epoch=42/50 step=4010/4850 train_bpd=4.6798 clean_bpd=3.8779 prior=-0.4352 neg_logdet=-1.8794 lr=2.66e-05 step_s=18.23 mem=22.9GB
+epoch=42/50 step=4020/4850 train_bpd=4.6892 clean_bpd=3.8867 prior=-0.4262 neg_logdet=-1.8789 lr=2.60e-05 step_s=18.24 mem=22.9GB
+epoch=42/50 step=4030/4850 train_bpd=4.7072 clean_bpd=3.8961 prior=-0.4130 neg_logdet=-1.8742 lr=2.54e-05 step_s=18.28 mem=22.9GB
+epoch=42/50 step=4040/4850 train_bpd=4.6799 clean_bpd=3.8810 prior=-0.4359 neg_logdet=-1.8785 lr=2.48e-05 step_s=18.25 mem=22.9GB
+epoch=42/50 step=4050/4850 train_bpd=4.7000 clean_bpd=3.8911 prior=-0.4172 neg_logdet=-1.8771 lr=2.42e-05 step_s=18.26 mem=22.9GB
+epoch=42/50 step=4060/4850 train_bpd=4.6676 clean_bpd=3.8796 prior=-0.4455 neg_logdet=-1.8812 lr=2.36e-05 step_s=18.27 mem=22.9GB
+epoch=42/50 step=4070/4850 train_bpd=4.7020 clean_bpd=3.8859 prior=-0.4161 neg_logdet=-1.8762 lr=2.30e-05 step_s=18.25 mem=22.9GB
+epoch=42 done train_bpd=4.6903 val_bpd=4.6974 val_prior=-0.3018 val_neg_logdet=-1.9952 train_seconds=1771.0 val_seconds=71.1
+epoch=43/50 step=4080/4850 train_bpd=4.6971 clean_bpd=3.9126 prior=-0.4206 neg_logdet=-1.8767 lr=2.25e-05 step_s=18.27 mem=22.9GB
+epoch=43/50 step=4090/4850 train_bpd=4.6997 clean_bpd=3.9013 prior=-0.4171 neg_logdet=-1.8775 lr=2.19e-05 step_s=18.25 mem=22.9GB
+epoch=43/50 step=4100/4850 train_bpd=4.6772 clean_bpd=3.8670 prior=-0.4388 neg_logdet=-1.8783 lr=2.13e-05 step_s=18.28 mem=22.9GB
+epoch=43/50 step=4110/4850 train_bpd=4.6968 clean_bpd=3.8965 prior=-0.4196 neg_logdet=-1.8779 lr=2.08e-05 step_s=18.26 mem=22.9GB
+epoch=43/50 step=4120/4850 train_bpd=4.6827 clean_bpd=3.8667 prior=-0.4341 neg_logdet=-1.8775 lr=2.02e-05 step_s=18.24 mem=22.9GB
+epoch=43/50 step=4130/4850 train_bpd=4.6765 clean_bpd=3.8950 prior=-0.4388 neg_logdet=-1.8791 lr=1.97e-05 step_s=18.25 mem=22.9GB
+epoch=43/50 step=4140/4850 train_bpd=4.6843 clean_bpd=3.8858 prior=-0.4317 neg_logdet=-1.8783 lr=1.92e-05 step_s=18.25 mem=22.9GB
+epoch=43/50 step=4150/4850 train_bpd=4.6695 clean_bpd=3.8800 prior=-0.4464 neg_logdet=-1.8785 lr=1.86e-05 step_s=18.25 mem=22.9GB
+epoch=43/50 step=4160/4850 train_bpd=4.6863 clean_bpd=3.8782 prior=-0.4315 neg_logdet=-1.8766 lr=1.81e-05 step_s=18.23 mem=22.9GB
+epoch=43/50 step=4170/4850 train_bpd=4.6912 clean_bpd=3.8742 prior=-0.4267 neg_logdet=-1.8765 lr=1.76e-05 step_s=18.26 mem=22.9GB
+epoch=43 done train_bpd=4.6855 val_bpd=4.6137 val_prior=-0.3872 val_neg_logdet=-1.9935 train_seconds=1770.6 val_seconds=71.2
+epoch=44/50 step=4180/4850 train_bpd=4.6919 clean_bpd=3.8847 prior=-0.4258 neg_logdet=-1.8767 lr=1.71e-05 step_s=18.26 mem=22.9GB
+epoch=44/50 step=4190/4850 train_bpd=4.6878 clean_bpd=3.8801 prior=-0.4279 neg_logdet=-1.8787 lr=1.66e-05 step_s=18.25 mem=22.9GB
+epoch=44/50 step=4200/4850 train_bpd=4.6834 clean_bpd=3.8960 prior=-0.4328 neg_logdet=-1.8781 lr=1.61e-05 step_s=18.24 mem=22.9GB
+epoch=44/50 step=4210/4850 train_bpd=4.6819 clean_bpd=3.8847 prior=-0.4337 neg_logdet=-1.8787 lr=1.56e-05 step_s=18.26 mem=22.9GB
+epoch=44/50 step=4220/4850 train_bpd=4.6814 clean_bpd=3.8792 prior=-0.4350 neg_logdet=-1.8779 lr=1.52e-05 step_s=18.25 mem=22.9GB
+epoch=44/50 step=4230/4850 train_bpd=4.6765 clean_bpd=3.8769 prior=-0.4384 neg_logdet=-1.8794 lr=1.47e-05 step_s=18.25 mem=22.9GB
+epoch=44/50 step=4240/4850 train_bpd=4.6922 clean_bpd=3.8886 prior=-0.4223 neg_logdet=-1.8798 lr=1.42e-05 step_s=18.24 mem=22.9GB
+epoch=44/50 step=4250/4850 train_bpd=4.6920 clean_bpd=3.8738 prior=-0.4233 neg_logdet=-1.8791 lr=1.38e-05 step_s=18.24 mem=22.9GB
+epoch=44/50 step=4260/4850 train_bpd=4.6686 clean_bpd=3.8798 prior=-0.4439 neg_logdet=-1.8818 lr=1.33e-05 step_s=18.25 mem=22.9GB
+epoch=44 done train_bpd=4.6850 val_bpd=4.7132 val_prior=-0.2854 val_neg_logdet=-1.9957 train_seconds=1770.3 val_seconds=71.6
+epoch=45/50 step=4270/4850 train_bpd=4.6683 clean_bpd=3.8958 prior=-0.4425 neg_logdet=-1.8836 lr=1.29e-05 step_s=18.43 mem=22.9GB
+epoch=45/50 step=4280/4850 train_bpd=4.6596 clean_bpd=3.8770 prior=-0.4527 neg_logdet=-1.8820 lr=1.24e-05 step_s=18.26 mem=22.9GB
+epoch=45/50 step=4290/4850 train_bpd=4.6751 clean_bpd=3.8728 prior=-0.4399 neg_logdet=-1.8794 lr=1.20e-05 step_s=18.24 mem=22.9GB
+epoch=45/50 step=4300/4850 train_bpd=4.6853 clean_bpd=3.8779 prior=-0.4277 neg_logdet=-1.8813 lr=1.16e-05 step_s=18.25 mem=22.9GB
+epoch=45/50 step=4310/4850 train_bpd=4.6826 clean_bpd=3.8746 prior=-0.4305 neg_logdet=-1.8813 lr=1.12e-05 step_s=18.25 mem=22.9GB
+epoch=45/50 step=4320/4850 train_bpd=4.6834 clean_bpd=3.8815 prior=-0.4309 neg_logdet=-1.8800 lr=1.08e-05 step_s=18.26 mem=22.9GB
+epoch=45/50 step=4330/4850 train_bpd=4.6819 clean_bpd=3.8708 prior=-0.4319 neg_logdet=-1.8806 lr=1.04e-05 step_s=18.25 mem=22.9GB
+epoch=45/50 step=4340/4850 train_bpd=4.6879 clean_bpd=3.8732 prior=-0.4295 neg_logdet=-1.8770 lr=9.99e-06 step_s=18.24 mem=22.9GB
+epoch=45/50 step=4350/4850 train_bpd=4.6838 clean_bpd=3.8718 prior=-0.4308 neg_logdet=-1.8797 lr=9.61e-06 step_s=18.26 mem=22.9GB
+epoch=45/50 step=4360/4850 train_bpd=4.6925 clean_bpd=3.8876 prior=-0.4217 neg_logdet=-1.8801 lr=9.23e-06 step_s=18.24 mem=22.9GB
+epoch=45 done train_bpd=4.6804 val_bpd=4.6127 val_prior=-0.3800 val_neg_logdet=-2.0016 train_seconds=1770.6 val_seconds=71.2
+epoch=46/50 step=4370/4850 train_bpd=4.7197 clean_bpd=3.8923 prior=-0.3977 neg_logdet=-1.8770 lr=8.86e-06 step_s=18.28 mem=22.9GB
+epoch=46/50 step=4380/4850 train_bpd=4.6775 clean_bpd=3.8670 prior=-0.4382 neg_logdet=-1.8787 lr=8.50e-06 step_s=18.26 mem=22.9GB
+epoch=46/50 step=4390/4850 train_bpd=4.6826 clean_bpd=3.8639 prior=-0.4316 neg_logdet=-1.8802 lr=8.15e-06 step_s=18.25 mem=22.9GB
+epoch=46/50 step=4400/4850 train_bpd=4.6866 clean_bpd=3.8695 prior=-0.4279 neg_logdet=-1.8799 lr=7.80e-06 step_s=18.27 mem=22.9GB
+epoch=46/50 step=4410/4850 train_bpd=4.6874 clean_bpd=3.8830 prior=-0.4263 neg_logdet=-1.8806 lr=7.46e-06 step_s=18.24 mem=22.9GB
+epoch=46/50 step=4420/4850 train_bpd=4.6644 clean_bpd=3.8615 prior=-0.4498 neg_logdet=-1.8802 lr=7.13e-06 step_s=18.25 mem=22.9GB
+epoch=46/50 step=4430/4850 train_bpd=4.6828 clean_bpd=3.8770 prior=-0.4315 neg_logdet=-1.8801 lr=6.80e-06 step_s=18.24 mem=22.9GB
+epoch=46/50 step=4440/4850 train_bpd=4.6770 clean_bpd=3.8808 prior=-0.4374 neg_logdet=-1.8799 lr=6.48e-06 step_s=18.25 mem=22.9GB
+epoch=46/50 step=4450/4850 train_bpd=4.6683 clean_bpd=3.8795 prior=-0.4442 neg_logdet=-1.8818 lr=6.17e-06 step_s=18.23 mem=22.9GB
+epoch=46/50 step=4460/4850 train_bpd=4.6818 clean_bpd=3.8842 prior=-0.4317 neg_logdet=-1.8808 lr=5.87e-06 step_s=18.23 mem=22.9GB
+epoch=46 done train_bpd=4.6806 val_bpd=4.5944 val_prior=-0.4008 val_neg_logdet=-1.9991 train_seconds=1770.0 val_seconds=71.4
+epoch=47/50 step=4470/4850 train_bpd=4.6944 clean_bpd=3.8751 prior=-0.4196 neg_logdet=-1.8804 lr=5.58e-06 step_s=18.29 mem=22.9GB
+epoch=47/50 step=4480/4850 train_bpd=4.6864 clean_bpd=3.8840 prior=-0.4265 neg_logdet=-1.8815 lr=5.29e-06 step_s=18.22 mem=22.9GB
+epoch=47/50 step=4490/4850 train_bpd=4.6745 clean_bpd=3.8666 prior=-0.4383 neg_logdet=-1.8816 lr=5.01e-06 step_s=18.25 mem=22.9GB
+epoch=47/50 step=4500/4850 train_bpd=4.6674 clean_bpd=3.8778 prior=-0.4453 neg_logdet=-1.8817 lr=4.73e-06 step_s=18.26 mem=22.9GB
+epoch=47/50 step=4510/4850 train_bpd=4.7025 clean_bpd=3.8894 prior=-0.4123 neg_logdet=-1.8796 lr=4.47e-06 step_s=18.24 mem=22.9GB
+epoch=47/50 step=4520/4850 train_bpd=4.6782 clean_bpd=3.8895 prior=-0.4349 neg_logdet=-1.8813 lr=4.21e-06 step_s=18.22 mem=22.9GB
+epoch=47/50 step=4530/4850 train_bpd=4.6788 clean_bpd=3.8740 prior=-0.4342 neg_logdet=-1.8814 lr=3.96e-06 step_s=18.26 mem=22.9GB
+epoch=47/50 step=4540/4850 train_bpd=4.6769 clean_bpd=3.8737 prior=-0.4372 neg_logdet=-1.8803 lr=3.72e-06 step_s=18.24 mem=22.9GB
+epoch=47/50 step=4550/4850 train_bpd=4.6623 clean_bpd=3.8761 prior=-0.4507 neg_logdet=-1.8813 lr=3.48e-06 step_s=18.24 mem=22.9GB
+epoch=47 done train_bpd=4.6791 val_bpd=4.6205 val_prior=-0.3797 val_neg_logdet=-1.9942 train_seconds=1770.1 val_seconds=71.3
+epoch=48/50 step=4560/4850 train_bpd=4.7074 clean_bpd=3.8528 prior=-0.4129 neg_logdet=-1.8741 lr=3.26e-06 step_s=18.59 mem=22.9GB
+epoch=48/50 step=4570/4850 train_bpd=4.6662 clean_bpd=3.8593 prior=-0.4456 neg_logdet=-1.8825 lr=3.04e-06 step_s=18.24 mem=22.9GB
+epoch=48/50 step=4580/4850 train_bpd=4.6592 clean_bpd=3.8596 prior=-0.4549 neg_logdet=-1.8802 lr=2.82e-06 step_s=18.29 mem=22.9GB
+epoch=48/50 step=4590/4850 train_bpd=4.7071 clean_bpd=3.8797 prior=-0.4079 neg_logdet=-1.8794 lr=2.62e-06 step_s=18.28 mem=22.9GB
+epoch=48/50 step=4600/4850 train_bpd=4.6731 clean_bpd=3.8707 prior=-0.4417 neg_logdet=-1.8795 lr=2.42e-06 step_s=18.27 mem=22.9GB
+epoch=48/50 step=4610/4850 train_bpd=4.6622 clean_bpd=3.8529 prior=-0.4503 neg_logdet=-1.8818 lr=2.23e-06 step_s=18.27 mem=22.9GB
+epoch=48/50 step=4620/4850 train_bpd=4.6740 clean_bpd=3.8684 prior=-0.4376 neg_logdet=-1.8828 lr=2.05e-06 step_s=18.29 mem=22.9GB
+epoch=48/50 step=4630/4850 train_bpd=4.6684 clean_bpd=3.8739 prior=-0.4427 neg_logdet=-1.8832 lr=1.88e-06 step_s=18.27 mem=22.9GB
+epoch=48/50 step=4640/4850 train_bpd=4.6824 clean_bpd=3.8854 prior=-0.4297 neg_logdet=-1.8823 lr=1.71e-06 step_s=18.29 mem=22.9GB
+epoch=48/50 step=4650/4850 train_bpd=4.6780 clean_bpd=3.8840 prior=-0.4352 neg_logdet=-1.8812 lr=1.55e-06 step_s=18.27 mem=22.9GB
+epoch=48 done train_bpd=4.6746 val_bpd=4.5636 val_prior=-0.4280 val_neg_logdet=-2.0028 train_seconds=1772.6 val_seconds=71.3
+epoch=49/50 step=4660/4850 train_bpd=4.6972 clean_bpd=3.8747 prior=-0.4174 neg_logdet=-1.8798 lr=1.40e-06 step_s=18.31 mem=22.9GB
+epoch=49/50 step=4670/4850 train_bpd=4.6942 clean_bpd=3.8904 prior=-0.4200 neg_logdet=-1.8801 lr=1.26e-06 step_s=18.25 mem=22.9GB
+epoch=49/50 step=4680/4850 train_bpd=4.6911 clean_bpd=3.8788 prior=-0.4244 neg_logdet=-1.8788 lr=1.12e-06 step_s=18.24 mem=22.9GB
+epoch=49/50 step=4690/4850 train_bpd=4.6647 clean_bpd=3.8685 prior=-0.4483 neg_logdet=-1.8813 lr=9.93e-07 step_s=18.27 mem=22.9GB
+epoch=49/50 step=4700/4850 train_bpd=4.6901 clean_bpd=3.8807 prior=-0.4225 neg_logdet=-1.8818 lr=8.73e-07 step_s=18.26 mem=22.9GB
+epoch=49/50 step=4710/4850 train_bpd=4.6930 clean_bpd=3.8769 prior=-0.4240 neg_logdet=-1.8774 lr=7.61e-07 step_s=18.26 mem=22.9GB
+epoch=49/50 step=4720/4850 train_bpd=4.6768 clean_bpd=3.8628 prior=-0.4367 neg_logdet=-1.8809 lr=6.56e-07 step_s=18.25 mem=22.9GB
+epoch=49/50 step=4730/4850 train_bpd=4.6773 clean_bpd=3.8685 prior=-0.4373 neg_logdet=-1.8798 lr=5.59e-07 step_s=18.25 mem=22.9GB
+epoch=49/50 step=4740/4850 train_bpd=4.6773 clean_bpd=3.8870 prior=-0.4344 neg_logdet=-1.8826 lr=4.70e-07 step_s=18.25 mem=22.9GB
+epoch=49/50 step=4750/4850 train_bpd=4.6817 clean_bpd=3.8842 prior=-0.4327 neg_logdet=-1.8800 lr=3.88e-07 step_s=18.26 mem=22.9GB
+epoch=49 done train_bpd=4.6834 val_bpd=4.6214 val_prior=-0.3713 val_neg_logdet=-2.0016 train_seconds=1770.8 val_seconds=71.1
+epoch=50/50 step=4760/4850 train_bpd=4.6776 clean_bpd=3.8771 prior=-0.4368 neg_logdet=-1.8800 lr=3.15e-07 step_s=18.29 mem=22.9GB
+epoch=50/50 step=4770/4850 train_bpd=4.6806 clean_bpd=3.8667 prior=-0.4335 neg_logdet=-1.8802 lr=2.49e-07 step_s=18.23 mem=22.9GB
+epoch=50/50 step=4780/4850 train_bpd=4.6610 clean_bpd=3.8550 prior=-0.4515 neg_logdet=-1.8818 lr=1.90e-07 step_s=18.25 mem=22.9GB
+epoch=50/50 step=4790/4850 train_bpd=4.6868 clean_bpd=3.8787 prior=-0.4272 neg_logdet=-1.8804 lr=1.40e-07 step_s=18.27 mem=22.9GB
+epoch=50/50 step=4800/4850 train_bpd=4.6861 clean_bpd=3.8847 prior=-0.4281 neg_logdet=-1.8802 lr=9.71e-08 step_s=18.23 mem=22.9GB
+epoch=50/50 step=4810/4850 train_bpd=4.6901 clean_bpd=3.8709 prior=-0.4248 neg_logdet=-1.8794 lr=6.22e-08 step_s=18.25 mem=22.9GB
+epoch=50/50 step=4820/4850 train_bpd=4.6983 clean_bpd=3.8707 prior=-0.4186 neg_logdet=-1.8774 lr=3.50e-08 step_s=18.26 mem=22.9GB
+epoch=50/50 step=4830/4850 train_bpd=4.6800 clean_bpd=3.8791 prior=-0.4356 neg_logdet=-1.8788 lr=1.55e-08 step_s=18.26 mem=22.9GB
+epoch=50/50 step=4840/4850 train_bpd=4.6734 clean_bpd=3.8748 prior=-0.4396 neg_logdet=-1.8813 lr=3.88e-09 step_s=18.24 mem=22.9GB
+epoch=50/50 step=4850/4850 train_bpd=4.6641 clean_bpd=3.8774 prior=-0.4474 neg_logdet=-1.8829 lr=0.00e+00 step_s=18.24 mem=22.9GB
+epoch=50 done train_bpd=4.6799 val_bpd=4.7010 val_prior=-0.3014 val_neg_logdet=-1.9920 train_seconds=1770.4 val_seconds=71.4
+peak_gpu_memory=22.94 GB
+done best_val_bpd=4.3786
+[run_v3] 2026-12-14T17:10:01+03:30 last_epoch=50 horizon=125 python=/home/cs/jet_run/venv/bin/python
+device=cuda:0 amp=True scan=fused noise_max=0.1 clean_prob=0.5
+params: flow=51,599,768 prior=28,230,216 (backbone=21,122,760 local_flow=7,107,456) total=79,829,984
+train images=100000 val images=10000
+resumed /home/cs/jet_run/floma_v3/checkpoints/floma_v3_50ep/last.pt epoch=50 step=4850 best=4.3786
+steps/epoch=97 x accum=4 effective_batch=1024 epochs=125
+epoch=51/125 step=4860/12125 train_bpd=5.3902 clean_bpd=5.0604 prior=0.2696 neg_logdet=-1.8738 lr=2.25e-04 step_s=18.33 mem=23.3GB
+epoch=51/125 step=4870/12125 train_bpd=5.0715 clean_bpd=4.4661 prior=-0.0589 neg_logdet=-1.8639 lr=2.24e-04 step_s=18.23 mem=23.3GB
+epoch=51/125 step=4880/12125 train_bpd=4.9781 clean_bpd=4.3087 prior=-0.1310 neg_logdet=-1.8852 lr=2.24e-04 step_s=18.24 mem=23.3GB
+epoch=51/125 step=4890/12125 train_bpd=4.9137 clean_bpd=4.2428 prior=-0.1749 neg_logdet=-1.9057 lr=2.23e-04 step_s=18.24 mem=23.3GB
+epoch=51/125 step=4900/12125 train_bpd=4.8649 clean_bpd=4.1789 prior=-0.2107 neg_logdet=-1.9188 lr=2.23e-04 step_s=18.24 mem=23.3GB
+epoch=51/125 step=4910/12125 train_bpd=4.8362 clean_bpd=4.1444 prior=-0.2330 neg_logdet=-1.9252 lr=2.23e-04 step_s=18.25 mem=23.3GB
+epoch=51/125 step=4920/12125 train_bpd=4.8480 clean_bpd=4.1398 prior=-0.2149 neg_logdet=-1.9315 lr=2.22e-04 step_s=18.23 mem=23.3GB
+epoch=51/125 step=4930/12125 train_bpd=4.8004 clean_bpd=4.0894 prior=-0.2509 neg_logdet=-1.9430 lr=2.22e-04 step_s=18.25 mem=23.3GB
+epoch=51/125 step=4940/12125 train_bpd=4.8143 clean_bpd=4.0967 prior=-0.2349 neg_logdet=-1.9451 lr=2.22e-04 step_s=18.23 mem=23.3GB
+epoch=51 done train_bpd=4.9360 val_bpd=4.7667 val_prior=-0.2017 val_neg_logdet=-2.0259 train_seconds=1770.0 val_seconds=70.2
+epoch=52/125 step=4950/12125 train_bpd=4.7896 clean_bpd=4.0770 prior=-0.2514 neg_logdet=-1.9534 lr=2.21e-04 step_s=18.43 mem=23.3GB
+epoch=52/125 step=4960/12125 train_bpd=4.8089 clean_bpd=4.0838 prior=-0.2339 neg_logdet=-1.9515 lr=2.21e-04 step_s=18.25 mem=23.3GB
+epoch=52/125 step=4970/12125 train_bpd=4.8000 clean_bpd=4.0654 prior=-0.2365 neg_logdet=-1.9579 lr=2.20e-04 step_s=18.25 mem=23.3GB
+epoch=52/125 step=4980/12125 train_bpd=4.7787 clean_bpd=4.0621 prior=-0.2527 neg_logdet=-1.9630 lr=2.20e-04 step_s=18.27 mem=23.3GB
+epoch=52/125 step=4990/12125 train_bpd=4.7669 clean_bpd=4.0473 prior=-0.2641 neg_logdet=-1.9633 lr=2.20e-04 step_s=18.26 mem=23.3GB
+epoch=52/125 step=5000/12125 train_bpd=4.7893 clean_bpd=4.0626 prior=-0.2370 neg_logdet=-1.9680 lr=2.19e-04 step_s=18.26 mem=23.3GB
+epoch=52/125 step=5010/12125 train_bpd=4.7904 clean_bpd=4.0551 prior=-0.2364 neg_logdet=-1.9676 lr=2.19e-04 step_s=18.25 mem=23.3GB
+epoch=52/125 step=5020/12125 train_bpd=4.7833 clean_bpd=4.0525 prior=-0.2372 neg_logdet=-1.9739 lr=2.19e-04 step_s=18.26 mem=23.3GB
+epoch=52/125 step=5030/12125 train_bpd=4.7908 clean_bpd=4.0707 prior=-0.2267 neg_logdet=-1.9768 lr=2.18e-04 step_s=18.28 mem=23.3GB
+epoch=52/125 step=5040/12125 train_bpd=4.7780 clean_bpd=4.0479 prior=-0.2406 neg_logdet=-1.9757 lr=2.18e-04 step_s=18.29 mem=23.3GB
+epoch=52 done train_bpd=4.7870 val_bpd=4.6115 val_prior=-0.3077 val_neg_logdet=-2.0751 train_seconds=1771.7 val_seconds=69.9
+epoch=53/125 step=5050/12125 train_bpd=4.7648 clean_bpd=4.0273 prior=-0.2487 neg_logdet=-1.9808 lr=2.17e-04 step_s=18.32 mem=23.3GB
+epoch=53/125 step=5060/12125 train_bpd=4.7965 clean_bpd=4.0512 prior=-0.2192 neg_logdet=-1.9786 lr=2.17e-04 step_s=18.26 mem=23.3GB
+epoch=53/125 step=5070/12125 train_bpd=4.7636 clean_bpd=4.0464 prior=-0.2426 neg_logdet=-1.9881 lr=2.17e-04 step_s=18.24 mem=23.3GB
+epoch=53/125 step=5080/12125 train_bpd=4.7647 clean_bpd=4.0353 prior=-0.2413 neg_logdet=-1.9884 lr=2.16e-04 step_s=18.23 mem=23.3GB
+epoch=53/125 step=5090/12125 train_bpd=4.7757 clean_bpd=4.0298 prior=-0.2323 neg_logdet=-1.9863 lr=2.16e-04 step_s=18.26 mem=23.3GB
+epoch=53/125 step=5100/12125 train_bpd=4.7851 clean_bpd=4.0494 prior=-0.2087 neg_logdet=-2.0006 lr=2.15e-04 step_s=18.23 mem=23.3GB
+epoch=53/125 step=5110/12125 train_bpd=4.7871 clean_bpd=4.0568 prior=-0.2018 neg_logdet=-2.0055 lr=2.15e-04 step_s=18.23 mem=23.3GB
+epoch=53/125 step=5120/12125 train_bpd=4.7935 clean_bpd=4.0674 prior=-0.1963 neg_logdet=-2.0045 lr=2.15e-04 step_s=18.23 mem=23.3GB
+epoch=53/125 step=5130/12125 train_bpd=4.7884 clean_bpd=4.0625 prior=-0.2013 neg_logdet=-2.0047 lr=2.14e-04 step_s=18.25 mem=23.3GB
+epoch=53/125 step=5140/12125 train_bpd=4.7844 clean_bpd=4.0563 prior=-0.2046 neg_logdet=-2.0054 lr=2.14e-04 step_s=18.26 mem=23.3GB
+epoch=53 done train_bpd=4.7807 val_bpd=4.6205 val_prior=-0.2842 val_neg_logdet=-2.0897 train_seconds=1769.9 val_seconds=69.8
+epoch=54/125 step=5150/12125 train_bpd=4.7671 clean_bpd=4.0400 prior=-0.2203 neg_logdet=-2.0070 lr=2.14e-04 step_s=18.29 mem=23.3GB
+epoch=54/125 step=5160/12125 train_bpd=4.7613 clean_bpd=4.0024 prior=-0.2258 neg_logdet=-2.0073 lr=2.13e-04 step_s=18.25 mem=23.3GB
+epoch=54/125 step=5170/12125 train_bpd=4.7675 clean_bpd=4.0255 prior=-0.2189 neg_logdet=-2.0079 lr=2.13e-04 step_s=18.27 mem=23.3GB
+epoch=54/125 step=5180/12125 train_bpd=4.7642 clean_bpd=4.0211 prior=-0.2197 neg_logdet=-2.0105 lr=2.12e-04 step_s=18.22 mem=23.3GB
+epoch=54/125 step=5190/12125 train_bpd=4.7720 clean_bpd=4.0178 prior=-0.2083 neg_logdet=-2.0140 lr=2.12e-04 step_s=18.27 mem=23.3GB
+epoch=54/125 step=5200/12125 train_bpd=4.7641 clean_bpd=4.0309 prior=-0.2148 neg_logdet=-2.0155 lr=2.12e-04 step_s=18.23 mem=23.3GB
+epoch=54/125 step=5210/12125 train_bpd=4.7765 clean_bpd=4.0375 prior=-0.1972 neg_logdet=-2.0206 lr=2.11e-04 step_s=18.24 mem=23.3GB
+epoch=54/125 step=5220/12125 train_bpd=4.7593 clean_bpd=4.0052 prior=-0.2158 neg_logdet=-2.0193 lr=2.11e-04 step_s=18.26 mem=23.3GB
+epoch=54/125 step=5230/12125 train_bpd=4.7692 clean_bpd=4.0170 prior=-0.2054 neg_logdet=-2.0198 lr=2.10e-04 step_s=18.28 mem=23.3GB
+epoch=54 done train_bpd=4.7691 val_bpd=5.2733 val_prior=0.3483 val_neg_logdet=-2.0693 train_seconds=1770.8 val_seconds=69.9
+epoch=55/125 step=5240/12125 train_bpd=4.8392 clean_bpd=4.0643 prior=-0.1401 neg_logdet=-2.0151 lr=2.10e-04 step_s=18.41 mem=23.3GB
+epoch=55/125 step=5250/12125 train_bpd=4.7756 clean_bpd=4.0429 prior=-0.2006 neg_logdet=-2.0182 lr=2.10e-04 step_s=18.25 mem=23.3GB
+epoch=55/125 step=5260/12125 train_bpd=4.7866 clean_bpd=4.0279 prior=-0.1864 neg_logdet=-2.0213 lr=2.09e-04 step_s=18.23 mem=23.3GB
+epoch=55/125 step=5270/12125 train_bpd=4.7707 clean_bpd=4.0255 prior=-0.1977 neg_logdet=-2.0260 lr=2.09e-04 step_s=18.26 mem=23.3GB
+epoch=55/125 step=5280/12125 train_bpd=4.7520 clean_bpd=3.9993 prior=-0.2138 neg_logdet=-2.0286 lr=2.08e-04 step_s=18.24 mem=23.3GB
+epoch=55/125 step=5290/12125 train_bpd=4.7442 clean_bpd=3.9991 prior=-0.2200 neg_logdet=-2.0302 lr=2.08e-04 step_s=18.25 mem=23.3GB
+epoch=55/125 step=5300/12125 train_bpd=4.7151 clean_bpd=3.9898 prior=-0.2446 neg_logdet=-2.0347 lr=2.08e-04 step_s=18.24 mem=23.3GB
+epoch=55/125 step=5310/12125 train_bpd=4.7523 clean_bpd=3.9914 prior=-0.2080 neg_logdet=-2.0340 lr=2.07e-04 step_s=18.25 mem=23.3GB
+epoch=55/125 step=5320/12125 train_bpd=4.7475 clean_bpd=3.9917 prior=-0.2122 neg_logdet=-2.0347 lr=2.07e-04 step_s=18.26 mem=23.3GB
+epoch=55/125 step=5330/12125 train_bpd=4.7390 clean_bpd=3.9929 prior=-0.2186 neg_logdet=-2.0368 lr=2.06e-04 step_s=18.23 mem=23.3GB
+epoch=55 done train_bpd=4.7545 val_bpd=4.5076 val_prior=-0.3379 val_neg_logdet=-2.1489 train_seconds=1770.1 val_seconds=69.8
+epoch=56/125 step=5340/12125 train_bpd=4.7366 clean_bpd=3.9706 prior=-0.2181 neg_logdet=-2.0397 lr=2.06e-04 step_s=18.32 mem=23.3GB
+epoch=56/125 step=5350/12125 train_bpd=4.7355 clean_bpd=3.9841 prior=-0.2152 neg_logdet=-2.0436 lr=2.06e-04 step_s=18.28 mem=23.3GB
+epoch=56/125 step=5360/12125 train_bpd=4.7446 clean_bpd=3.9967 prior=-0.2076 neg_logdet=-2.0421 lr=2.05e-04 step_s=18.25 mem=23.3GB
+epoch=56/125 step=5370/12125 train_bpd=4.7362 clean_bpd=3.9884 prior=-0.2123 neg_logdet=-2.0459 lr=2.05e-04 step_s=18.26 mem=23.3GB
+epoch=56/125 step=5380/12125 train_bpd=4.7395 clean_bpd=3.9839 prior=-0.2086 neg_logdet=-2.0463 lr=2.04e-04 step_s=18.26 mem=23.3GB
+epoch=56/125 step=5390/12125 train_bpd=4.7372 clean_bpd=3.9906 prior=-0.2097 neg_logdet=-2.0474 lr=2.04e-04 step_s=18.26 mem=23.3GB
+epoch=56/125 step=5400/12125 train_bpd=4.7226 clean_bpd=3.9801 prior=-0.2215 neg_logdet=-2.0503 lr=2.04e-04 step_s=18.28 mem=23.3GB
+epoch=56/125 step=5410/12125 train_bpd=4.7548 clean_bpd=3.9838 prior=-0.1949 neg_logdet=-2.0447 lr=2.03e-04 step_s=18.25 mem=23.3GB
+epoch=56/125 step=5420/12125 train_bpd=4.7286 clean_bpd=3.9856 prior=-0.2143 neg_logdet=-2.0514 lr=2.03e-04 step_s=18.26 mem=23.3GB
+epoch=56/125 step=5430/12125 train_bpd=4.7316 clean_bpd=3.9759 prior=-0.2045 neg_logdet=-2.0582 lr=2.02e-04 step_s=18.24 mem=23.3GB
+epoch=56 done train_bpd=4.7368 val_bpd=4.5970 val_prior=-0.2298 val_neg_logdet=-2.1675 train_seconds=1771.6 val_seconds=69.8
+epoch=57/125 step=5440/12125 train_bpd=4.7434 clean_bpd=3.9764 prior=-0.1906 neg_logdet=-2.0603 lr=2.02e-04 step_s=18.32 mem=23.3GB
+epoch=57/125 step=5450/12125 train_bpd=4.7309 clean_bpd=3.9745 prior=-0.2062 neg_logdet=-2.0572 lr=2.02e-04 step_s=18.22 mem=23.3GB
+epoch=57/125 step=5460/12125 train_bpd=4.7467 clean_bpd=3.9776 prior=-0.1907 neg_logdet=-2.0570 lr=2.01e-04 step_s=18.24 mem=23.3GB
+epoch=57/125 step=5470/12125 train_bpd=4.7367 clean_bpd=3.9742 prior=-0.1983 neg_logdet=-2.0593 lr=2.01e-04 step_s=18.23 mem=23.3GB
+epoch=57/125 step=5480/12125 train_bpd=4.7428 clean_bpd=4.0018 prior=-0.1873 neg_logdet=-2.0642 lr=2.00e-04 step_s=18.24 mem=23.3GB
+epoch=57/125 step=5490/12125 train_bpd=4.7232 clean_bpd=3.9541 prior=-0.2049 neg_logdet=-2.0663 lr=2.00e-04 step_s=18.26 mem=23.3GB
+epoch=57/125 step=5500/12125 train_bpd=4.7333 clean_bpd=3.9699 prior=-0.1942 neg_logdet=-2.0669 lr=2.00e-04 step_s=18.23 mem=23.3GB
+epoch=57/125 step=5510/12125 train_bpd=4.7256 clean_bpd=3.9573 prior=-0.1953 neg_logdet=-2.0735 lr=1.99e-04 step_s=18.23 mem=23.3GB
+epoch=57/125 step=5520/12125 train_bpd=4.7266 clean_bpd=3.9646 prior=-0.1936 neg_logdet=-2.0742 lr=1.99e-04 step_s=18.24 mem=23.3GB
+epoch=57 done train_bpd=4.7330 val_bpd=4.5068 val_prior=-0.3084 val_neg_logdet=-2.1791 train_seconds=1769.8 val_seconds=70.0
+epoch=58/125 step=5530/12125 train_bpd=4.6624 clean_bpd=3.9096 prior=-0.2516 neg_logdet=-2.0803 lr=1.98e-04 step_s=18.59 mem=23.3GB
+epoch=58/125 step=5540/12125 train_bpd=4.7332 clean_bpd=3.9690 prior=-0.1854 neg_logdet=-2.0758 lr=1.98e-04 step_s=18.27 mem=23.3GB
+epoch=58/125 step=5550/12125 train_bpd=4.7076 clean_bpd=3.9679 prior=-0.2040 neg_logdet=-2.0828 lr=1.97e-04 step_s=18.25 mem=23.3GB
+epoch=58/125 step=5560/12125 train_bpd=4.7286 clean_bpd=3.9747 prior=-0.1853 neg_logdet=-2.0805 lr=1.97e-04 step_s=18.24 mem=23.3GB
+epoch=58/125 step=5570/12125 train_bpd=4.7354 clean_bpd=3.9749 prior=-0.1744 neg_logdet=-2.0846 lr=1.97e-04 step_s=18.24 mem=23.3GB
+epoch=58/125 step=5580/12125 train_bpd=4.7311 clean_bpd=3.9734 prior=-0.1743 neg_logdet=-2.0889 lr=1.96e-04 step_s=18.26 mem=23.3GB
+epoch=58/125 step=5590/12125 train_bpd=4.7419 clean_bpd=3.9842 prior=-0.1691 neg_logdet=-2.0833 lr=1.96e-04 step_s=18.25 mem=23.3GB
+epoch=58/125 step=5600/12125 train_bpd=4.7397 clean_bpd=3.9906 prior=-0.1730 neg_logdet=-2.0817 lr=1.95e-04 step_s=18.22 mem=23.3GB
+epoch=58/125 step=5610/12125 train_bpd=4.7364 clean_bpd=3.9794 prior=-0.1779 neg_logdet=-2.0800 lr=1.95e-04 step_s=18.27 mem=23.3GB
+epoch=58/125 step=5620/12125 train_bpd=4.7225 clean_bpd=3.9694 prior=-0.1824 neg_logdet=-2.0895 lr=1.95e-04 step_s=18.24 mem=23.3GB
+epoch=58 done train_bpd=4.7297 val_bpd=4.7495 val_prior=-0.0516 val_neg_logdet=-2.1932 train_seconds=1770.5 val_seconds=70.1
+epoch=59/125 step=5630/12125 train_bpd=4.7247 clean_bpd=3.9792 prior=-0.1813 neg_logdet=-2.0883 lr=1.94e-04 step_s=18.34 mem=23.3GB
+epoch=59/125 step=5640/12125 train_bpd=4.7142 clean_bpd=3.9533 prior=-0.1832 neg_logdet=-2.0969 lr=1.94e-04 step_s=18.21 mem=23.3GB
+epoch=59/125 step=5650/12125 train_bpd=4.7467 clean_bpd=3.9758 prior=-0.1517 neg_logdet=-2.0960 lr=1.93e-04 step_s=18.27 mem=23.3GB
+epoch=59/125 step=5660/12125 train_bpd=4.7243 clean_bpd=3.9684 prior=-0.1646 neg_logdet=-2.1055 lr=1.93e-04 step_s=18.25 mem=23.3GB
+epoch=59/125 step=5670/12125 train_bpd=4.7222 clean_bpd=3.9670 prior=-0.1704 neg_logdet=-2.1017 lr=1.93e-04 step_s=18.26 mem=23.3GB
+epoch=59/125 step=5680/12125 train_bpd=4.7386 clean_bpd=3.9631 prior=-0.1530 neg_logdet=-2.1027 lr=1.92e-04 step_s=18.22 mem=23.3GB
+epoch=59/125 step=5690/12125 train_bpd=4.7196 clean_bpd=3.9607 prior=-0.1735 neg_logdet=-2.1013 lr=1.92e-04 step_s=18.25 mem=23.3GB
+epoch=59/125 step=5700/12125 train_bpd=4.7219 clean_bpd=3.9589 prior=-0.1718 neg_logdet=-2.1006 lr=1.91e-04 step_s=18.24 mem=23.3GB
+epoch=59/125 step=5710/12125 train_bpd=4.7141 clean_bpd=3.9509 prior=-0.1754 neg_logdet=-2.1048 lr=1.91e-04 step_s=18.23 mem=23.3GB
+epoch=59/125 step=5720/12125 train_bpd=4.7069 clean_bpd=3.9442 prior=-0.1844 neg_logdet=-2.1030 lr=1.90e-04 step_s=18.23 mem=23.3GB
+epoch=59 done train_bpd=4.7220 val_bpd=5.7355 val_prior=0.9037 val_neg_logdet=-2.1625 train_seconds=1769.8 val_seconds=69.9
+epoch=60/125 step=5730/12125 train_bpd=4.7222 clean_bpd=3.9346 prior=-0.1663 neg_logdet=-2.1058 lr=1.90e-04 step_s=18.30 mem=23.3GB
+epoch=60/125 step=5740/12125 train_bpd=4.7152 clean_bpd=3.9558 prior=-0.1713 neg_logdet=-2.1079 lr=1.90e-04 step_s=18.25 mem=23.3GB
+epoch=60/125 step=5750/12125 train_bpd=4.7294 clean_bpd=3.9691 prior=-0.1504 neg_logdet=-2.1146 lr=1.89e-04 step_s=18.27 mem=23.3GB
+epoch=60/125 step=5760/12125 train_bpd=4.7473 clean_bpd=3.9771 prior=-0.1239 neg_logdet=-2.1232 lr=1.89e-04 step_s=18.25 mem=23.3GB
+epoch=60/125 step=5770/12125 train_bpd=4.7277 clean_bpd=3.9612 prior=-0.1377 neg_logdet=-2.1290 lr=1.88e-04 step_s=18.22 mem=23.3GB
+epoch=60/125 step=5780/12125 train_bpd=4.7268 clean_bpd=3.9534 prior=-0.1385 neg_logdet=-2.1291 lr=1.88e-04 step_s=18.25 mem=23.3GB
+epoch=60/125 step=5790/12125 train_bpd=4.7115 clean_bpd=3.9483 prior=-0.1529 neg_logdet=-2.1300 lr=1.88e-04 step_s=18.24 mem=23.3GB
+epoch=60/125 step=5800/12125 train_bpd=4.7082 clean_bpd=3.9527 prior=-0.1592 neg_logdet=-2.1270 lr=1.87e-04 step_s=18.26 mem=23.3GB
+epoch=60/125 step=5810/12125 train_bpd=4.7159 clean_bpd=3.9587 prior=-0.1479 neg_logdet=-2.1306 lr=1.87e-04 step_s=18.25 mem=23.3GB
+epoch=60/125 step=5820/12125 train_bpd=4.7248 clean_bpd=3.9484 prior=-0.1396 neg_logdet=-2.1299 lr=1.86e-04 step_s=18.25 mem=23.3GB
+epoch=60 done train_bpd=4.7229 val_bpd=4.8359 val_prior=0.0423 val_neg_logdet=-2.2007 train_seconds=1770.5 val_seconds=70.0
+epoch=61/125 step=5830/12125 train_bpd=4.7191 clean_bpd=3.9500 prior=-0.1454 neg_logdet=-2.1298 lr=1.86e-04 step_s=18.30 mem=23.3GB
+epoch=61/125 step=5840/12125 train_bpd=4.7008 clean_bpd=3.9339 prior=-0.1617 neg_logdet=-2.1319 lr=1.85e-04 step_s=18.26 mem=23.3GB
+epoch=61/125 step=5850/12125 train_bpd=4.7273 clean_bpd=3.9346 prior=-0.1407 neg_logdet=-2.1264 lr=1.85e-04 step_s=18.21 mem=23.3GB
+epoch=61/125 step=5860/12125 train_bpd=4.7282 clean_bpd=3.9207 prior=-0.1404 neg_logdet=-2.1257 lr=1.85e-04 step_s=18.25 mem=23.3GB
+epoch=61/125 step=5870/12125 train_bpd=4.7262 clean_bpd=3.9292 prior=-0.1410 neg_logdet=-2.1271 lr=1.84e-04 step_s=18.27 mem=23.3GB
+epoch=61/125 step=5880/12125 train_bpd=4.6862 clean_bpd=3.9157 prior=-0.1736 neg_logdet=-2.1346 lr=1.84e-04 step_s=18.25 mem=23.3GB
+epoch=61/125 step=5890/12125 train_bpd=4.7036 clean_bpd=3.9479 prior=-0.1561 neg_logdet=-2.1346 lr=1.83e-04 step_s=18.26 mem=23.3GB
+epoch=61/125 step=5900/12125 train_bpd=4.7093 clean_bpd=3.9261 prior=-0.1531 neg_logdet=-2.1319 lr=1.83e-04 step_s=18.27 mem=23.3GB
+epoch=61/125 step=5910/12125 train_bpd=4.7049 clean_bpd=3.9248 prior=-0.1568 neg_logdet=-2.1327 lr=1.82e-04 step_s=18.25 mem=23.3GB
+epoch=61 done train_bpd=4.7112 val_bpd=4.7123 val_prior=-0.0640 val_neg_logdet=-2.2181 train_seconds=1770.9 val_seconds=69.9
+epoch=62/125 step=5920/12125 train_bpd=4.6811 clean_bpd=3.8915 prior=-0.1726 neg_logdet=-2.1406 lr=1.82e-04 step_s=18.38 mem=23.3GB
+epoch=62/125 step=5930/12125 train_bpd=4.7091 clean_bpd=3.9241 prior=-0.1527 neg_logdet=-2.1326 lr=1.82e-04 step_s=18.24 mem=23.3GB
+epoch=62/125 step=5940/12125 train_bpd=4.6958 clean_bpd=3.9195 prior=-0.1603 neg_logdet=-2.1383 lr=1.81e-04 step_s=18.26 mem=23.3GB
+epoch=62/125 step=5950/12125 train_bpd=4.6798 clean_bpd=3.9143 prior=-0.1769 neg_logdet=-2.1377 lr=1.81e-04 step_s=18.23 mem=23.3GB
+epoch=62/125 step=5960/12125 train_bpd=4.6987 clean_bpd=3.9164 prior=-0.1584 neg_logdet=-2.1373 lr=1.80e-04 step_s=18.25 mem=23.3GB
+epoch=62/125 step=5970/12125 train_bpd=4.6948 clean_bpd=3.9196 prior=-0.1592 neg_logdet=-2.1404 lr=1.80e-04 step_s=18.25 mem=23.3GB
+epoch=62/125 step=5980/12125 train_bpd=4.6868 clean_bpd=3.9004 prior=-0.1655 neg_logdet=-2.1420 lr=1.80e-04 step_s=18.25 mem=23.3GB
+epoch=62/125 step=5990/12125 train_bpd=4.7040 clean_bpd=3.8994 prior=-0.1496 neg_logdet=-2.1408 lr=1.79e-04 step_s=18.24 mem=23.3GB
+epoch=62/125 step=6000/12125 train_bpd=4.6885 clean_bpd=3.9123 prior=-0.1625 neg_logdet=-2.1434 lr=1.79e-04 step_s=18.26 mem=23.3GB
+epoch=62/125 step=6010/12125 train_bpd=4.6815 clean_bpd=3.9103 prior=-0.1709 neg_logdet=-2.1419 lr=1.78e-04 step_s=18.25 mem=23.3GB
+epoch=62 done train_bpd=4.6930 val_bpd=4.9626 val_prior=0.1827 val_neg_logdet=-2.2144 train_seconds=1770.6 val_seconds=69.7
+epoch=63/125 step=6020/12125 train_bpd=4.7073 clean_bpd=3.9470 prior=-0.1422 neg_logdet=-2.1448 lr=1.78e-04 step_s=18.30 mem=23.3GB
+epoch=63/125 step=6030/12125 train_bpd=4.8188 clean_bpd=4.0780 prior=-0.0309 neg_logdet=-2.1447 lr=1.77e-04 step_s=18.24 mem=23.3GB
+epoch=63/125 step=6040/12125 train_bpd=4.7782 clean_bpd=4.0378 prior=-0.0430 neg_logdet=-2.1732 lr=1.77e-04 step_s=18.26 mem=23.3GB
+epoch=63/125 step=6050/12125 train_bpd=4.7435 clean_bpd=3.9847 prior=-0.0516 neg_logdet=-2.1993 lr=1.77e-04 step_s=18.23 mem=23.3GB
+epoch=63/125 step=6060/12125 train_bpd=4.7150 clean_bpd=3.9520 prior=-0.0831 neg_logdet=-2.1963 lr=1.76e-04 step_s=18.25 mem=23.3GB
+epoch=63/125 step=6070/12125 train_bpd=4.6995 clean_bpd=3.9439 prior=-0.1058 neg_logdet=-2.1890 lr=1.76e-04 step_s=18.23 mem=23.3GB
+epoch=63/125 step=6080/12125 train_bpd=4.7164 clean_bpd=3.9496 prior=-0.0934 neg_logdet=-2.1845 lr=1.75e-04 step_s=18.26 mem=23.3GB
+epoch=63/125 step=6090/12125 train_bpd=4.7013 clean_bpd=3.9206 prior=-0.1060 neg_logdet=-2.1870 lr=1.75e-04 step_s=18.24 mem=23.3GB
+epoch=63/125 step=6100/12125 train_bpd=4.7162 clean_bpd=3.9517 prior=-0.0949 neg_logdet=-2.1832 lr=1.74e-04 step_s=18.27 mem=23.3GB
+epoch=63/125 step=6110/12125 train_bpd=4.7100 clean_bpd=3.9291 prior=-0.1078 neg_logdet=-2.1766 lr=1.74e-04 step_s=18.22 mem=23.3GB
+epoch=63 done train_bpd=4.7310 val_bpd=4.9036 val_prior=0.1737 val_neg_logdet=-2.2645 train_seconds=1770.1 val_seconds=69.9
+epoch=64/125 step=6120/12125 train_bpd=4.7098 clean_bpd=3.9178 prior=-0.1050 neg_logdet=-2.1795 lr=1.74e-04 step_s=18.27 mem=23.3GB
+epoch=64/125 step=6130/12125 train_bpd=4.6863 clean_bpd=3.9179 prior=-0.1276 neg_logdet=-2.1804 lr=1.73e-04 step_s=18.27 mem=23.3GB
+epoch=64/125 step=6140/12125 train_bpd=4.6987 clean_bpd=3.9276 prior=-0.1155 neg_logdet=-2.1802 lr=1.73e-04 step_s=18.26 mem=23.3GB
+epoch=64/125 step=6150/12125 train_bpd=4.6921 clean_bpd=3.9192 prior=-0.1219 neg_logdet=-2.1803 lr=1.72e-04 step_s=18.25 mem=23.3GB
+epoch=64/125 step=6160/12125 train_bpd=4.6949 clean_bpd=3.9147 prior=-0.1197 neg_logdet=-2.1797 lr=1.72e-04 step_s=18.26 mem=23.3GB
+epoch=64/125 step=6170/12125 train_bpd=4.6890 clean_bpd=3.9067 prior=-0.1265 neg_logdet=-2.1788 lr=1.71e-04 step_s=18.24 mem=23.3GB
+epoch=64/125 step=6180/12125 train_bpd=4.6995 clean_bpd=3.9118 prior=-0.1160 neg_logdet=-2.1788 lr=1.71e-04 step_s=18.25 mem=23.3GB
+epoch=64/125 step=6190/12125 train_bpd=4.6886 clean_bpd=3.8957 prior=-0.1226 neg_logdet=-2.1832 lr=1.71e-04 step_s=18.26 mem=23.3GB
+epoch=64/125 step=6200/12125 train_bpd=4.7037 clean_bpd=3.9136 prior=-0.1082 neg_logdet=-2.1825 lr=1.70e-04 step_s=18.27 mem=23.3GB
+epoch=64 done train_bpd=4.6947 val_bpd=7.1649 val_prior=2.4083 val_neg_logdet=-2.2377 train_seconds=1770.9 val_seconds=69.8
+epoch=65/125 step=6210/12125 train_bpd=4.7217 clean_bpd=3.9264 prior=-0.0897 neg_logdet=-2.1829 lr=1.70e-04 step_s=18.43 mem=23.3GB
+epoch=65/125 step=6220/12125 train_bpd=4.6843 clean_bpd=3.9097 prior=-0.1264 neg_logdet=-2.1837 lr=1.69e-04 step_s=18.24 mem=23.3GB
+epoch=65/125 step=6230/12125 train_bpd=4.6969 clean_bpd=3.9078 prior=-0.1179 neg_logdet=-2.1795 lr=1.69e-04 step_s=18.23 mem=23.3GB
+epoch=65/125 step=6240/12125 train_bpd=4.6791 clean_bpd=3.8846 prior=-0.1337 neg_logdet=-2.1816 lr=1.68e-04 step_s=18.25 mem=23.3GB
+epoch=65/125 step=6250/12125 train_bpd=4.6722 clean_bpd=3.8927 prior=-0.1370 neg_logdet=-2.1852 lr=1.68e-04 step_s=18.22 mem=23.3GB
+epoch=65/125 step=6260/12125 train_bpd=4.6951 clean_bpd=3.8926 prior=-0.1156 neg_logdet=-2.1836 lr=1.68e-04 step_s=18.23 mem=23.3GB
+epoch=65/125 step=6270/12125 train_bpd=4.6962 clean_bpd=3.8923 prior=-0.1145 neg_logdet=-2.1837 lr=1.67e-04 step_s=18.23 mem=23.3GB
+epoch=65/125 step=6280/12125 train_bpd=4.6881 clean_bpd=3.8986 prior=-0.1199 neg_logdet=-2.1863 lr=1.67e-04 step_s=18.25 mem=23.3GB
+epoch=65/125 step=6290/12125 train_bpd=4.6900 clean_bpd=3.8932 prior=-0.1179 neg_logdet=-2.1865 lr=1.66e-04 step_s=18.24 mem=23.3GB
+epoch=65/125 step=6300/12125 train_bpd=4.6686 clean_bpd=3.8840 prior=-0.1381 neg_logdet=-2.1876 lr=1.66e-04 step_s=18.24 mem=23.3GB
+epoch=65 done train_bpd=4.6879 val_bpd=4.7210 val_prior=0.0387 val_neg_logdet=-2.3120 train_seconds=1769.4 val_seconds=69.9
+epoch=66/125 step=6310/12125 train_bpd=4.6688 clean_bpd=3.8968 prior=-0.1428 neg_logdet=-2.1828 lr=1.65e-04 step_s=18.28 mem=23.3GB
+epoch=66/125 step=6320/12125 train_bpd=4.6892 clean_bpd=3.9017 prior=-0.1172 neg_logdet=-2.1879 lr=1.65e-04 step_s=18.25 mem=23.3GB
+epoch=66/125 step=6330/12125 train_bpd=4.6783 clean_bpd=3.8769 prior=-0.1313 neg_logdet=-2.1848 lr=1.65e-04 step_s=18.25 mem=23.3GB
+epoch=66/125 step=6340/12125 train_bpd=4.6709 clean_bpd=3.8867 prior=-0.1352 neg_logdet=-2.1883 lr=1.64e-04 step_s=18.27 mem=23.3GB
+epoch=66/125 step=6350/12125 train_bpd=4.6677 clean_bpd=3.8877 prior=-0.1374 neg_logdet=-2.1892 lr=1.64e-04 step_s=18.25 mem=23.3GB
+epoch=66/125 step=6360/12125 train_bpd=4.6802 clean_bpd=3.8826 prior=-0.1262 neg_logdet=-2.1880 lr=1.63e-04 step_s=18.25 mem=23.3GB
+epoch=66/125 step=6370/12125 train_bpd=4.6754 clean_bpd=3.8731 prior=-0.1274 neg_logdet=-2.1916 lr=1.63e-04 step_s=18.24 mem=23.3GB
+epoch=66/125 step=6380/12125 train_bpd=4.6866 clean_bpd=3.8866 prior=-0.1171 neg_logdet=-2.1907 lr=1.62e-04 step_s=18.28 mem=23.3GB
+epoch=66/125 step=6390/12125 train_bpd=4.6694 clean_bpd=3.8812 prior=-0.1337 neg_logdet=-2.1913 lr=1.62e-04 step_s=18.26 mem=23.3GB
+epoch=66/125 step=6400/12125 train_bpd=4.6890 clean_bpd=3.8807 prior=-0.1182 neg_logdet=-2.1871 lr=1.62e-04 step_s=18.25 mem=23.3GB
+epoch=66 done train_bpd=4.6786 val_bpd=4.5879 val_prior=-0.0755 val_neg_logdet=-2.3310 train_seconds=1771.1 val_seconds=69.9
+epoch=67/125 step=6410/12125 train_bpd=4.6481 clean_bpd=3.8595 prior=-0.1491 neg_logdet=-2.1971 lr=1.61e-04 step_s=18.30 mem=23.3GB
+epoch=67/125 step=6420/12125 train_bpd=4.6735 clean_bpd=3.8647 prior=-0.1275 neg_logdet=-2.1934 lr=1.61e-04 step_s=18.23 mem=23.3GB
+epoch=67/125 step=6430/12125 train_bpd=4.6650 clean_bpd=3.8746 prior=-0.1344 neg_logdet=-2.1950 lr=1.60e-04 step_s=18.24 mem=23.3GB
+epoch=67/125 step=6440/12125 train_bpd=4.6625 clean_bpd=3.8815 prior=-0.1342 neg_logdet=-2.1976 lr=1.60e-04 step_s=18.28 mem=23.3GB
+epoch=67/125 step=6450/12125 train_bpd=4.6810 clean_bpd=3.8850 prior=-0.1142 neg_logdet=-2.1992 lr=1.59e-04 step_s=18.23 mem=23.3GB
+epoch=67/125 step=6460/12125 train_bpd=4.6845 clean_bpd=3.8837 prior=-0.1110 neg_logdet=-2.1988 lr=1.59e-04 step_s=18.26 mem=23.3GB
+epoch=67/125 step=6470/12125 train_bpd=4.6461 clean_bpd=3.8623 prior=-0.1445 neg_logdet=-2.2038 lr=1.59e-04 step_s=18.25 mem=23.3GB
+epoch=67/125 step=6480/12125 train_bpd=4.6773 clean_bpd=3.8723 prior=-0.1196 neg_logdet=-2.1975 lr=1.58e-04 step_s=18.24 mem=23.3GB
+epoch=67/125 step=6490/12125 train_bpd=4.6710 clean_bpd=3.8658 prior=-0.1212 neg_logdet=-2.2022 lr=1.58e-04 step_s=18.25 mem=23.3GB
+epoch=67 done train_bpd=4.6679 val_bpd=4.8307 val_prior=0.1572 val_neg_logdet=-2.3209 train_seconds=1770.4 val_seconds=70.0
+epoch=68/125 step=6500/12125 train_bpd=4.6489 clean_bpd=3.8823 prior=-0.1429 neg_logdet=-2.2025 lr=1.57e-04 step_s=18.80 mem=23.3GB
+epoch=68/125 step=6510/12125 train_bpd=4.6713 clean_bpd=3.8635 prior=-0.1205 neg_logdet=-2.2025 lr=1.57e-04 step_s=18.22 mem=23.3GB
+epoch=68/125 step=6520/12125 train_bpd=4.6794 clean_bpd=3.8597 prior=-0.1154 neg_logdet=-2.1996 lr=1.56e-04 step_s=18.28 mem=23.3GB
+epoch=68/125 step=6530/12125 train_bpd=4.6688 clean_bpd=3.8705 prior=-0.1223 neg_logdet=-2.2033 lr=1.56e-04 step_s=18.25 mem=23.3GB
+epoch=68/125 step=6540/12125 train_bpd=4.6639 clean_bpd=3.8587 prior=-0.1277 neg_logdet=-2.2028 lr=1.56e-04 step_s=18.26 mem=23.3GB
+epoch=68/125 step=6550/12125 train_bpd=4.6631 clean_bpd=3.8637 prior=-0.1250 neg_logdet=-2.2063 lr=1.55e-04 step_s=18.25 mem=23.3GB
+epoch=68/125 step=6560/12125 train_bpd=4.6698 clean_bpd=3.8603 prior=-0.1181 neg_logdet=-2.2064 lr=1.55e-04 step_s=18.24 mem=23.3GB
+epoch=68/125 step=6570/12125 train_bpd=4.6684 clean_bpd=3.8620 prior=-0.1174 neg_logdet=-2.2085 lr=1.54e-04 step_s=18.26 mem=23.3GB
+epoch=68/125 step=6580/12125 train_bpd=4.6669 clean_bpd=3.8630 prior=-0.1181 neg_logdet=-2.2094 lr=1.54e-04 step_s=18.26 mem=23.3GB
+epoch=68/125 step=6590/12125 train_bpd=4.6732 clean_bpd=3.8609 prior=-0.1110 neg_logdet=-2.2101 lr=1.53e-04 step_s=18.22 mem=23.3GB
+epoch=68 done train_bpd=4.6703 val_bpd=8.3657 val_prior=3.5385 val_neg_logdet=-2.1671 train_seconds=1770.7 val_seconds=70.0
+epoch=69/125 step=6600/12125 train_bpd=4.6392 clean_bpd=3.8599 prior=-0.1441 neg_logdet=-2.2111 lr=1.53e-04 step_s=18.29 mem=23.3GB
+epoch=69/125 step=6610/12125 train_bpd=4.6724 clean_bpd=3.8602 prior=-0.1139 neg_logdet=-2.2080 lr=1.53e-04 step_s=18.27 mem=23.3GB
+epoch=69/125 step=6620/12125 train_bpd=4.6495 clean_bpd=3.8594 prior=-0.1307 neg_logdet=-2.2142 lr=1.52e-04 step_s=18.23 mem=23.3GB
+epoch=69/125 step=6630/12125 train_bpd=4.6481 clean_bpd=3.8537 prior=-0.1317 neg_logdet=-2.2146 lr=1.52e-04 step_s=18.25 mem=23.3GB
+epoch=69/125 step=6640/12125 train_bpd=4.6512 clean_bpd=3.8493 prior=-0.1278 neg_logdet=-2.2154 lr=1.51e-04 step_s=18.24 mem=23.3GB
+epoch=69/125 step=6650/12125 train_bpd=4.6452 clean_bpd=3.8431 prior=-0.1350 neg_logdet=-2.2141 lr=1.51e-04 step_s=18.24 mem=23.3GB
+epoch=69/125 step=6660/12125 train_bpd=4.6583 clean_bpd=3.8666 prior=-0.1209 neg_logdet=-2.2152 lr=1.50e-04 step_s=18.25 mem=23.3GB
+epoch=69/125 step=6670/12125 train_bpd=4.6769 clean_bpd=3.8669 prior=-0.1026 neg_logdet=-2.2148 lr=1.50e-04 step_s=18.26 mem=23.3GB
+epoch=69/125 step=6680/12125 train_bpd=4.6596 clean_bpd=3.8504 prior=-0.1192 neg_logdet=-2.2156 lr=1.50e-04 step_s=18.24 mem=23.3GB
+epoch=69/125 step=6690/12125 train_bpd=4.6362 clean_bpd=3.8368 prior=-0.1393 neg_logdet=-2.2189 lr=1.49e-04 step_s=18.24 mem=23.3GB
+epoch=69 done train_bpd=4.6550 val_bpd=6.5262 val_prior=1.7657 val_neg_logdet=-2.2339 train_seconds=1770.3 val_seconds=69.9
+epoch=70/125 step=6700/12125 train_bpd=4.6463 clean_bpd=3.8246 prior=-0.1288 neg_logdet=-2.2193 lr=1.49e-04 step_s=18.31 mem=23.3GB
+epoch=70/125 step=6710/12125 train_bpd=4.6471 clean_bpd=3.8409 prior=-0.1289 neg_logdet=-2.2184 lr=1.48e-04 step_s=18.24 mem=23.3GB
+epoch=70/125 step=6720/12125 train_bpd=4.6469 clean_bpd=3.8417 prior=-0.1267 neg_logdet=-2.2207 lr=1.48e-04 step_s=18.25 mem=23.3GB
+epoch=70/125 step=6730/12125 train_bpd=4.6703 clean_bpd=3.8545 prior=-0.1030 neg_logdet=-2.2211 lr=1.47e-04 step_s=18.25 mem=23.3GB
+epoch=70/125 step=6740/12125 train_bpd=4.6522 clean_bpd=3.8460 prior=-0.1192 neg_logdet=-2.2230 lr=1.47e-04 step_s=18.27 mem=23.3GB
+epoch=70/125 step=6750/12125 train_bpd=4.6617 clean_bpd=3.8437 prior=-0.1124 neg_logdet=-2.2202 lr=1.46e-04 step_s=18.27 mem=23.3GB
+epoch=70/125 step=6760/12125 train_bpd=4.6510 clean_bpd=3.8380 prior=-0.1220 neg_logdet=-2.2214 lr=1.46e-04 step_s=18.25 mem=23.3GB
+epoch=70/125 step=6770/12125 train_bpd=4.6560 clean_bpd=3.8487 prior=-0.1151 neg_logdet=-2.2232 lr=1.46e-04 step_s=18.26 mem=23.3GB
+epoch=70/125 step=6780/12125 train_bpd=4.6460 clean_bpd=3.8398 prior=-0.1201 neg_logdet=-2.2283 lr=1.45e-04 step_s=18.24 mem=23.3GB
+epoch=70/125 step=6790/12125 train_bpd=4.6573 clean_bpd=3.8462 prior=-0.1137 neg_logdet=-2.2234 lr=1.45e-04 step_s=18.25 mem=23.3GB
+epoch=70 done train_bpd=4.6537 val_bpd=5.9632 val_prior=1.2511 val_neg_logdet=-2.2823 train_seconds=1771.2 val_seconds=69.7
+epoch=71/125 step=6800/12125 train_bpd=4.6622 clean_bpd=3.8411 prior=-0.1085 neg_logdet=-2.2236 lr=1.44e-04 step_s=18.28 mem=23.3GB
+epoch=71/125 step=6810/12125 train_bpd=4.6714 clean_bpd=3.8563 prior=-0.0952 neg_logdet=-2.2278 lr=1.44e-04 step_s=18.25 mem=23.3GB
+epoch=71/125 step=6820/12125 train_bpd=4.6633 clean_bpd=3.8512 prior=-0.1079 neg_logdet=-2.2231 lr=1.43e-04 step_s=18.24 mem=23.3GB
+epoch=71/125 step=6830/12125 train_bpd=4.6493 clean_bpd=3.8561 prior=-0.1268 neg_logdet=-2.2183 lr=1.43e-04 step_s=18.25 mem=23.3GB
+epoch=71/125 step=6840/12125 train_bpd=4.6588 clean_bpd=3.8460 prior=-0.1145 neg_logdet=-2.2211 lr=1.43e-04 step_s=18.24 mem=23.3GB
+epoch=71/125 step=6850/12125 train_bpd=4.6301 clean_bpd=3.8422 prior=-0.1410 neg_logdet=-2.2232 lr=1.42e-04 step_s=18.23 mem=23.3GB
+epoch=71/125 step=6860/12125 train_bpd=4.6441 clean_bpd=3.8290 prior=-0.1255 neg_logdet=-2.2248 lr=1.42e-04 step_s=18.24 mem=23.3GB
+epoch=71/125 step=6870/12125 train_bpd=4.6540 clean_bpd=3.8313 prior=-0.1153 neg_logdet=-2.2250 lr=1.41e-04 step_s=18.24 mem=23.3GB
+epoch=71/125 step=6880/12125 train_bpd=4.6618 clean_bpd=3.8283 prior=-0.1035 neg_logdet=-2.2291 lr=1.41e-04 step_s=18.25 mem=23.3GB
+epoch=71 done train_bpd=4.6545 val_bpd=5.2453 val_prior=0.5991 val_neg_logdet=-2.3481 train_seconds=1770.0 val_seconds=70.1
+epoch=72/125 step=6890/12125 train_bpd=4.6167 clean_bpd=3.8206 prior=-0.1423 neg_logdet=-2.2354 lr=1.40e-04 step_s=18.39 mem=23.3GB
+epoch=72/125 step=6900/12125 train_bpd=4.6487 clean_bpd=3.8310 prior=-0.1120 neg_logdet=-2.2336 lr=1.40e-04 step_s=18.27 mem=23.3GB
+epoch=72/125 step=6910/12125 train_bpd=4.6320 clean_bpd=3.8416 prior=-0.1263 neg_logdet=-2.2361 lr=1.40e-04 step_s=18.25 mem=23.3GB
+epoch=72/125 step=6920/12125 train_bpd=4.6476 clean_bpd=3.8312 prior=-0.1112 neg_logdet=-2.2356 lr=1.39e-04 step_s=18.25 mem=23.3GB
+epoch=72/125 step=6930/12125 train_bpd=4.6449 clean_bpd=3.8417 prior=-0.1138 neg_logdet=-2.2357 lr=1.39e-04 step_s=18.25 mem=23.3GB
+epoch=72/125 step=6940/12125 train_bpd=4.6484 clean_bpd=3.8351 prior=-0.1101 neg_logdet=-2.2358 lr=1.38e-04 step_s=18.26 mem=23.3GB
+epoch=72/125 step=6950/12125 train_bpd=4.6363 clean_bpd=3.8285 prior=-0.1218 neg_logdet=-2.2362 lr=1.38e-04 step_s=18.26 mem=23.3GB
+epoch=72/125 step=6960/12125 train_bpd=4.6363 clean_bpd=3.8248 prior=-0.1209 neg_logdet=-2.2371 lr=1.37e-04 step_s=18.25 mem=23.3GB
+epoch=72/125 step=6970/12125 train_bpd=4.6345 clean_bpd=3.8085 prior=-0.1254 neg_logdet=-2.2345 lr=1.37e-04 step_s=18.27 mem=23.3GB
+epoch=72/125 step=6980/12125 train_bpd=4.6333 clean_bpd=3.8314 prior=-0.1170 neg_logdet=-2.2440 lr=1.37e-04 step_s=18.24 mem=23.3GB
+epoch=72 done train_bpd=4.6387 val_bpd=5.1057 val_prior=0.4668 val_neg_logdet=-2.3554 train_seconds=1771.4 val_seconds=70.0
+epoch=73/125 step=6990/12125 train_bpd=4.6231 clean_bpd=3.7909 prior=-0.1320 neg_logdet=-2.2392 lr=1.36e-04 step_s=18.31 mem=23.3GB
+epoch=73/125 step=7000/12125 train_bpd=4.6393 clean_bpd=3.8333 prior=-0.1156 neg_logdet=-2.2394 lr=1.36e-04 step_s=18.25 mem=23.3GB
+epoch=73/125 step=7010/12125 train_bpd=4.6238 clean_bpd=3.8046 prior=-0.1299 neg_logdet=-2.2407 lr=1.35e-04 step_s=18.26 mem=23.3GB
+epoch=73/125 step=7020/12125 train_bpd=4.6231 clean_bpd=3.8238 prior=-0.1318 neg_logdet=-2.2394 lr=1.35e-04 step_s=18.25 mem=23.3GB
+epoch=73/125 step=7030/12125 train_bpd=4.6382 clean_bpd=3.8166 prior=-0.1136 neg_logdet=-2.2425 lr=1.34e-04 step_s=18.24 mem=23.3GB
+epoch=73/125 step=7040/12125 train_bpd=4.6523 clean_bpd=3.8223 prior=-0.0984 neg_logdet=-2.2436 lr=1.34e-04 step_s=18.24 mem=23.3GB
+epoch=73/125 step=7050/12125 train_bpd=4.6451 clean_bpd=3.8289 prior=-0.1056 neg_logdet=-2.2436 lr=1.34e-04 step_s=18.23 mem=23.3GB
+epoch=73/125 step=7060/12125 train_bpd=4.6608 clean_bpd=3.8352 prior=-0.0893 neg_logdet=-2.2442 lr=1.33e-04 step_s=18.24 mem=23.3GB
+epoch=73/125 step=7070/12125 train_bpd=4.6258 clean_bpd=3.8240 prior=-0.1255 neg_logdet=-2.2431 lr=1.33e-04 step_s=18.24 mem=23.3GB
+epoch=73/125 step=7080/12125 train_bpd=4.6364 clean_bpd=3.8272 prior=-0.1133 neg_logdet=-2.2447 lr=1.32e-04 step_s=18.24 mem=23.3GB
+epoch=73 done train_bpd=4.6375 val_bpd=6.6000 val_prior=1.8314 val_neg_logdet=-2.2258 train_seconds=1770.1 val_seconds=70.1
+epoch=74/125 step=7090/12125 train_bpd=4.6510 clean_bpd=3.8241 prior=-0.0998 neg_logdet=-2.2436 lr=1.32e-04 step_s=18.32 mem=23.3GB
+epoch=74/125 step=7100/12125 train_bpd=4.6439 clean_bpd=3.8019 prior=-0.0978 neg_logdet=-2.2526 lr=1.31e-04 step_s=18.24 mem=23.3GB
+epoch=74/125 step=7110/12125 train_bpd=4.6448 clean_bpd=3.8264 prior=-0.0927 neg_logdet=-2.2568 lr=1.31e-04 step_s=18.26 mem=23.3GB
+epoch=74/125 step=7120/12125 train_bpd=4.6317 clean_bpd=3.8126 prior=-0.1086 neg_logdet=-2.2541 lr=1.31e-04 step_s=18.24 mem=23.3GB
+epoch=74/125 step=7130/12125 train_bpd=4.6376 clean_bpd=3.8253 prior=-0.1019 neg_logdet=-2.2548 lr=1.30e-04 step_s=18.27 mem=23.3GB
+epoch=74/125 step=7140/12125 train_bpd=4.6486 clean_bpd=3.8178 prior=-0.0920 neg_logdet=-2.2538 lr=1.30e-04 step_s=18.26 mem=23.3GB
+epoch=74/125 step=7150/12125 train_bpd=4.6306 clean_bpd=3.8204 prior=-0.1105 neg_logdet=-2.2532 lr=1.29e-04 step_s=18.24 mem=23.3GB
+epoch=74/125 step=7160/12125 train_bpd=4.6301 clean_bpd=3.8177 prior=-0.1077 neg_logdet=-2.2565 lr=1.29e-04 step_s=18.25 mem=23.3GB
+epoch=74/125 step=7170/12125 train_bpd=4.6302 clean_bpd=3.8132 prior=-0.1075 neg_logdet=-2.2567 lr=1.28e-04 step_s=18.24 mem=23.3GB
+epoch=74 done train_bpd=4.6382 val_bpd=10.6616 val_prior=5.6895 val_neg_logdet=-2.0223 train_seconds=1770.9 val_seconds=69.8
+epoch=75/125 step=7180/12125 train_bpd=4.6305 clean_bpd=3.8187 prior=-0.1127 neg_logdet=-2.2511 lr=1.28e-04 step_s=18.37 mem=23.3GB
+epoch=75/125 step=7190/12125 train_bpd=4.6408 clean_bpd=3.8142 prior=-0.1019 neg_logdet=-2.2516 lr=1.28e-04 step_s=18.23 mem=23.3GB
+epoch=75/125 step=7200/12125 train_bpd=4.6246 clean_bpd=3.8082 prior=-0.1107 neg_logdet=-2.2590 lr=1.27e-04 step_s=18.26 mem=23.3GB
+epoch=75/125 step=7210/12125 train_bpd=4.6116 clean_bpd=3.8053 prior=-0.1220 neg_logdet=-2.2607 lr=1.27e-04 step_s=18.26 mem=23.3GB
+epoch=75/125 step=7220/12125 train_bpd=4.6360 clean_bpd=3.8082 prior=-0.0971 neg_logdet=-2.2612 lr=1.26e-04 step_s=18.25 mem=23.3GB
+epoch=75/125 step=7230/12125 train_bpd=4.6329 clean_bpd=3.8072 prior=-0.0958 neg_logdet=-2.2657 lr=1.26e-04 step_s=18.24 mem=23.3GB
+epoch=75/125 step=7240/12125 train_bpd=4.7625 clean_bpd=4.0838 prior=0.0351 neg_logdet=-2.2670 lr=1.25e-04 step_s=18.23 mem=23.3GB
+epoch=75/125 step=7250/12125 train_bpd=4.6840 clean_bpd=3.8893 prior=-0.0488 neg_logdet=-2.2616 lr=1.25e-04 step_s=18.24 mem=23.3GB
+epoch=75/125 step=7260/12125 train_bpd=4.6634 clean_bpd=3.8581 prior=-0.0730 neg_logdet=-2.2580 lr=1.25e-04 step_s=18.27 mem=23.3GB
+epoch=75/125 step=7270/12125 train_bpd=4.6544 clean_bpd=3.8333 prior=-0.0775 neg_logdet=-2.2624 lr=1.24e-04 step_s=18.27 mem=23.3GB
+epoch=75 done train_bpd=4.6557 val_bpd=5.8325 val_prior=1.1612 val_neg_logdet=-2.3230 train_seconds=1770.8 val_seconds=69.7
+epoch=76/125 step=7280/12125 train_bpd=4.6186 clean_bpd=3.7791 prior=-0.1089 neg_logdet=-2.2669 lr=1.24e-04 step_s=18.38 mem=23.3GB
+epoch=76/125 step=7290/12125 train_bpd=4.6209 clean_bpd=3.7967 prior=-0.1079 neg_logdet=-2.2655 lr=1.23e-04 step_s=18.23 mem=23.3GB
+epoch=76/125 step=7300/12125 train_bpd=4.6275 clean_bpd=3.8041 prior=-0.1037 neg_logdet=-2.2632 lr=1.23e-04 step_s=18.26 mem=23.3GB
+epoch=76/125 step=7310/12125 train_bpd=4.6406 clean_bpd=3.8157 prior=-0.0915 neg_logdet=-2.2622 lr=1.22e-04 step_s=18.24 mem=23.3GB
+epoch=76/125 step=7320/12125 train_bpd=4.6113 clean_bpd=3.7982 prior=-0.1185 neg_logdet=-2.2646 lr=1.22e-04 step_s=18.24 mem=23.3GB
+epoch=76/125 step=7330/12125 train_bpd=4.6293 clean_bpd=3.8151 prior=-0.1012 neg_logdet=-2.2638 lr=1.22e-04 step_s=18.24 mem=23.3GB
+epoch=76/125 step=7340/12125 train_bpd=4.6169 clean_bpd=3.7950 prior=-0.1114 neg_logdet=-2.2660 lr=1.21e-04 step_s=18.26 mem=23.3GB
+epoch=76/125 step=7350/12125 train_bpd=4.6413 clean_bpd=3.8097 prior=-0.0861 neg_logdet=-2.2669 lr=1.21e-04 step_s=18.24 mem=23.3GB
+epoch=76/125 step=7360/12125 train_bpd=4.6245 clean_bpd=3.7946 prior=-0.1015 neg_logdet=-2.2684 lr=1.20e-04 step_s=18.25 mem=23.3GB
+epoch=76/125 step=7370/12125 train_bpd=4.6275 clean_bpd=3.8085 prior=-0.0988 neg_logdet=-2.2680 lr=1.20e-04 step_s=18.25 mem=23.3GB
+epoch=76 done train_bpd=4.6253 val_bpd=5.1458 val_prior=0.5384 val_neg_logdet=-2.3870 train_seconds=1770.7 val_seconds=69.9
+epoch=77/125 step=7380/12125 train_bpd=4.6303 clean_bpd=3.8045 prior=-0.0989 neg_logdet=-2.2652 lr=1.19e-04 step_s=18.28 mem=23.3GB
+epoch=77/125 step=7390/12125 train_bpd=4.6230 clean_bpd=3.8021 prior=-0.1030 neg_logdet=-2.2684 lr=1.19e-04 step_s=18.24 mem=23.3GB
+epoch=77/125 step=7400/12125 train_bpd=4.6481 clean_bpd=3.8214 prior=-0.0827 neg_logdet=-2.2635 lr=1.19e-04 step_s=18.25 mem=23.3GB
+epoch=77/125 step=7410/12125 train_bpd=4.6253 clean_bpd=3.7989 prior=-0.1031 neg_logdet=-2.2660 lr=1.18e-04 step_s=18.22 mem=23.3GB
+epoch=77/125 step=7420/12125 train_bpd=4.6290 clean_bpd=3.8030 prior=-0.0971 neg_logdet=-2.2683 lr=1.18e-04 step_s=18.26 mem=23.3GB
+epoch=77/125 step=7430/12125 train_bpd=4.6358 clean_bpd=3.7867 prior=-0.0898 neg_logdet=-2.2687 lr=1.17e-04 step_s=18.26 mem=23.3GB
+epoch=77/125 step=7440/12125 train_bpd=4.6393 clean_bpd=3.8035 prior=-0.0856 neg_logdet=-2.2694 lr=1.17e-04 step_s=18.23 mem=23.3GB
+epoch=77/125 step=7450/12125 train_bpd=4.6354 clean_bpd=3.7970 prior=-0.0900 neg_logdet=-2.2690 lr=1.17e-04 step_s=18.25 mem=23.3GB
+epoch=77/125 step=7460/12125 train_bpd=4.6263 clean_bpd=3.7768 prior=-0.0974 neg_logdet=-2.2708 lr=1.16e-04 step_s=18.23 mem=23.3GB
+epoch=77 done train_bpd=4.6325 val_bpd=5.1983 val_prior=0.6002 val_neg_logdet=-2.3962 train_seconds=1770.0 val_seconds=70.1
+epoch=78/125 step=7470/12125 train_bpd=4.6462 clean_bpd=3.7983 prior=-0.0788 neg_logdet=-2.2693 lr=1.16e-04 step_s=18.56 mem=23.3GB
+epoch=78/125 step=7480/12125 train_bpd=4.6430 clean_bpd=3.7806 prior=-0.0807 neg_logdet=-2.2707 lr=1.15e-04 step_s=18.26 mem=23.3GB
+epoch=78/125 step=7490/12125 train_bpd=4.6313 clean_bpd=3.8022 prior=-0.0901 neg_logdet=-2.2729 lr=1.15e-04 step_s=18.25 mem=23.3GB
+epoch=78/125 step=7500/12125 train_bpd=4.6310 clean_bpd=3.7965 prior=-0.0894 neg_logdet=-2.2739 lr=1.14e-04 step_s=18.27 mem=23.3GB
+epoch=78/125 step=7510/12125 train_bpd=4.6386 clean_bpd=3.8012 prior=-0.0820 neg_logdet=-2.2738 lr=1.14e-04 step_s=18.27 mem=23.3GB
+epoch=78/125 step=7520/12125 train_bpd=4.6107 clean_bpd=3.7950 prior=-0.1061 neg_logdet=-2.2776 lr=1.14e-04 step_s=18.24 mem=23.3GB
+epoch=78/125 step=7530/12125 train_bpd=4.6410 clean_bpd=3.7848 prior=-0.0812 neg_logdet=-2.2722 lr=1.13e-04 step_s=18.25 mem=23.3GB
+epoch=78/125 step=7540/12125 train_bpd=4.6146 clean_bpd=3.7815 prior=-0.1034 neg_logdet=-2.2763 lr=1.13e-04 step_s=18.25 mem=23.3GB
+epoch=78/125 step=7550/12125 train_bpd=4.6414 clean_bpd=3.7891 prior=-0.0776 neg_logdet=-2.2754 lr=1.12e-04 step_s=18.27 mem=23.3GB
+epoch=78/125 step=7560/12125 train_bpd=4.6461 clean_bpd=3.8120 prior=-0.0757 neg_logdet=-2.2725 lr=1.12e-04 step_s=18.25 mem=23.3GB
+epoch=78 done train_bpd=4.6332 val_bpd=7.3037 val_prior=2.5285 val_neg_logdet=-2.2191 train_seconds=1770.9 val_seconds=69.8
+epoch=79/125 step=7570/12125 train_bpd=4.6170 clean_bpd=3.7822 prior=-0.0984 neg_logdet=-2.2789 lr=1.12e-04 step_s=18.34 mem=23.3GB
+epoch=79/125 step=7580/12125 train_bpd=4.6447 clean_bpd=3.8034 prior=-0.0728 neg_logdet=-2.2768 lr=1.11e-04 step_s=18.24 mem=23.3GB
+epoch=79/125 step=7590/12125 train_bpd=4.6208 clean_bpd=3.7975 prior=-0.0961 neg_logdet=-2.2774 lr=1.11e-04 step_s=18.26 mem=23.3GB
+epoch=79/125 step=7600/12125 train_bpd=4.6078 clean_bpd=3.7886 prior=-0.1079 neg_logdet=-2.2787 lr=1.10e-04 step_s=18.25 mem=23.3GB
+epoch=79/125 step=7610/12125 train_bpd=4.6206 clean_bpd=3.7843 prior=-0.0940 neg_logdet=-2.2798 lr=1.10e-04 step_s=18.23 mem=23.3GB
+epoch=79/125 step=7620/12125 train_bpd=4.6099 clean_bpd=3.7830 prior=-0.1031 neg_logdet=-2.2814 lr=1.09e-04 step_s=18.23 mem=23.3GB
+epoch=79/125 step=7630/12125 train_bpd=4.6460 clean_bpd=3.7824 prior=-0.0701 neg_logdet=-2.2782 lr=1.09e-04 step_s=18.23 mem=23.3GB
+epoch=79/125 step=7640/12125 train_bpd=4.6398 clean_bpd=3.7997 prior=-0.0714 neg_logdet=-2.2832 lr=1.09e-04 step_s=18.27 mem=23.3GB
+epoch=79/125 step=7650/12125 train_bpd=4.6114 clean_bpd=3.7858 prior=-0.0985 neg_logdet=-2.2844 lr=1.08e-04 step_s=18.25 mem=23.3GB
+epoch=79/125 step=7660/12125 train_bpd=4.6355 clean_bpd=3.7875 prior=-0.0781 neg_logdet=-2.2808 lr=1.08e-04 step_s=18.26 mem=23.3GB
+epoch=79 done train_bpd=4.6252 val_bpd=7.1337 val_prior=2.3675 val_neg_logdet=-2.2281 train_seconds=1770.2 val_seconds=69.9
+epoch=80/125 step=7670/12125 train_bpd=4.6219 clean_bpd=3.7812 prior=-0.0856 neg_logdet=-2.2869 lr=1.07e-04 step_s=18.30 mem=23.3GB
+epoch=80/125 step=7680/12125 train_bpd=4.6248 clean_bpd=3.7787 prior=-0.0831 neg_logdet=-2.2865 lr=1.07e-04 step_s=18.22 mem=23.3GB
+epoch=80/125 step=7690/12125 train_bpd=4.6202 clean_bpd=3.7760 prior=-0.0879 neg_logdet=-2.2863 lr=1.07e-04 step_s=18.23 mem=23.3GB
+epoch=80/125 step=7700/12125 train_bpd=4.6221 clean_bpd=3.7851 prior=-0.0877 neg_logdet=-2.2845 lr=1.06e-04 step_s=18.25 mem=23.3GB
+epoch=80/125 step=7710/12125 train_bpd=4.6127 clean_bpd=3.7838 prior=-0.0911 neg_logdet=-2.2905 lr=1.06e-04 step_s=18.24 mem=23.3GB
+epoch=80/125 step=7720/12125 train_bpd=4.6031 clean_bpd=3.7981 prior=-0.1043 neg_logdet=-2.2869 lr=1.05e-04 step_s=18.25 mem=23.3GB
+epoch=80/125 step=7730/12125 train_bpd=4.6079 clean_bpd=3.7808 prior=-0.1046 neg_logdet=-2.2819 lr=1.05e-04 step_s=18.25 mem=23.3GB
+epoch=80/125 step=7740/12125 train_bpd=4.6160 clean_bpd=3.7876 prior=-0.0925 neg_logdet=-2.2858 lr=1.04e-04 step_s=18.25 mem=23.3GB
+epoch=80/125 step=7750/12125 train_bpd=4.6258 clean_bpd=3.7723 prior=-0.0792 neg_logdet=-2.2894 lr=1.04e-04 step_s=18.26 mem=23.3GB
+epoch=80/125 step=7760/12125 train_bpd=4.6166 clean_bpd=3.7787 prior=-0.0865 neg_logdet=-2.2912 lr=1.04e-04 step_s=18.22 mem=23.3GB
+epoch=80 done train_bpd=4.6170 val_bpd=5.2663 val_prior=0.6644 val_neg_logdet=-2.3925 train_seconds=1769.8 val_seconds=69.9
+epoch=81/125 step=7770/12125 train_bpd=4.6234 clean_bpd=3.7861 prior=-0.0814 neg_logdet=-2.2895 lr=1.03e-04 step_s=18.29 mem=23.3GB
+epoch=81/125 step=7780/12125 train_bpd=4.6147 clean_bpd=3.7826 prior=-0.0854 neg_logdet=-2.2943 lr=1.03e-04 step_s=18.26 mem=23.3GB
+epoch=81/125 step=7790/12125 train_bpd=4.5963 clean_bpd=3.7880 prior=-0.0984 neg_logdet=-2.2996 lr=1.02e-04 step_s=18.25 mem=23.3GB
+epoch=81/125 step=7800/12125 train_bpd=4.5984 clean_bpd=3.7805 prior=-0.0966 neg_logdet=-2.2994 lr=1.02e-04 step_s=18.24 mem=23.3GB
+epoch=81/125 step=7810/12125 train_bpd=4.6336 clean_bpd=3.7828 prior=-0.0653 neg_logdet=-2.2954 lr=1.02e-04 step_s=18.26 mem=23.3GB
+epoch=81/125 step=7820/12125 train_bpd=4.5966 clean_bpd=3.7660 prior=-0.1002 neg_logdet=-2.2976 lr=1.01e-04 step_s=18.24 mem=23.3GB
+epoch=81/125 step=7830/12125 train_bpd=4.6163 clean_bpd=3.7725 prior=-0.0811 neg_logdet=-2.2969 lr=1.01e-04 step_s=18.27 mem=23.3GB
+epoch=81/125 step=7840/12125 train_bpd=4.6145 clean_bpd=3.7782 prior=-0.0845 neg_logdet=-2.2953 lr=1.00e-04 step_s=18.26 mem=23.3GB
+epoch=81/125 step=7850/12125 train_bpd=4.6275 clean_bpd=3.7829 prior=-0.0710 neg_logdet=-2.2959 lr=1.00e-04 step_s=18.24 mem=23.3GB
+epoch=81 done train_bpd=4.6132 val_bpd=5.0903 val_prior=0.5366 val_neg_logdet=-2.4407 train_seconds=1770.7 val_seconds=69.9
+epoch=82/125 step=7860/12125 train_bpd=4.5921 clean_bpd=3.7810 prior=-0.1050 neg_logdet=-2.2972 lr=9.96e-05 step_s=18.43 mem=23.3GB
+epoch=82/125 step=7870/12125 train_bpd=4.5975 clean_bpd=3.7776 prior=-0.0995 neg_logdet=-2.2973 lr=9.91e-05 step_s=18.25 mem=23.3GB
+epoch=82/125 step=7880/12125 train_bpd=4.6227 clean_bpd=3.7733 prior=-0.0765 neg_logdet=-2.2952 lr=9.87e-05 step_s=18.25 mem=23.3GB
+epoch=82/125 step=7890/12125 train_bpd=4.6059 clean_bpd=3.7754 prior=-0.0915 neg_logdet=-2.2970 lr=9.83e-05 step_s=18.25 mem=23.3GB
+epoch=82/125 step=7900/12125 train_bpd=4.6093 clean_bpd=3.7747 prior=-0.0873 neg_logdet=-2.2977 lr=9.79e-05 step_s=18.24 mem=23.3GB
+epoch=82/125 step=7910/12125 train_bpd=4.5996 clean_bpd=3.7581 prior=-0.0996 neg_logdet=-2.2952 lr=9.75e-05 step_s=18.28 mem=23.3GB
+epoch=82/125 step=7920/12125 train_bpd=4.6088 clean_bpd=3.7852 prior=-0.0897 neg_logdet=-2.2959 lr=9.71e-05 step_s=18.21 mem=23.3GB
+epoch=82/125 step=7930/12125 train_bpd=4.5970 clean_bpd=3.7771 prior=-0.0985 neg_logdet=-2.2989 lr=9.67e-05 step_s=18.24 mem=23.3GB
+epoch=82/125 step=7940/12125 train_bpd=4.5981 clean_bpd=3.7660 prior=-0.0971 neg_logdet=-2.2991 lr=9.63e-05 step_s=18.26 mem=23.3GB
+epoch=82/125 step=7950/12125 train_bpd=4.6071 clean_bpd=3.7740 prior=-0.0875 neg_logdet=-2.2998 lr=9.59e-05 step_s=18.27 mem=23.3GB
+epoch=82 done train_bpd=4.6044 val_bpd=5.1685 val_prior=0.5993 val_neg_logdet=-2.4251 train_seconds=1771.0 val_seconds=69.8
+epoch=83/125 step=7960/12125 train_bpd=4.5981 clean_bpd=3.7607 prior=-0.0996 neg_logdet=-2.2966 lr=9.55e-05 step_s=18.34 mem=23.3GB
+epoch=83/125 step=7970/12125 train_bpd=4.6261 clean_bpd=3.7909 prior=-0.0701 neg_logdet=-2.2982 lr=9.51e-05 step_s=18.22 mem=23.3GB
+epoch=83/125 step=7980/12125 train_bpd=4.6049 clean_bpd=3.7573 prior=-0.0925 neg_logdet=-2.2969 lr=9.47e-05 step_s=18.25 mem=23.3GB
+epoch=83/125 step=7990/12125 train_bpd=4.5985 clean_bpd=3.7798 prior=-0.0961 neg_logdet=-2.2997 lr=9.43e-05 step_s=18.25 mem=23.3GB
+epoch=83/125 step=8000/12125 train_bpd=4.5968 clean_bpd=3.7702 prior=-0.0962 neg_logdet=-2.3013 lr=9.39e-05 step_s=18.24 mem=23.3GB
+epoch=83/125 step=8010/12125 train_bpd=4.5894 clean_bpd=3.7691 prior=-0.1038 neg_logdet=-2.3012 lr=9.35e-05 step_s=18.26 mem=23.3GB
+epoch=83/125 step=8020/12125 train_bpd=4.6020 clean_bpd=3.7773 prior=-0.0913 neg_logdet=-2.3011 lr=9.31e-05 step_s=18.21 mem=23.3GB
+epoch=83/125 step=8030/12125 train_bpd=4.6084 clean_bpd=3.7814 prior=-0.0831 neg_logdet=-2.3028 lr=9.27e-05 step_s=18.26 mem=23.3GB
+epoch=83/125 step=8040/12125 train_bpd=4.6002 clean_bpd=3.7585 prior=-0.0905 neg_logdet=-2.3036 lr=9.23e-05 step_s=18.25 mem=23.3GB
+epoch=83/125 step=8050/12125 train_bpd=4.6197 clean_bpd=3.7697 prior=-0.0735 neg_logdet=-2.3012 lr=9.19e-05 step_s=18.26 mem=23.3GB
+epoch=83 done train_bpd=4.6039 val_bpd=6.8162 val_prior=2.1370 val_neg_logdet=-2.3152 train_seconds=1770.2 val_seconds=69.6
+epoch=84/125 step=8060/12125 train_bpd=4.5966 clean_bpd=3.7670 prior=-0.0951 neg_logdet=-2.3026 lr=9.15e-05 step_s=18.26 mem=23.3GB
+epoch=84/125 step=8070/12125 train_bpd=4.5995 clean_bpd=3.7731 prior=-0.0912 neg_logdet=-2.3036 lr=9.11e-05 step_s=18.24 mem=23.3GB
+epoch=84/125 step=8080/12125 train_bpd=4.6092 clean_bpd=3.7689 prior=-0.0823 neg_logdet=-2.3028 lr=9.07e-05 step_s=18.26 mem=23.3GB
+epoch=84/125 step=8090/12125 train_bpd=4.5888 clean_bpd=3.7628 prior=-0.1009 neg_logdet=-2.3046 lr=9.03e-05 step_s=18.26 mem=23.3GB
+epoch=84/125 step=8100/12125 train_bpd=4.6330 clean_bpd=3.7668 prior=-0.0594 neg_logdet=-2.3020 lr=8.99e-05 step_s=18.26 mem=23.3GB
+epoch=84/125 step=8110/12125 train_bpd=4.6094 clean_bpd=3.7705 prior=-0.0811 neg_logdet=-2.3038 lr=8.95e-05 step_s=18.24 mem=23.3GB
+epoch=84/125 step=8120/12125 train_bpd=4.6154 clean_bpd=3.7592 prior=-0.0746 neg_logdet=-2.3044 lr=8.91e-05 step_s=18.26 mem=23.3GB
+epoch=84/125 step=8130/12125 train_bpd=4.6020 clean_bpd=3.7492 prior=-0.0854 neg_logdet=-2.3069 lr=8.87e-05 step_s=18.25 mem=23.3GB
+epoch=84/125 step=8140/12125 train_bpd=4.6136 clean_bpd=3.7688 prior=-0.0759 neg_logdet=-2.3049 lr=8.83e-05 step_s=18.23 mem=23.3GB
+epoch=84 done train_bpd=4.6063 val_bpd=5.4994 val_prior=0.9259 val_neg_logdet=-2.4209 train_seconds=1770.4 val_seconds=69.9
+epoch=85/125 step=8150/12125 train_bpd=4.6038 clean_bpd=3.7691 prior=-0.0824 neg_logdet=-2.3082 lr=8.79e-05 step_s=18.49 mem=23.3GB
+epoch=85/125 step=8160/12125 train_bpd=4.5983 clean_bpd=3.7472 prior=-0.0900 neg_logdet=-2.3061 lr=8.76e-05 step_s=18.24 mem=23.3GB
+epoch=85/125 step=8170/12125 train_bpd=4.6178 clean_bpd=3.7610 prior=-0.0688 neg_logdet=-2.3078 lr=8.72e-05 step_s=18.29 mem=23.3GB
+epoch=85/125 step=8180/12125 train_bpd=4.6120 clean_bpd=3.7580 prior=-0.0762 neg_logdet=-2.3062 lr=8.68e-05 step_s=18.24 mem=23.3GB
+epoch=85/125 step=8190/12125 train_bpd=4.6134 clean_bpd=3.7594 prior=-0.0719 neg_logdet=-2.3091 lr=8.64e-05 step_s=18.38 mem=23.3GB
+epoch=85/125 step=8200/12125 train_bpd=4.6131 clean_bpd=3.7626 prior=-0.0741 neg_logdet=-2.3072 lr=8.60e-05 step_s=18.26 mem=23.3GB
+epoch=85/125 step=8210/12125 train_bpd=4.6051 clean_bpd=3.7622 prior=-0.0774 neg_logdet=-2.3118 lr=8.56e-05 step_s=18.25 mem=23.3GB
+epoch=85/125 step=8220/12125 train_bpd=4.6079 clean_bpd=3.7689 prior=-0.0753 neg_logdet=-2.3112 lr=8.52e-05 step_s=18.24 mem=23.3GB
+epoch=85/125 step=8230/12125 train_bpd=4.5955 clean_bpd=3.7587 prior=-0.0887 neg_logdet=-2.3102 lr=8.48e-05 step_s=18.27 mem=23.3GB
+epoch=85/125 step=8240/12125 train_bpd=4.6007 clean_bpd=3.7541 prior=-0.0858 neg_logdet=-2.3078 lr=8.44e-05 step_s=18.24 mem=23.3GB
+epoch=85 done train_bpd=4.6081 val_bpd=5.8697 val_prior=1.2752 val_neg_logdet=-2.3999 train_seconds=1772.6 val_seconds=69.8
+epoch=86/125 step=8250/12125 train_bpd=4.5869 clean_bpd=3.7479 prior=-0.0973 neg_logdet=-2.3102 lr=8.40e-05 step_s=18.36 mem=23.3GB
+epoch=86/125 step=8260/12125 train_bpd=4.5848 clean_bpd=3.7482 prior=-0.0969 neg_logdet=-2.3127 lr=8.37e-05 step_s=18.27 mem=23.3GB
+epoch=86/125 step=8270/12125 train_bpd=4.6094 clean_bpd=3.7536 prior=-0.0753 neg_logdet=-2.3097 lr=8.33e-05 step_s=18.24 mem=23.3GB
+epoch=86/125 step=8280/12125 train_bpd=4.6071 clean_bpd=3.7617 prior=-0.0760 neg_logdet=-2.3112 lr=8.29e-05 step_s=18.25 mem=23.3GB
+epoch=86/125 step=8290/12125 train_bpd=4.6026 clean_bpd=3.7527 prior=-0.0777 neg_logdet=-2.3141 lr=8.25e-05 step_s=18.25 mem=23.3GB
+epoch=86/125 step=8300/12125 train_bpd=4.6066 clean_bpd=3.7631 prior=-0.0786 neg_logdet=-2.3091 lr=8.21e-05 step_s=18.26 mem=23.3GB
+epoch=86/125 step=8310/12125 train_bpd=4.6073 clean_bpd=3.7716 prior=-0.0733 neg_logdet=-2.3138 lr=8.17e-05 step_s=18.28 mem=23.3GB
+epoch=86/125 step=8320/12125 train_bpd=4.5906 clean_bpd=3.7527 prior=-0.0846 neg_logdet=-2.3191 lr=8.13e-05 step_s=18.23 mem=23.3GB
+epoch=86/125 step=8330/12125 train_bpd=4.6097 clean_bpd=3.7602 prior=-0.0677 neg_logdet=-2.3169 lr=8.10e-05 step_s=18.26 mem=23.3GB
+epoch=86/125 step=8340/12125 train_bpd=4.6010 clean_bpd=3.7602 prior=-0.0742 neg_logdet=-2.3192 lr=8.06e-05 step_s=18.25 mem=23.3GB
+epoch=86 done train_bpd=4.6007 val_bpd=6.7363 val_prior=2.0962 val_neg_logdet=-2.3542 train_seconds=1771.2 val_seconds=70.1
+epoch=87/125 step=8350/12125 train_bpd=4.5728 clean_bpd=3.7541 prior=-0.1003 neg_logdet=-2.3212 lr=8.02e-05 step_s=18.31 mem=23.3GB
+epoch=87/125 step=8360/12125 train_bpd=4.6015 clean_bpd=3.7600 prior=-0.0740 neg_logdet=-2.3189 lr=7.98e-05 step_s=18.26 mem=23.3GB
+epoch=87/125 step=8370/12125 train_bpd=4.6120 clean_bpd=3.7589 prior=-0.0647 neg_logdet=-2.3176 lr=7.94e-05 step_s=18.26 mem=23.3GB
+epoch=87/125 step=8380/12125 train_bpd=4.5944 clean_bpd=3.7551 prior=-0.0780 neg_logdet=-2.3220 lr=7.90e-05 step_s=18.23 mem=23.3GB
+epoch=87/125 step=8390/12125 train_bpd=4.5884 clean_bpd=3.7462 prior=-0.0847 neg_logdet=-2.3212 lr=7.87e-05 step_s=18.25 mem=23.3GB
+epoch=87/125 step=8400/12125 train_bpd=4.6051 clean_bpd=3.7510 prior=-0.0691 neg_logdet=-2.3202 lr=7.83e-05 step_s=18.24 mem=23.3GB
+epoch=87/125 step=8410/12125 train_bpd=4.5924 clean_bpd=3.7680 prior=-0.0791 neg_logdet=-2.3228 lr=7.79e-05 step_s=18.25 mem=23.3GB
+epoch=87/125 step=8420/12125 train_bpd=4.5877 clean_bpd=3.7481 prior=-0.0852 neg_logdet=-2.3215 lr=7.75e-05 step_s=18.22 mem=23.3GB
+epoch=87/125 step=8430/12125 train_bpd=4.5935 clean_bpd=3.7413 prior=-0.0786 neg_logdet=-2.3223 lr=7.72e-05 step_s=18.25 mem=23.3GB
+epoch=87 done train_bpd=4.5947 val_bpd=7.6685 val_prior=2.9720 val_neg_logdet=-2.2979 train_seconds=1770.5 val_seconds=69.8
+epoch=88/125 step=8440/12125 train_bpd=4.5984 clean_bpd=3.7257 prior=-0.0711 neg_logdet=-2.3248 lr=7.68e-05 step_s=18.54 mem=23.3GB
+epoch=88/125 step=8450/12125 train_bpd=4.6033 clean_bpd=3.7572 prior=-0.0689 neg_logdet=-2.3221 lr=7.64e-05 step_s=18.24 mem=23.3GB
+epoch=88/125 step=8460/12125 train_bpd=4.5908 clean_bpd=3.7526 prior=-0.0822 neg_logdet=-2.3213 lr=7.60e-05 step_s=18.25 mem=23.3GB
+epoch=88/125 step=8470/12125 train_bpd=4.6125 clean_bpd=3.7564 prior=-0.0601 neg_logdet=-2.3218 lr=7.56e-05 step_s=18.27 mem=23.3GB
+epoch=88/125 step=8480/12125 train_bpd=4.5807 clean_bpd=3.7451 prior=-0.0890 neg_logdet=-2.3247 lr=7.53e-05 step_s=18.26 mem=23.3GB
+epoch=88/125 step=8490/12125 train_bpd=4.6047 clean_bpd=3.7601 prior=-0.0667 neg_logdet=-2.3229 lr=7.49e-05 step_s=18.26 mem=23.3GB
+epoch=88/125 step=8500/12125 train_bpd=4.5909 clean_bpd=3.7636 prior=-0.0802 neg_logdet=-2.3233 lr=7.45e-05 step_s=18.25 mem=23.3GB
+epoch=88/125 step=8510/12125 train_bpd=4.5903 clean_bpd=3.7501 prior=-0.0804 neg_logdet=-2.3237 lr=7.42e-05 step_s=18.23 mem=23.3GB
+epoch=88/125 step=8520/12125 train_bpd=4.5864 clean_bpd=3.7400 prior=-0.0821 neg_logdet=-2.3259 lr=7.38e-05 step_s=18.26 mem=23.3GB
+epoch=88/125 step=8530/12125 train_bpd=4.5904 clean_bpd=3.7432 prior=-0.0788 neg_logdet=-2.3252 lr=7.34e-05 step_s=18.25 mem=23.3GB
+epoch=88 done train_bpd=4.5939 val_bpd=7.1130 val_prior=2.4415 val_neg_logdet=-2.3228 train_seconds=1771.0 val_seconds=69.9
+epoch=89/125 step=8540/12125 train_bpd=4.5929 clean_bpd=3.7717 prior=-0.0754 neg_logdet=-2.3261 lr=7.30e-05 step_s=18.36 mem=23.3GB
+epoch=89/125 step=8550/12125 train_bpd=4.5680 clean_bpd=3.7405 prior=-0.0996 neg_logdet=-2.3268 lr=7.27e-05 step_s=18.24 mem=23.3GB
+epoch=89/125 step=8560/12125 train_bpd=4.5836 clean_bpd=3.7397 prior=-0.0844 neg_logdet=-2.3264 lr=7.23e-05 step_s=18.24 mem=23.3GB
+epoch=89/125 step=8570/12125 train_bpd=4.5875 clean_bpd=3.7367 prior=-0.0791 neg_logdet=-2.3278 lr=7.19e-05 step_s=18.24 mem=23.3GB
+epoch=89/125 step=8580/12125 train_bpd=4.5877 clean_bpd=3.7415 prior=-0.0778 neg_logdet=-2.3288 lr=7.16e-05 step_s=18.24 mem=23.3GB
+epoch=89/125 step=8590/12125 train_bpd=4.5770 clean_bpd=3.7533 prior=-0.0870 neg_logdet=-2.3304 lr=7.12e-05 step_s=18.27 mem=23.3GB
+epoch=89/125 step=8600/12125 train_bpd=4.5984 clean_bpd=3.7411 prior=-0.0671 neg_logdet=-2.3288 lr=7.08e-05 step_s=18.23 mem=23.3GB
+epoch=89/125 step=8610/12125 train_bpd=4.5990 clean_bpd=3.7456 prior=-0.0669 neg_logdet=-2.3285 lr=7.05e-05 step_s=18.24 mem=23.3GB
+epoch=89/125 step=8620/12125 train_bpd=4.5826 clean_bpd=3.7460 prior=-0.0818 neg_logdet=-2.3300 lr=7.01e-05 step_s=18.24 mem=23.3GB
+epoch=89/125 step=8630/12125 train_bpd=4.5778 clean_bpd=3.7480 prior=-0.0836 neg_logdet=-2.3329 lr=6.97e-05 step_s=18.27 mem=23.3GB
+epoch=89 done train_bpd=4.5844 val_bpd=7.5238 val_prior=2.8687 val_neg_logdet=-2.3392 train_seconds=1770.4 val_seconds=69.8
+epoch=90/125 step=8640/12125 train_bpd=4.5868 clean_bpd=3.7356 prior=-0.0764 neg_logdet=-2.3312 lr=6.94e-05 step_s=18.31 mem=23.3GB
+epoch=90/125 step=8650/12125 train_bpd=4.5899 clean_bpd=3.7511 prior=-0.0760 neg_logdet=-2.3284 lr=6.90e-05 step_s=18.25 mem=23.3GB
+epoch=90/125 step=8660/12125 train_bpd=4.6016 clean_bpd=3.7467 prior=-0.0641 neg_logdet=-2.3287 lr=6.86e-05 step_s=18.23 mem=23.3GB
+epoch=90/125 step=8670/12125 train_bpd=4.5933 clean_bpd=3.7338 prior=-0.0704 neg_logdet=-2.3306 lr=6.83e-05 step_s=18.26 mem=23.3GB
+epoch=90/125 step=8680/12125 train_bpd=4.5955 clean_bpd=3.7425 prior=-0.0714 neg_logdet=-2.3274 lr=6.79e-05 step_s=18.26 mem=23.3GB
+epoch=90/125 step=8690/12125 train_bpd=4.5931 clean_bpd=3.7374 prior=-0.0692 neg_logdet=-2.3321 lr=6.76e-05 step_s=18.25 mem=23.3GB
+epoch=90/125 step=8700/12125 train_bpd=4.5900 clean_bpd=3.7283 prior=-0.0741 neg_logdet=-2.3302 lr=6.72e-05 step_s=18.27 mem=23.3GB
+epoch=90/125 step=8710/12125 train_bpd=4.5924 clean_bpd=3.7435 prior=-0.0732 neg_logdet=-2.3288 lr=6.68e-05 step_s=18.27 mem=23.3GB
+epoch=90/125 step=8720/12125 train_bpd=4.6000 clean_bpd=3.7418 prior=-0.0652 neg_logdet=-2.3292 lr=6.65e-05 step_s=18.22 mem=23.3GB
+epoch=90/125 step=8730/12125 train_bpd=4.5923 clean_bpd=3.7495 prior=-0.0713 neg_logdet=-2.3307 lr=6.61e-05 step_s=18.25 mem=23.3GB
+epoch=90 done train_bpd=4.5937 val_bpd=9.2201 val_prior=4.4350 val_neg_logdet=-2.2092 train_seconds=1770.9 val_seconds=69.7
+epoch=91/125 step=8740/12125 train_bpd=4.5751 clean_bpd=3.7360 prior=-0.0850 neg_logdet=-2.3342 lr=6.58e-05 step_s=18.27 mem=23.3GB
+epoch=91/125 step=8750/12125 train_bpd=4.5939 clean_bpd=3.7463 prior=-0.0679 neg_logdet=-2.3326 lr=6.54e-05 step_s=18.26 mem=23.3GB
+epoch=91/125 step=8760/12125 train_bpd=4.5908 clean_bpd=3.7341 prior=-0.0716 neg_logdet=-2.3319 lr=6.50e-05 step_s=18.25 mem=23.3GB
+epoch=91/125 step=8770/12125 train_bpd=4.5807 clean_bpd=3.7431 prior=-0.0793 neg_logdet=-2.3343 lr=6.47e-05 step_s=18.25 mem=23.3GB
+epoch=91/125 step=8780/12125 train_bpd=4.5818 clean_bpd=3.7444 prior=-0.0770 neg_logdet=-2.3356 lr=6.43e-05 step_s=18.24 mem=23.3GB
+epoch=91/125 step=8790/12125 train_bpd=4.5875 clean_bpd=3.7335 prior=-0.0736 neg_logdet=-2.3334 lr=6.40e-05 step_s=18.25 mem=23.3GB
+epoch=91/125 step=8800/12125 train_bpd=4.5835 clean_bpd=3.7292 prior=-0.0732 neg_logdet=-2.3377 lr=6.36e-05 step_s=18.26 mem=23.3GB
+epoch=91/125 step=8810/12125 train_bpd=4.5986 clean_bpd=3.7453 prior=-0.0599 neg_logdet=-2.3358 lr=6.33e-05 step_s=18.24 mem=23.3GB
+epoch=91/125 step=8820/12125 train_bpd=4.5985 clean_bpd=3.7357 prior=-0.0622 neg_logdet=-2.3337 lr=6.29e-05 step_s=18.25 mem=23.3GB
+epoch=91 done train_bpd=4.5885 val_bpd=7.3008 val_prior=2.6716 val_neg_logdet=-2.3652 train_seconds=1770.4 val_seconds=69.8
+epoch=92/125 step=8830/12125 train_bpd=4.6279 clean_bpd=3.7749 prior=-0.0337 neg_logdet=-2.3327 lr=6.26e-05 step_s=18.41 mem=23.3GB
+epoch=92/125 step=8840/12125 train_bpd=4.6041 clean_bpd=3.7394 prior=-0.0526 neg_logdet=-2.3376 lr=6.22e-05 step_s=18.25 mem=23.3GB
+epoch=92/125 step=8850/12125 train_bpd=4.5850 clean_bpd=3.7554 prior=-0.0700 neg_logdet=-2.3394 lr=6.19e-05 step_s=18.25 mem=23.3GB
+epoch=92/125 step=8860/12125 train_bpd=4.6050 clean_bpd=3.7473 prior=-0.0496 neg_logdet=-2.3397 lr=6.15e-05 step_s=18.26 mem=23.3GB
+epoch=92/125 step=8870/12125 train_bpd=4.5810 clean_bpd=3.7249 prior=-0.0691 neg_logdet=-2.3443 lr=6.12e-05 step_s=18.27 mem=23.3GB
+epoch=92/125 step=8880/12125 train_bpd=4.5815 clean_bpd=3.7344 prior=-0.0658 neg_logdet=-2.3471 lr=6.08e-05 step_s=18.24 mem=23.3GB
+epoch=92/125 step=8890/12125 train_bpd=4.5977 clean_bpd=3.7412 prior=-0.0488 neg_logdet=-2.3478 lr=6.05e-05 step_s=18.25 mem=23.3GB
+epoch=92/125 step=8900/12125 train_bpd=4.6029 clean_bpd=3.7535 prior=-0.0442 neg_logdet=-2.3472 lr=6.01e-05 step_s=18.25 mem=23.3GB
+epoch=92/125 step=8910/12125 train_bpd=4.5833 clean_bpd=3.7347 prior=-0.0645 neg_logdet=-2.3466 lr=5.98e-05 step_s=18.28 mem=23.3GB
+epoch=92/125 step=8920/12125 train_bpd=4.5958 clean_bpd=3.7329 prior=-0.0556 neg_logdet=-2.3430 lr=5.94e-05 step_s=18.23 mem=23.3GB
+epoch=92 done train_bpd=4.5942 val_bpd=7.2844 val_prior=2.6885 val_neg_logdet=-2.3985 train_seconds=1771.2 val_seconds=70.0
+epoch=93/125 step=8930/12125 train_bpd=4.5764 clean_bpd=3.7343 prior=-0.0697 neg_logdet=-2.3483 lr=5.91e-05 step_s=18.30 mem=23.3GB
+epoch=93/125 step=8940/12125 train_bpd=4.5924 clean_bpd=3.7430 prior=-0.0558 neg_logdet=-2.3462 lr=5.88e-05 step_s=18.26 mem=23.3GB
+epoch=93/125 step=8950/12125 train_bpd=4.5662 clean_bpd=3.7200 prior=-0.0795 neg_logdet=-2.3486 lr=5.84e-05 step_s=18.25 mem=23.3GB
+epoch=93/125 step=8960/12125 train_bpd=4.6110 clean_bpd=3.7443 prior=-0.0386 neg_logdet=-2.3447 lr=5.81e-05 step_s=18.27 mem=23.3GB
+epoch=93/125 step=8970/12125 train_bpd=4.5874 clean_bpd=3.7396 prior=-0.0598 neg_logdet=-2.3471 lr=5.77e-05 step_s=18.26 mem=23.3GB
+epoch=93/125 step=8980/12125 train_bpd=4.5861 clean_bpd=3.7329 prior=-0.0617 neg_logdet=-2.3466 lr=5.74e-05 step_s=18.26 mem=23.3GB
+epoch=93/125 step=8990/12125 train_bpd=4.6016 clean_bpd=3.7385 prior=-0.0463 neg_logdet=-2.3464 lr=5.71e-05 step_s=18.25 mem=23.3GB
+epoch=93/125 step=9000/12125 train_bpd=4.5749 clean_bpd=3.7285 prior=-0.0707 neg_logdet=-2.3488 lr=5.67e-05 step_s=18.28 mem=23.3GB
+epoch=93/125 step=9010/12125 train_bpd=4.5891 clean_bpd=3.7310 prior=-0.0585 neg_logdet=-2.3468 lr=5.64e-05 step_s=18.25 mem=23.3GB
+epoch=93/125 step=9020/12125 train_bpd=4.5826 clean_bpd=3.7439 prior=-0.0626 neg_logdet=-2.3491 lr=5.60e-05 step_s=18.25 mem=23.3GB
+epoch=93 done train_bpd=4.5877 val_bpd=7.2942 val_prior=2.6794 val_neg_logdet=-2.3796 train_seconds=1771.3 val_seconds=69.9
+epoch=94/125 step=9030/12125 train_bpd=4.6008 clean_bpd=3.7306 prior=-0.0473 neg_logdet=-2.3462 lr=5.57e-05 step_s=18.31 mem=23.3GB
+epoch=94/125 step=9040/12125 train_bpd=4.5822 clean_bpd=3.7329 prior=-0.0634 neg_logdet=-2.3488 lr=5.54e-05 step_s=18.26 mem=23.3GB
+epoch=94/125 step=9050/12125 train_bpd=4.5838 clean_bpd=3.7314 prior=-0.0631 neg_logdet=-2.3475 lr=5.50e-05 step_s=18.27 mem=23.3GB
+epoch=94/125 step=9060/12125 train_bpd=4.5983 clean_bpd=3.7401 prior=-0.0489 neg_logdet=-2.3471 lr=5.47e-05 step_s=18.27 mem=23.3GB
+epoch=94/125 step=9070/12125 train_bpd=4.5846 clean_bpd=3.7349 prior=-0.0603 neg_logdet=-2.3495 lr=5.44e-05 step_s=18.27 mem=23.3GB
+epoch=94/125 step=9080/12125 train_bpd=4.5729 clean_bpd=3.7290 prior=-0.0708 neg_logdet=-2.3506 lr=5.40e-05 step_s=18.27 mem=23.3GB
+epoch=94/125 step=9090/12125 train_bpd=4.5789 clean_bpd=3.7174 prior=-0.0637 neg_logdet=-2.3517 lr=5.37e-05 step_s=18.25 mem=23.3GB
+epoch=94/125 step=9100/12125 train_bpd=4.5603 clean_bpd=3.7312 prior=-0.0813 neg_logdet=-2.3527 lr=5.34e-05 step_s=18.23 mem=23.3GB
+epoch=94/125 step=9110/12125 train_bpd=4.5972 clean_bpd=3.7194 prior=-0.0495 neg_logdet=-2.3476 lr=5.30e-05 step_s=18.26 mem=23.3GB
+epoch=94 done train_bpd=4.5831 val_bpd=7.3360 val_prior=2.7173 val_neg_logdet=-2.3757 train_seconds=1771.8 val_seconds=69.7
+epoch=95/125 step=9120/12125 train_bpd=4.5781 clean_bpd=3.7221 prior=-0.0676 neg_logdet=-2.3487 lr=5.27e-05 step_s=18.41 mem=23.3GB
+epoch=95/125 step=9130/12125 train_bpd=4.5843 clean_bpd=3.7267 prior=-0.0600 neg_logdet=-2.3501 lr=5.24e-05 step_s=18.24 mem=23.3GB
+epoch=95/125 step=9140/12125 train_bpd=4.5647 clean_bpd=3.7350 prior=-0.0778 neg_logdet=-2.3518 lr=5.21e-05 step_s=18.24 mem=23.3GB
+epoch=95/125 step=9150/12125 train_bpd=4.5887 clean_bpd=3.7324 prior=-0.0559 neg_logdet=-2.3498 lr=5.17e-05 step_s=18.25 mem=23.3GB
+epoch=95/125 step=9160/12125 train_bpd=4.5795 clean_bpd=3.7281 prior=-0.0595 neg_logdet=-2.3554 lr=5.14e-05 step_s=18.24 mem=23.3GB
+epoch=95/125 step=9170/12125 train_bpd=4.5881 clean_bpd=3.7316 prior=-0.0535 neg_logdet=-2.3527 lr=5.11e-05 step_s=18.24 mem=23.3GB
+epoch=95/125 step=9180/12125 train_bpd=4.5672 clean_bpd=3.7238 prior=-0.0701 neg_logdet=-2.3571 lr=5.08e-05 step_s=18.24 mem=23.3GB
+epoch=95/125 step=9190/12125 train_bpd=4.5860 clean_bpd=3.7348 prior=-0.0516 neg_logdet=-2.3568 lr=5.04e-05 step_s=18.26 mem=23.3GB
+epoch=95/125 step=9200/12125 train_bpd=4.5802 clean_bpd=3.7296 prior=-0.0603 neg_logdet=-2.3538 lr=5.01e-05 step_s=18.25 mem=23.3GB
+epoch=95/125 step=9210/12125 train_bpd=4.5885 clean_bpd=3.7367 prior=-0.0520 neg_logdet=-2.3538 lr=4.98e-05 step_s=18.25 mem=23.3GB
+epoch=95 done train_bpd=4.5804 val_bpd=7.0644 val_prior=2.4418 val_neg_logdet=-2.3718 train_seconds=1770.1 val_seconds=69.9
+epoch=96/125 step=9220/12125 train_bpd=4.6145 clean_bpd=3.7469 prior=-0.0293 neg_logdet=-2.3506 lr=4.95e-05 step_s=18.32 mem=23.3GB
+epoch=96/125 step=9230/12125 train_bpd=4.5769 clean_bpd=3.7369 prior=-0.0633 neg_logdet=-2.3541 lr=4.91e-05 step_s=18.24 mem=23.3GB
+epoch=96/125 step=9240/12125 train_bpd=4.5607 clean_bpd=3.7268 prior=-0.0760 neg_logdet=-2.3576 lr=4.88e-05 step_s=18.24 mem=23.3GB
+epoch=96/125 step=9250/12125 train_bpd=4.5765 clean_bpd=3.7222 prior=-0.0615 neg_logdet=-2.3563 lr=4.85e-05 step_s=18.26 mem=23.3GB
+epoch=96/125 step=9260/12125 train_bpd=4.5796 clean_bpd=3.7362 prior=-0.0600 neg_logdet=-2.3548 lr=4.82e-05 step_s=18.23 mem=23.3GB
+epoch=96/125 step=9270/12125 train_bpd=4.5853 clean_bpd=3.7137 prior=-0.0565 neg_logdet=-2.3525 lr=4.79e-05 step_s=18.24 mem=23.3GB
+epoch=96/125 step=9280/12125 train_bpd=4.5914 clean_bpd=3.7226 prior=-0.0514 neg_logdet=-2.3516 lr=4.76e-05 step_s=18.24 mem=23.3GB
+epoch=96/125 step=9290/12125 train_bpd=4.5717 clean_bpd=3.7237 prior=-0.0681 neg_logdet=-2.3546 lr=4.72e-05 step_s=18.27 mem=23.3GB
+epoch=96/125 step=9300/12125 train_bpd=4.5841 clean_bpd=3.7233 prior=-0.0562 neg_logdet=-2.3540 lr=4.69e-05 step_s=18.23 mem=23.3GB
+epoch=96/125 step=9310/12125 train_bpd=4.5930 clean_bpd=3.7354 prior=-0.0462 neg_logdet=-2.3551 lr=4.66e-05 step_s=18.25 mem=23.3GB
+epoch=96 done train_bpd=4.5812 val_bpd=7.3049 val_prior=2.6864 val_neg_logdet=-2.3758 train_seconds=1770.4 val_seconds=70.2
+epoch=97/125 step=9320/12125 train_bpd=4.5657 clean_bpd=3.7165 prior=-0.0715 neg_logdet=-2.3571 lr=4.63e-05 step_s=18.30 mem=23.3GB
+epoch=97/125 step=9330/12125 train_bpd=4.5877 clean_bpd=3.7293 prior=-0.0494 neg_logdet=-2.3572 lr=4.60e-05 step_s=18.24 mem=23.3GB
+epoch=97/125 step=9340/12125 train_bpd=4.5707 clean_bpd=3.7293 prior=-0.0668 neg_logdet=-2.3568 lr=4.57e-05 step_s=18.25 mem=23.3GB
+epoch=97/125 step=9350/12125 train_bpd=4.5842 clean_bpd=3.7386 prior=-0.0525 neg_logdet=-2.3576 lr=4.54e-05 step_s=18.29 mem=23.3GB
+epoch=97/125 step=9360/12125 train_bpd=4.5960 clean_bpd=3.7490 prior=-0.0442 neg_logdet=-2.3541 lr=4.51e-05 step_s=18.22 mem=23.3GB
+epoch=97/125 step=9370/12125 train_bpd=4.5788 clean_bpd=3.7293 prior=-0.0587 neg_logdet=-2.3569 lr=4.48e-05 step_s=18.24 mem=23.3GB
+epoch=97/125 step=9380/12125 train_bpd=4.5787 clean_bpd=3.7248 prior=-0.0610 neg_logdet=-2.3546 lr=4.44e-05 step_s=18.26 mem=23.3GB
+epoch=97/125 step=9390/12125 train_bpd=4.5824 clean_bpd=3.7252 prior=-0.0567 neg_logdet=-2.3552 lr=4.41e-05 step_s=18.25 mem=23.3GB
+epoch=97/125 step=9400/12125 train_bpd=4.5680 clean_bpd=3.7295 prior=-0.0713 neg_logdet=-2.3551 lr=4.38e-05 step_s=18.23 mem=23.3GB
+epoch=97 done train_bpd=4.5797 val_bpd=7.2649 val_prior=2.6638 val_neg_logdet=-2.3932 train_seconds=1770.7 val_seconds=69.9
+epoch=98/125 step=9410/12125 train_bpd=4.5462 clean_bpd=3.6885 prior=-0.0893 neg_logdet=-2.3589 lr=4.35e-05 step_s=18.71 mem=23.3GB
+epoch=98/125 step=9420/12125 train_bpd=4.5695 clean_bpd=3.7052 prior=-0.0668 neg_logdet=-2.3580 lr=4.32e-05 step_s=18.26 mem=23.3GB
+epoch=98/125 step=9430/12125 train_bpd=4.5610 clean_bpd=3.7109 prior=-0.0748 neg_logdet=-2.3586 lr=4.29e-05 step_s=18.28 mem=23.3GB
+epoch=98/125 step=9440/12125 train_bpd=4.5796 clean_bpd=3.7264 prior=-0.0564 neg_logdet=-2.3584 lr=4.26e-05 step_s=18.23 mem=23.3GB
+epoch=98/125 step=9450/12125 train_bpd=4.5698 clean_bpd=3.7179 prior=-0.0664 neg_logdet=-2.3582 lr=4.23e-05 step_s=18.24 mem=23.3GB
+epoch=98/125 step=9460/12125 train_bpd=4.5766 clean_bpd=3.7120 prior=-0.0578 neg_logdet=-2.3600 lr=4.20e-05 step_s=18.25 mem=23.3GB
+epoch=98/125 step=9470/12125 train_bpd=4.5741 clean_bpd=3.7317 prior=-0.0607 neg_logdet=-2.3595 lr=4.17e-05 step_s=18.26 mem=23.3GB
+epoch=98/125 step=9480/12125 train_bpd=4.5709 clean_bpd=3.7257 prior=-0.0631 neg_logdet=-2.3604 lr=4.14e-05 step_s=18.27 mem=23.3GB
+epoch=98/125 step=9490/12125 train_bpd=4.5827 clean_bpd=3.7430 prior=-0.0518 neg_logdet=-2.3598 lr=4.11e-05 step_s=18.21 mem=23.3GB
+epoch=98/125 step=9500/12125 train_bpd=4.5717 clean_bpd=3.7153 prior=-0.0605 neg_logdet=-2.3621 lr=4.08e-05 step_s=18.25 mem=23.3GB
+epoch=98 done train_bpd=4.5721 val_bpd=7.1193 val_prior=2.5194 val_neg_logdet=-2.3945 train_seconds=1770.8 val_seconds=70.0
+epoch=99/125 step=9510/12125 train_bpd=4.5904 clean_bpd=3.7156 prior=-0.0441 neg_logdet=-2.3598 lr=4.05e-05 step_s=18.31 mem=23.3GB
+epoch=99/125 step=9520/12125 train_bpd=4.5854 clean_bpd=3.7230 prior=-0.0498 neg_logdet=-2.3592 lr=4.02e-05 step_s=18.26 mem=23.3GB
+epoch=99/125 step=9530/12125 train_bpd=4.5881 clean_bpd=3.7278 prior=-0.0453 neg_logdet=-2.3610 lr=3.99e-05 step_s=18.23 mem=23.3GB
+epoch=99/125 step=9540/12125 train_bpd=4.5797 clean_bpd=3.7184 prior=-0.0543 neg_logdet=-2.3604 lr=3.97e-05 step_s=18.24 mem=23.3GB
+epoch=99/125 step=9550/12125 train_bpd=4.5691 clean_bpd=3.7201 prior=-0.0626 neg_logdet=-2.3626 lr=3.94e-05 step_s=18.26 mem=23.3GB
+epoch=99/125 step=9560/12125 train_bpd=4.5869 clean_bpd=3.7200 prior=-0.0467 neg_logdet=-2.3607 lr=3.91e-05 step_s=18.25 mem=23.3GB
+epoch=99/125 step=9570/12125 train_bpd=4.5765 clean_bpd=3.7084 prior=-0.0580 neg_logdet=-2.3598 lr=3.88e-05 step_s=18.24 mem=23.3GB
+epoch=99/125 step=9580/12125 train_bpd=4.5752 clean_bpd=3.7128 prior=-0.0540 neg_logdet=-2.3652 lr=3.85e-05 step_s=18.25 mem=23.3GB
+epoch=99/125 step=9590/12125 train_bpd=4.5752 clean_bpd=3.7204 prior=-0.0544 neg_logdet=-2.3647 lr=3.82e-05 step_s=18.28 mem=23.3GB
+epoch=99/125 step=9600/12125 train_bpd=4.5813 clean_bpd=3.7274 prior=-0.0492 neg_logdet=-2.3638 lr=3.79e-05 step_s=18.23 mem=23.3GB
+epoch=99 done train_bpd=4.5801 val_bpd=7.6214 val_prior=3.0003 val_neg_logdet=-2.3733 train_seconds=1770.5 val_seconds=69.9
+epoch=100/125 step=9610/12125 train_bpd=4.5950 clean_bpd=3.7316 prior=-0.0352 neg_logdet=-2.3642 lr=3.76e-05 step_s=18.31 mem=23.3GB
+epoch=100/125 step=9620/12125 train_bpd=4.5680 clean_bpd=3.7011 prior=-0.0588 neg_logdet=-2.3675 lr=3.73e-05 step_s=18.27 mem=23.3GB
+epoch=100/125 step=9630/12125 train_bpd=4.5752 clean_bpd=3.7155 prior=-0.0523 neg_logdet=-2.3669 lr=3.71e-05 step_s=18.24 mem=23.3GB
+epoch=100/125 step=9640/12125 train_bpd=4.5854 clean_bpd=3.7268 prior=-0.0417 neg_logdet=-2.3672 lr=3.68e-05 step_s=18.25 mem=23.3GB
+epoch=100/125 step=9650/12125 train_bpd=4.5597 clean_bpd=3.7171 prior=-0.0633 neg_logdet=-2.3714 lr=3.65e-05 step_s=18.27 mem=23.3GB
+epoch=100/125 step=9660/12125 train_bpd=4.5765 clean_bpd=3.7155 prior=-0.0491 neg_logdet=-2.3688 lr=3.62e-05 step_s=18.27 mem=23.3GB
+epoch=100/125 step=9670/12125 train_bpd=4.5670 clean_bpd=3.7093 prior=-0.0572 neg_logdet=-2.3702 lr=3.59e-05 step_s=18.23 mem=23.3GB
+epoch=100/125 step=9680/12125 train_bpd=4.5866 clean_bpd=3.7082 prior=-0.0404 neg_logdet=-2.3673 lr=3.56e-05 step_s=18.24 mem=23.3GB
+epoch=100/125 step=9690/12125 train_bpd=4.5739 clean_bpd=3.7129 prior=-0.0523 neg_logdet=-2.3682 lr=3.54e-05 step_s=18.25 mem=23.3GB
+epoch=100/125 step=9700/12125 train_bpd=4.5519 clean_bpd=3.7264 prior=-0.0728 neg_logdet=-2.3696 lr=3.51e-05 step_s=18.26 mem=23.3GB
+epoch=100 done train_bpd=4.5732 val_bpd=8.2028 val_prior=3.5410 val_neg_logdet=-2.3325 train_seconds=1771.0 val_seconds=69.8
+epoch=101/125 step=9710/12125 train_bpd=4.5726 clean_bpd=3.7067 prior=-0.0552 neg_logdet=-2.3666 lr=3.48e-05 step_s=18.29 mem=23.3GB
+epoch=101/125 step=9720/12125 train_bpd=4.5880 clean_bpd=3.7195 prior=-0.0379 neg_logdet=-2.3685 lr=3.45e-05 step_s=18.23 mem=23.3GB
+epoch=101/125 step=9730/12125 train_bpd=4.5784 clean_bpd=3.7110 prior=-0.0465 neg_logdet=-2.3695 lr=3.43e-05 step_s=18.26 mem=23.3GB
+epoch=101/125 step=9740/12125 train_bpd=4.5903 clean_bpd=3.7139 prior=-0.0346 neg_logdet=-2.3695 lr=3.40e-05 step_s=18.27 mem=23.3GB
+epoch=101/125 step=9750/12125 train_bpd=4.5770 clean_bpd=3.7299 prior=-0.0444 neg_logdet=-2.3730 lr=3.37e-05 step_s=18.25 mem=23.3GB
+epoch=101/125 step=9760/12125 train_bpd=4.5733 clean_bpd=3.7129 prior=-0.0498 neg_logdet=-2.3713 lr=3.34e-05 step_s=18.27 mem=23.3GB
+epoch=101/125 step=9770/12125 train_bpd=4.5845 clean_bpd=3.7194 prior=-0.0403 neg_logdet=-2.3695 lr=3.32e-05 step_s=18.24 mem=23.3GB
+epoch=101/125 step=9780/12125 train_bpd=4.5744 clean_bpd=3.7266 prior=-0.0503 neg_logdet=-2.3697 lr=3.29e-05 step_s=18.26 mem=23.3GB
+epoch=101/125 step=9790/12125 train_bpd=4.5708 clean_bpd=3.7003 prior=-0.0527 neg_logdet=-2.3709 lr=3.26e-05 step_s=18.25 mem=23.3GB
+epoch=101 done train_bpd=4.5771 val_bpd=7.5800 val_prior=2.9493 val_neg_logdet=-2.3636 train_seconds=1770.9 val_seconds=70.0
+epoch=102/125 step=9800/12125 train_bpd=4.5854 clean_bpd=3.7232 prior=-0.0385 neg_logdet=-2.3705 lr=3.24e-05 step_s=18.45 mem=23.3GB
+epoch=102/125 step=9810/12125 train_bpd=4.5647 clean_bpd=3.7222 prior=-0.0577 neg_logdet=-2.3720 lr=3.21e-05 step_s=18.25 mem=23.3GB
+epoch=102/125 step=9820/12125 train_bpd=4.5899 clean_bpd=3.7323 prior=-0.0330 neg_logdet=-2.3715 lr=3.18e-05 step_s=18.25 mem=23.3GB
+epoch=102/125 step=9830/12125 train_bpd=4.5754 clean_bpd=3.6972 prior=-0.0460 neg_logdet=-2.3729 lr=3.16e-05 step_s=18.24 mem=23.3GB
+epoch=102/125 step=9840/12125 train_bpd=4.5641 clean_bpd=3.7158 prior=-0.0556 neg_logdet=-2.3747 lr=3.13e-05 step_s=18.27 mem=23.3GB
+epoch=102/125 step=9850/12125 train_bpd=4.5790 clean_bpd=3.7129 prior=-0.0416 neg_logdet=-2.3737 lr=3.10e-05 step_s=18.23 mem=23.3GB
+epoch=102/125 step=9860/12125 train_bpd=4.5598 clean_bpd=3.7048 prior=-0.0571 neg_logdet=-2.3774 lr=3.08e-05 step_s=18.25 mem=23.3GB
+epoch=102/125 step=9870/12125 train_bpd=4.5864 clean_bpd=3.7112 prior=-0.0348 neg_logdet=-2.3731 lr=3.05e-05 step_s=18.25 mem=23.3GB
+epoch=102/125 step=9880/12125 train_bpd=4.5837 clean_bpd=3.7094 prior=-0.0367 neg_logdet=-2.3739 lr=3.03e-05 step_s=18.24 mem=23.3GB
+epoch=102/125 step=9890/12125 train_bpd=4.5772 clean_bpd=3.7085 prior=-0.0412 neg_logdet=-2.3760 lr=3.00e-05 step_s=18.26 mem=23.3GB
+epoch=102 done train_bpd=4.5761 val_bpd=7.0495 val_prior=2.4509 val_neg_logdet=-2.3958 train_seconds=1770.9 val_seconds=69.9
+epoch=103/125 step=9900/12125 train_bpd=4.5840 clean_bpd=3.7151 prior=-0.0337 neg_logdet=-2.3766 lr=2.97e-05 step_s=18.35 mem=23.3GB
+epoch=103/125 step=9910/12125 train_bpd=4.5644 clean_bpd=3.7140 prior=-0.0511 neg_logdet=-2.3789 lr=2.95e-05 step_s=18.25 mem=23.3GB
+epoch=103/125 step=9920/12125 train_bpd=4.5684 clean_bpd=3.7169 prior=-0.0505 neg_logdet=-2.3755 lr=2.92e-05 step_s=18.26 mem=23.3GB
+epoch=103/125 step=9930/12125 train_bpd=4.5686 clean_bpd=3.7179 prior=-0.0495 neg_logdet=-2.3762 lr=2.90e-05 step_s=18.25 mem=23.3GB
+epoch=103/125 step=9940/12125 train_bpd=4.5842 clean_bpd=3.6988 prior=-0.0364 neg_logdet=-2.3738 lr=2.87e-05 step_s=18.25 mem=23.3GB
+epoch=103/125 step=9950/12125 train_bpd=4.5829 clean_bpd=3.7319 prior=-0.0365 neg_logdet=-2.3750 lr=2.85e-05 step_s=18.26 mem=23.3GB
+epoch=103/125 step=9960/12125 train_bpd=4.5658 clean_bpd=3.7232 prior=-0.0508 neg_logdet=-2.3778 lr=2.82e-05 step_s=18.24 mem=23.3GB
+epoch=103/125 step=9970/12125 train_bpd=4.5762 clean_bpd=3.7288 prior=-0.0420 neg_logdet=-2.3762 lr=2.80e-05 step_s=18.25 mem=23.3GB
+epoch=103/125 step=9980/12125 train_bpd=4.5830 clean_bpd=3.7107 prior=-0.0348 neg_logdet=-2.3765 lr=2.77e-05 step_s=18.25 mem=23.3GB
+epoch=103/125 step=9990/12125 train_bpd=4.5659 clean_bpd=3.6994 prior=-0.0498 neg_logdet=-2.3786 lr=2.75e-05 step_s=18.24 mem=23.3GB
+epoch=103 done train_bpd=4.5743 val_bpd=7.9389 val_prior=3.2909 val_neg_logdet=-2.3464 train_seconds=1771.0 val_seconds=69.8
+epoch=104/125 step=10000/12125 train_bpd=4.5636 clean_bpd=3.7211 prior=-0.0501 neg_logdet=-2.3806 lr=2.72e-05 step_s=18.30 mem=23.3GB
+epoch=104/125 step=10010/12125 train_bpd=4.5504 clean_bpd=3.7105 prior=-0.0627 neg_logdet=-2.3812 lr=2.70e-05 step_s=18.24 mem=23.3GB
+epoch=104/125 step=10020/12125 train_bpd=4.5514 clean_bpd=3.7039 prior=-0.0640 neg_logdet=-2.3789 lr=2.67e-05 step_s=18.27 mem=23.3GB
+epoch=104/125 step=10030/12125 train_bpd=4.5613 clean_bpd=3.7171 prior=-0.0520 neg_logdet=-2.3811 lr=2.65e-05 step_s=18.24 mem=23.3GB
+epoch=104/125 step=10040/12125 train_bpd=4.5811 clean_bpd=3.7133 prior=-0.0371 neg_logdet=-2.3762 lr=2.62e-05 step_s=18.27 mem=23.3GB
+epoch=104/125 step=10050/12125 train_bpd=4.5621 clean_bpd=3.7143 prior=-0.0534 neg_logdet=-2.3789 lr=2.60e-05 step_s=18.25 mem=23.3GB
+epoch=104/125 step=10060/12125 train_bpd=4.5708 clean_bpd=3.7173 prior=-0.0445 neg_logdet=-2.3791 lr=2.57e-05 step_s=18.24 mem=23.3GB
+epoch=104/125 step=10070/12125 train_bpd=4.5931 clean_bpd=3.7125 prior=-0.0246 neg_logdet=-2.3767 lr=2.55e-05 step_s=18.25 mem=23.3GB
+epoch=104/125 step=10080/12125 train_bpd=4.5601 clean_bpd=3.7055 prior=-0.0549 neg_logdet=-2.3794 lr=2.53e-05 step_s=18.25 mem=23.3GB
+epoch=104 done train_bpd=4.5675 val_bpd=8.7361 val_prior=4.0493 val_neg_logdet=-2.3076 train_seconds=1770.8 val_seconds=69.9
+epoch=105/125 step=10090/12125 train_bpd=4.5933 clean_bpd=3.7162 prior=-0.0221 neg_logdet=-2.3790 lr=2.50e-05 step_s=18.41 mem=23.3GB
+epoch=105/125 step=10100/12125 train_bpd=4.5693 clean_bpd=3.7071 prior=-0.0465 neg_logdet=-2.3786 lr=2.48e-05 step_s=18.26 mem=23.3GB
+epoch=105/125 step=10110/12125 train_bpd=4.5552 clean_bpd=3.6982 prior=-0.0589 neg_logdet=-2.3802 lr=2.45e-05 step_s=18.22 mem=23.3GB
+epoch=105/125 step=10120/12125 train_bpd=4.5965 clean_bpd=3.7120 prior=-0.0196 neg_logdet=-2.3782 lr=2.43e-05 step_s=18.27 mem=23.3GB
+epoch=105/125 step=10130/12125 train_bpd=4.5914 clean_bpd=3.7230 prior=-0.0243 neg_logdet=-2.3787 lr=2.41e-05 step_s=18.25 mem=23.3GB
+epoch=105/125 step=10140/12125 train_bpd=4.5755 clean_bpd=3.7249 prior=-0.0383 neg_logdet=-2.3805 lr=2.38e-05 step_s=18.27 mem=23.3GB
+epoch=105/125 step=10150/12125 train_bpd=4.5641 clean_bpd=3.7017 prior=-0.0511 neg_logdet=-2.3791 lr=2.36e-05 step_s=18.24 mem=23.3GB
+epoch=105/125 step=10160/12125 train_bpd=4.5507 clean_bpd=3.6949 prior=-0.0611 neg_logdet=-2.3826 lr=2.34e-05 step_s=18.26 mem=23.3GB
+epoch=105/125 step=10170/12125 train_bpd=4.5421 clean_bpd=3.6856 prior=-0.0688 neg_logdet=-2.3835 lr=2.31e-05 step_s=18.25 mem=23.3GB
+epoch=105/125 step=10180/12125 train_bpd=4.5701 clean_bpd=3.7203 prior=-0.0429 neg_logdet=-2.3813 lr=2.29e-05 step_s=18.23 mem=23.3GB
+epoch=105 done train_bpd=4.5713 val_bpd=8.7708 val_prior=4.0654 val_neg_logdet=-2.2890 train_seconds=1770.7 val_seconds=69.9
+epoch=106/125 step=10190/12125 train_bpd=4.5657 clean_bpd=3.7155 prior=-0.0473 neg_logdet=-2.3813 lr=2.27e-05 step_s=18.32 mem=23.3GB
+epoch=106/125 step=10200/12125 train_bpd=4.5634 clean_bpd=3.7104 prior=-0.0486 neg_logdet=-2.3824 lr=2.24e-05 step_s=18.25 mem=23.3GB
+epoch=106/125 step=10210/12125 train_bpd=4.5662 clean_bpd=3.7245 prior=-0.0458 neg_logdet=-2.3824 lr=2.22e-05 step_s=18.25 mem=23.3GB
+epoch=106/125 step=10220/12125 train_bpd=4.5524 clean_bpd=3.7108 prior=-0.0578 neg_logdet=-2.3842 lr=2.20e-05 step_s=18.25 mem=23.3GB
+epoch=106/125 step=10230/12125 train_bpd=4.5586 clean_bpd=3.7146 prior=-0.0526 neg_logdet=-2.3832 lr=2.18e-05 step_s=18.23 mem=23.3GB
+epoch=106/125 step=10240/12125 train_bpd=4.5860 clean_bpd=3.7174 prior=-0.0292 neg_logdet=-2.3791 lr=2.15e-05 step_s=18.25 mem=23.3GB
+epoch=106/125 step=10250/12125 train_bpd=4.5544 clean_bpd=3.7170 prior=-0.0553 neg_logdet=-2.3846 lr=2.13e-05 step_s=18.23 mem=23.3GB
+epoch=106/125 step=10260/12125 train_bpd=4.5584 clean_bpd=3.7219 prior=-0.0513 neg_logdet=-2.3847 lr=2.11e-05 step_s=18.26 mem=23.3GB
+epoch=106/125 step=10270/12125 train_bpd=4.5546 clean_bpd=3.6951 prior=-0.0573 neg_logdet=-2.3825 lr=2.09e-05 step_s=18.25 mem=23.3GB
+epoch=106/125 step=10280/12125 train_bpd=4.5646 clean_bpd=3.6965 prior=-0.0482 neg_logdet=-2.3816 lr=2.07e-05 step_s=18.26 mem=23.3GB
+epoch=106 done train_bpd=4.5624 val_bpd=8.3792 val_prior=3.7116 val_neg_logdet=-2.3267 train_seconds=1770.7 val_seconds=70.2
+epoch=107/125 step=10290/12125 train_bpd=4.5549 clean_bpd=3.7057 prior=-0.0580 neg_logdet=-2.3815 lr=2.04e-05 step_s=18.25 mem=23.3GB
+epoch=107/125 step=10300/12125 train_bpd=4.5767 clean_bpd=3.7051 prior=-0.0360 neg_logdet=-2.3816 lr=2.02e-05 step_s=18.25 mem=23.3GB
+epoch=107/125 step=10310/12125 train_bpd=4.5685 clean_bpd=3.7013 prior=-0.0456 neg_logdet=-2.3803 lr=2.00e-05 step_s=18.26 mem=23.3GB
+epoch=107/125 step=10320/12125 train_bpd=4.5644 clean_bpd=3.7115 prior=-0.0467 neg_logdet=-2.3832 lr=1.98e-05 step_s=18.27 mem=23.3GB
+epoch=107/125 step=10330/12125 train_bpd=4.5781 clean_bpd=3.7140 prior=-0.0348 neg_logdet=-2.3814 lr=1.96e-05 step_s=18.24 mem=23.3GB
+epoch=107/125 step=10340/12125 train_bpd=4.5722 clean_bpd=3.7093 prior=-0.0397 neg_logdet=-2.3825 lr=1.94e-05 step_s=18.24 mem=23.3GB
+epoch=107/125 step=10350/12125 train_bpd=4.5738 clean_bpd=3.7093 prior=-0.0346 neg_logdet=-2.3860 lr=1.92e-05 step_s=18.28 mem=23.3GB
+epoch=107/125 step=10360/12125 train_bpd=4.5806 clean_bpd=3.7166 prior=-0.0287 neg_logdet=-2.3850 lr=1.89e-05 step_s=18.25 mem=23.3GB
+epoch=107/125 step=10370/12125 train_bpd=4.5582 clean_bpd=3.6860 prior=-0.0495 neg_logdet=-2.3866 lr=1.87e-05 step_s=18.25 mem=23.3GB
+epoch=107 done train_bpd=4.5709 val_bpd=7.7370 val_prior=3.1168 val_neg_logdet=-2.3742 train_seconds=1770.7 val_seconds=69.9
+epoch=108/125 step=10380/12125 train_bpd=4.5291 clean_bpd=3.7209 prior=-0.0766 neg_logdet=-2.3887 lr=1.85e-05 step_s=18.56 mem=23.3GB
+epoch=108/125 step=10390/12125 train_bpd=4.5661 clean_bpd=3.6903 prior=-0.0428 neg_logdet=-2.3855 lr=1.83e-05 step_s=18.26 mem=23.3GB
+epoch=108/125 step=10400/12125 train_bpd=4.5671 clean_bpd=3.7062 prior=-0.0417 neg_logdet=-2.3856 lr=1.81e-05 step_s=18.24 mem=23.3GB
+epoch=108/125 step=10410/12125 train_bpd=4.5731 clean_bpd=3.6997 prior=-0.0366 neg_logdet=-2.3846 lr=1.79e-05 step_s=18.25 mem=23.3GB
+epoch=108/125 step=10420/12125 train_bpd=4.5617 clean_bpd=3.7107 prior=-0.0473 neg_logdet=-2.3854 lr=1.77e-05 step_s=18.25 mem=23.3GB
+epoch=108/125 step=10430/12125 train_bpd=4.5545 clean_bpd=3.7003 prior=-0.0531 neg_logdet=-2.3867 lr=1.75e-05 step_s=18.25 mem=23.3GB
+epoch=108/125 step=10440/12125 train_bpd=4.5866 clean_bpd=3.7105 prior=-0.0235 neg_logdet=-2.3842 lr=1.73e-05 step_s=18.26 mem=23.3GB
+epoch=108/125 step=10450/12125 train_bpd=4.5759 clean_bpd=3.7196 prior=-0.0328 neg_logdet=-2.3857 lr=1.71e-05 step_s=18.26 mem=23.3GB
+epoch=108/125 step=10460/12125 train_bpd=4.5609 clean_bpd=3.6971 prior=-0.0470 neg_logdet=-2.3864 lr=1.69e-05 step_s=18.24 mem=23.3GB
+epoch=108/125 step=10470/12125 train_bpd=4.5435 clean_bpd=3.6970 prior=-0.0615 neg_logdet=-2.3894 lr=1.67e-05 step_s=18.24 mem=23.3GB
+epoch=108 done train_bpd=4.5668 val_bpd=7.8623 val_prior=3.2251 val_neg_logdet=-2.3572 train_seconds=1770.6 val_seconds=69.7
+epoch=109/125 step=10480/12125 train_bpd=4.5364 clean_bpd=3.7021 prior=-0.0705 neg_logdet=-2.3874 lr=1.65e-05 step_s=18.34 mem=23.3GB
+epoch=109/125 step=10490/12125 train_bpd=4.5689 clean_bpd=3.7010 prior=-0.0384 neg_logdet=-2.3871 lr=1.63e-05 step_s=18.22 mem=23.3GB
+epoch=109/125 step=10500/12125 train_bpd=4.5802 clean_bpd=3.7069 prior=-0.0301 neg_logdet=-2.3841 lr=1.61e-05 step_s=18.24 mem=23.3GB
+epoch=109/125 step=10510/12125 train_bpd=4.5536 clean_bpd=3.6958 prior=-0.0539 neg_logdet=-2.3868 lr=1.59e-05 step_s=18.23 mem=23.3GB
+epoch=109/125 step=10520/12125 train_bpd=4.5607 clean_bpd=3.7008 prior=-0.0473 neg_logdet=-2.3863 lr=1.57e-05 step_s=18.26 mem=23.3GB
+epoch=109/125 step=10530/12125 train_bpd=4.5501 clean_bpd=3.6972 prior=-0.0548 neg_logdet=-2.3894 lr=1.55e-05 step_s=18.23 mem=23.3GB
+epoch=109/125 step=10540/12125 train_bpd=4.5770 clean_bpd=3.7119 prior=-0.0322 neg_logdet=-2.3851 lr=1.53e-05 step_s=18.27 mem=23.3GB
+epoch=109/125 step=10550/12125 train_bpd=4.5732 clean_bpd=3.7112 prior=-0.0336 neg_logdet=-2.3875 lr=1.52e-05 step_s=18.24 mem=23.3GB
+epoch=109/125 step=10560/12125 train_bpd=4.5691 clean_bpd=3.7219 prior=-0.0397 neg_logdet=-2.3856 lr=1.50e-05 step_s=18.28 mem=23.3GB
+epoch=109/125 step=10570/12125 train_bpd=4.5905 clean_bpd=3.7087 prior=-0.0193 neg_logdet=-2.3846 lr=1.48e-05 step_s=18.23 mem=23.3GB
+epoch=109 done train_bpd=4.5692 val_bpd=8.2936 val_prior=3.6549 val_neg_logdet=-2.3557 train_seconds=1770.1 val_seconds=70.0
+epoch=110/125 step=10580/12125 train_bpd=4.5360 clean_bpd=3.6979 prior=-0.0690 neg_logdet=-2.3894 lr=1.46e-05 step_s=18.31 mem=23.3GB
+epoch=110/125 step=10590/12125 train_bpd=4.5683 clean_bpd=3.7108 prior=-0.0383 neg_logdet=-2.3877 lr=1.44e-05 step_s=18.24 mem=23.3GB
+epoch=110/125 step=10600/12125 train_bpd=4.5661 clean_bpd=3.7005 prior=-0.0406 neg_logdet=-2.3876 lr=1.42e-05 step_s=18.25 mem=23.3GB
+epoch=110/125 step=10610/12125 train_bpd=4.5571 clean_bpd=3.6993 prior=-0.0488 neg_logdet=-2.3884 lr=1.40e-05 step_s=18.25 mem=23.3GB
+epoch=110/125 step=10620/12125 train_bpd=4.5539 clean_bpd=3.7046 prior=-0.0506 neg_logdet=-2.3898 lr=1.39e-05 step_s=18.25 mem=23.3GB
+epoch=110/125 step=10630/12125 train_bpd=4.5714 clean_bpd=3.7090 prior=-0.0379 neg_logdet=-2.3851 lr=1.37e-05 step_s=18.22 mem=23.3GB
+epoch=110/125 step=10640/12125 train_bpd=4.5709 clean_bpd=3.7057 prior=-0.0355 neg_logdet=-2.3879 lr=1.35e-05 step_s=18.28 mem=23.3GB
+epoch=110/125 step=10650/12125 train_bpd=4.5683 clean_bpd=3.6966 prior=-0.0389 neg_logdet=-2.3871 lr=1.33e-05 step_s=18.21 mem=23.3GB
+epoch=110/125 step=10660/12125 train_bpd=4.5597 clean_bpd=3.6966 prior=-0.0445 neg_logdet=-2.3902 lr=1.31e-05 step_s=18.25 mem=23.3GB
+epoch=110/125 step=10670/12125 train_bpd=4.5786 clean_bpd=3.7018 prior=-0.0275 neg_logdet=-2.3882 lr=1.30e-05 step_s=18.23 mem=23.3GB
+epoch=110 done train_bpd=4.5639 val_bpd=8.2530 val_prior=3.6301 val_neg_logdet=-2.3715 train_seconds=1770.0 val_seconds=69.9
+epoch=111/125 step=10680/12125 train_bpd=4.5588 clean_bpd=3.6984 prior=-0.0443 neg_logdet=-2.3912 lr=1.28e-05 step_s=18.29 mem=23.3GB
+epoch=111/125 step=10690/12125 train_bpd=4.5716 clean_bpd=3.6982 prior=-0.0335 neg_logdet=-2.3892 lr=1.26e-05 step_s=18.27 mem=23.3GB
+epoch=111/125 step=10700/12125 train_bpd=4.5672 clean_bpd=3.6970 prior=-0.0379 neg_logdet=-2.3892 lr=1.24e-05 step_s=18.26 mem=23.3GB
+epoch=111/125 step=10710/12125 train_bpd=4.5614 clean_bpd=3.7012 prior=-0.0428 neg_logdet=-2.3902 lr=1.23e-05 step_s=18.24 mem=23.3GB
+epoch=111/125 step=10720/12125 train_bpd=4.5480 clean_bpd=3.7001 prior=-0.0559 neg_logdet=-2.3905 lr=1.21e-05 step_s=18.26 mem=23.3GB
+epoch=111/125 step=10730/12125 train_bpd=4.5598 clean_bpd=3.7048 prior=-0.0441 neg_logdet=-2.3904 lr=1.19e-05 step_s=18.24 mem=23.3GB
+epoch=111/125 step=10740/12125 train_bpd=4.5679 clean_bpd=3.6920 prior=-0.0354 neg_logdet=-2.3911 lr=1.18e-05 step_s=18.27 mem=23.3GB
+epoch=111/125 step=10750/12125 train_bpd=4.5782 clean_bpd=3.7102 prior=-0.0253 neg_logdet=-2.3908 lr=1.16e-05 step_s=18.24 mem=23.3GB
+epoch=111/125 step=10760/12125 train_bpd=4.5698 clean_bpd=3.7068 prior=-0.0334 neg_logdet=-2.3912 lr=1.14e-05 step_s=18.26 mem=23.3GB
+epoch=111 done train_bpd=4.5651 val_bpd=7.9253 val_prior=3.3153 val_neg_logdet=-2.3843 train_seconds=1771.1 val_seconds=69.7
+epoch=112/125 step=10770/12125 train_bpd=4.5823 clean_bpd=3.7291 prior=-0.0214 neg_logdet=-2.3906 lr=1.13e-05 step_s=18.43 mem=23.3GB
+epoch=112/125 step=10780/12125 train_bpd=4.5728 clean_bpd=3.6969 prior=-0.0320 neg_logdet=-2.3896 lr=1.11e-05 step_s=18.25 mem=23.3GB
+epoch=112/125 step=10790/12125 train_bpd=4.5727 clean_bpd=3.7187 prior=-0.0316 neg_logdet=-2.3900 lr=1.09e-05 step_s=18.24 mem=23.3GB
+epoch=112/125 step=10800/12125 train_bpd=4.5653 clean_bpd=3.7036 prior=-0.0377 neg_logdet=-2.3914 lr=1.08e-05 step_s=18.25 mem=23.3GB
+epoch=112/125 step=10810/12125 train_bpd=4.5594 clean_bpd=3.7070 prior=-0.0442 neg_logdet=-2.3908 lr=1.06e-05 step_s=18.24 mem=23.3GB
+epoch=112/125 step=10820/12125 train_bpd=4.5733 clean_bpd=3.7114 prior=-0.0312 neg_logdet=-2.3898 lr=1.05e-05 step_s=18.27 mem=23.3GB
+epoch=112/125 step=10830/12125 train_bpd=4.5566 clean_bpd=3.7009 prior=-0.0461 neg_logdet=-2.3916 lr=1.03e-05 step_s=18.23 mem=23.3GB
+epoch=112/125 step=10840/12125 train_bpd=4.5529 clean_bpd=3.6867 prior=-0.0489 neg_logdet=-2.3926 lr=1.01e-05 step_s=18.27 mem=23.3GB
+epoch=112/125 step=10850/12125 train_bpd=4.5628 clean_bpd=3.7171 prior=-0.0387 neg_logdet=-2.3928 lr=9.99e-06 step_s=18.24 mem=23.3GB
+epoch=112/125 step=10860/12125 train_bpd=4.5661 clean_bpd=3.7021 prior=-0.0362 neg_logdet=-2.3921 lr=9.84e-06 step_s=18.27 mem=23.3GB
+epoch=112 done train_bpd=4.5650 val_bpd=8.0205 val_prior=3.4215 val_neg_logdet=-2.3954 train_seconds=1770.9 val_seconds=70.1
+epoch=113/125 step=10870/12125 train_bpd=4.5568 clean_bpd=3.7233 prior=-0.0445 neg_logdet=-2.3930 lr=9.68e-06 step_s=18.34 mem=23.3GB
+epoch=113/125 step=10880/12125 train_bpd=4.5516 clean_bpd=3.6837 prior=-0.0504 neg_logdet=-2.3923 lr=9.53e-06 step_s=18.22 mem=23.3GB
+epoch=113/125 step=10890/12125 train_bpd=4.5549 clean_bpd=3.7046 prior=-0.0457 neg_logdet=-2.3938 lr=9.38e-06 step_s=18.27 mem=23.3GB
+epoch=113/125 step=10900/12125 train_bpd=4.5535 clean_bpd=3.6801 prior=-0.0494 neg_logdet=-2.3914 lr=9.23e-06 step_s=18.22 mem=23.3GB
+epoch=113/125 step=10910/12125 train_bpd=4.5735 clean_bpd=3.7038 prior=-0.0298 neg_logdet=-2.3911 lr=9.08e-06 step_s=18.24 mem=23.3GB
+epoch=113/125 step=10920/12125 train_bpd=4.5631 clean_bpd=3.7027 prior=-0.0401 neg_logdet=-2.3912 lr=8.93e-06 step_s=18.27 mem=23.3GB
+epoch=113/125 step=10930/12125 train_bpd=4.5668 clean_bpd=3.6945 prior=-0.0344 neg_logdet=-2.3932 lr=8.79e-06 step_s=18.25 mem=23.3GB
+epoch=113/125 step=10940/12125 train_bpd=4.5955 clean_bpd=3.7170 prior=-0.0092 neg_logdet=-2.3896 lr=8.64e-06 step_s=18.26 mem=23.3GB
+epoch=113/125 step=10950/12125 train_bpd=4.5639 clean_bpd=3.6973 prior=-0.0391 neg_logdet=-2.3914 lr=8.50e-06 step_s=18.24 mem=23.3GB
+epoch=113/125 step=10960/12125 train_bpd=4.5770 clean_bpd=3.7116 prior=-0.0266 neg_logdet=-2.3908 lr=8.36e-06 step_s=18.25 mem=23.3GB
+epoch=113 done train_bpd=4.5666 val_bpd=8.8184 val_prior=4.1606 val_neg_logdet=-2.3365 train_seconds=1770.6 val_seconds=69.7
+epoch=114/125 step=10970/12125 train_bpd=4.5740 clean_bpd=3.7069 prior=-0.0284 neg_logdet=-2.3920 lr=8.22e-06 step_s=18.29 mem=23.3GB
+epoch=114/125 step=10980/12125 train_bpd=4.5531 clean_bpd=3.6947 prior=-0.0466 neg_logdet=-2.3946 lr=8.08e-06 step_s=18.22 mem=23.3GB
+epoch=114/125 step=10990/12125 train_bpd=4.5630 clean_bpd=3.7097 prior=-0.0384 neg_logdet=-2.3929 lr=7.94e-06 step_s=18.25 mem=23.3GB
+epoch=114/125 step=11000/12125 train_bpd=4.5734 clean_bpd=3.6882 prior=-0.0293 neg_logdet=-2.3917 lr=7.80e-06 step_s=18.24 mem=23.3GB
+epoch=114/125 step=11010/12125 train_bpd=4.5536 clean_bpd=3.6861 prior=-0.0463 neg_logdet=-2.3944 lr=7.66e-06 step_s=18.27 mem=23.3GB
+epoch=114/125 step=11020/12125 train_bpd=4.5699 clean_bpd=3.6908 prior=-0.0312 neg_logdet=-2.3932 lr=7.53e-06 step_s=18.24 mem=23.3GB
+epoch=114/125 step=11030/12125 train_bpd=4.5392 clean_bpd=3.6965 prior=-0.0602 neg_logdet=-2.3950 lr=7.39e-06 step_s=18.27 mem=23.3GB
+epoch=114/125 step=11040/12125 train_bpd=4.5745 clean_bpd=3.7165 prior=-0.0278 neg_logdet=-2.3921 lr=7.26e-06 step_s=18.25 mem=23.3GB
+epoch=114/125 step=11050/12125 train_bpd=4.5579 clean_bpd=3.7013 prior=-0.0427 neg_logdet=-2.3937 lr=7.13e-06 step_s=18.23 mem=23.3GB
+epoch=114 done train_bpd=4.5626 val_bpd=8.8711 val_prior=4.2259 val_neg_logdet=-2.3492 train_seconds=1770.5 val_seconds=69.9
+epoch=115/125 step=11060/12125 train_bpd=4.5945 clean_bpd=3.7136 prior=-0.0085 neg_logdet=-2.3913 lr=6.99e-06 step_s=18.50 mem=23.3GB
+epoch=115/125 step=11070/12125 train_bpd=4.5489 clean_bpd=3.6974 prior=-0.0498 neg_logdet=-2.3957 lr=6.86e-06 step_s=18.24 mem=23.3GB
+epoch=115/125 step=11080/12125 train_bpd=4.5708 clean_bpd=3.7001 prior=-0.0306 neg_logdet=-2.3930 lr=6.74e-06 step_s=18.24 mem=23.3GB
+epoch=115/125 step=11090/12125 train_bpd=4.5502 clean_bpd=3.6921 prior=-0.0499 neg_logdet=-2.3942 lr=6.61e-06 step_s=18.25 mem=23.3GB
+epoch=115/125 step=11100/12125 train_bpd=4.5519 clean_bpd=3.6989 prior=-0.0472 neg_logdet=-2.3952 lr=6.48e-06 step_s=18.25 mem=23.3GB
+epoch=115/125 step=11110/12125 train_bpd=4.5781 clean_bpd=3.6896 prior=-0.0224 neg_logdet=-2.3939 lr=6.36e-06 step_s=18.24 mem=23.3GB
+epoch=115/125 step=11120/12125 train_bpd=4.5614 clean_bpd=3.7007 prior=-0.0387 neg_logdet=-2.3942 lr=6.23e-06 step_s=18.25 mem=23.3GB
+epoch=115/125 step=11130/12125 train_bpd=4.5777 clean_bpd=3.6996 prior=-0.0248 neg_logdet=-2.3919 lr=6.11e-06 step_s=18.24 mem=23.3GB
+epoch=115/125 step=11140/12125 train_bpd=4.5691 clean_bpd=3.6958 prior=-0.0318 neg_logdet=-2.3935 lr=5.99e-06 step_s=18.24 mem=23.3GB
+epoch=115/125 step=11150/12125 train_bpd=4.5797 clean_bpd=3.7090 prior=-0.0228 neg_logdet=-2.3918 lr=5.87e-06 step_s=18.26 mem=23.3GB
+epoch=115 done train_bpd=4.5645 val_bpd=8.2367 val_prior=3.6275 val_neg_logdet=-2.3851 train_seconds=1770.2 val_seconds=69.8
+epoch=116/125 step=11160/12125 train_bpd=4.5503 clean_bpd=3.6925 prior=-0.0481 neg_logdet=-2.3960 lr=5.75e-06 step_s=18.29 mem=23.3GB
+epoch=116/125 step=11170/12125 train_bpd=4.5586 clean_bpd=3.7003 prior=-0.0419 neg_logdet=-2.3939 lr=5.63e-06 step_s=18.25 mem=23.3GB
+epoch=116/125 step=11180/12125 train_bpd=4.5653 clean_bpd=3.7026 prior=-0.0355 neg_logdet=-2.3936 lr=5.52e-06 step_s=18.23 mem=23.3GB
+epoch=116/125 step=11190/12125 train_bpd=4.5661 clean_bpd=3.7127 prior=-0.0340 neg_logdet=-2.3942 lr=5.40e-06 step_s=18.25 mem=23.3GB
+epoch=116/125 step=11200/12125 train_bpd=4.5780 clean_bpd=3.7062 prior=-0.0223 neg_logdet=-2.3940 lr=5.29e-06 step_s=18.26 mem=23.3GB
+epoch=116/125 step=11210/12125 train_bpd=4.5875 clean_bpd=3.7182 prior=-0.0143 neg_logdet=-2.3925 lr=5.17e-06 step_s=18.25 mem=23.3GB
+epoch=116/125 step=11220/12125 train_bpd=4.5442 clean_bpd=3.6944 prior=-0.0546 neg_logdet=-2.3955 lr=5.06e-06 step_s=18.26 mem=23.3GB
+epoch=116/125 step=11230/12125 train_bpd=4.5776 clean_bpd=3.6974 prior=-0.0247 neg_logdet=-2.3921 lr=4.95e-06 step_s=18.25 mem=23.3GB
+epoch=116/125 step=11240/12125 train_bpd=4.5602 clean_bpd=3.6920 prior=-0.0398 neg_logdet=-2.3943 lr=4.84e-06 step_s=18.25 mem=23.3GB
+epoch=116/125 step=11250/12125 train_bpd=4.5634 clean_bpd=3.7001 prior=-0.0364 neg_logdet=-2.3945 lr=4.73e-06 step_s=18.25 mem=23.3GB
+epoch=116 done train_bpd=4.5663 val_bpd=8.5561 val_prior=3.9140 val_neg_logdet=-2.3523 train_seconds=1770.5 val_seconds=70.1
+epoch=117/125 step=11260/12125 train_bpd=4.5651 clean_bpd=3.7013 prior=-0.0345 neg_logdet=-2.3947 lr=4.63e-06 step_s=18.29 mem=23.3GB
+epoch=117/125 step=11270/12125 train_bpd=4.5645 clean_bpd=3.7133 prior=-0.0340 neg_logdet=-2.3959 lr=4.52e-06 step_s=18.24 mem=23.3GB
+epoch=117/125 step=11280/12125 train_bpd=4.5543 clean_bpd=3.7112 prior=-0.0435 neg_logdet=-2.3965 lr=4.42e-06 step_s=18.24 mem=23.3GB
+epoch=117/125 step=11290/12125 train_bpd=4.5698 clean_bpd=3.6955 prior=-0.0299 neg_logdet=-2.3947 lr=4.31e-06 step_s=18.25 mem=23.3GB
+epoch=117/125 step=11300/12125 train_bpd=4.5549 clean_bpd=3.6905 prior=-0.0438 neg_logdet=-2.3957 lr=4.21e-06 step_s=18.26 mem=23.3GB
+epoch=117/125 step=11310/12125 train_bpd=4.5799 clean_bpd=3.7032 prior=-0.0221 neg_logdet=-2.3924 lr=4.11e-06 step_s=18.22 mem=23.3GB
+epoch=117/125 step=11320/12125 train_bpd=4.5456 clean_bpd=3.6918 prior=-0.0515 neg_logdet=-2.3972 lr=4.01e-06 step_s=18.25 mem=23.3GB
+epoch=117/125 step=11330/12125 train_bpd=4.5617 clean_bpd=3.6954 prior=-0.0371 neg_logdet=-2.3956 lr=3.91e-06 step_s=18.24 mem=23.3GB
+epoch=117/125 step=11340/12125 train_bpd=4.5784 clean_bpd=3.7016 prior=-0.0222 neg_logdet=-2.3938 lr=3.81e-06 step_s=18.25 mem=23.3GB
+epoch=117 done train_bpd=4.5634 val_bpd=7.9886 val_prior=3.3828 val_neg_logdet=-2.3885 train_seconds=1769.6 val_seconds=70.0
+epoch=118/125 step=11350/12125 train_bpd=4.5286 clean_bpd=3.7300 prior=-0.0653 neg_logdet=-2.4004 lr=3.72e-06 step_s=18.51 mem=23.3GB
+epoch=118/125 step=11360/12125 train_bpd=4.5558 clean_bpd=3.6984 prior=-0.0419 neg_logdet=-2.3967 lr=3.62e-06 step_s=18.22 mem=23.3GB
+epoch=118/125 step=11370/12125 train_bpd=4.5755 clean_bpd=3.7134 prior=-0.0246 neg_logdet=-2.3942 lr=3.53e-06 step_s=18.23 mem=23.3GB
+epoch=118/125 step=11380/12125 train_bpd=4.5519 clean_bpd=3.6776 prior=-0.0468 neg_logdet=-2.3957 lr=3.44e-06 step_s=18.26 mem=23.3GB
+epoch=118/125 step=11390/12125 train_bpd=4.5549 clean_bpd=3.6961 prior=-0.0420 neg_logdet=-2.3975 lr=3.35e-06 step_s=18.27 mem=23.3GB
+epoch=118/125 step=11400/12125 train_bpd=4.5645 clean_bpd=3.7027 prior=-0.0350 neg_logdet=-2.3949 lr=3.26e-06 step_s=18.24 mem=23.3GB
+epoch=118/125 step=11410/12125 train_bpd=4.5582 clean_bpd=3.7064 prior=-0.0393 neg_logdet=-2.3969 lr=3.17e-06 step_s=18.26 mem=23.3GB
+epoch=118/125 step=11420/12125 train_bpd=4.5795 clean_bpd=3.7099 prior=-0.0194 neg_logdet=-2.3955 lr=3.08e-06 step_s=18.24 mem=23.3GB
+epoch=118/125 step=11430/12125 train_bpd=4.5541 clean_bpd=3.7025 prior=-0.0438 neg_logdet=-2.3965 lr=2.99e-06 step_s=18.25 mem=23.3GB
+epoch=118/125 step=11440/12125 train_bpd=4.5729 clean_bpd=3.6997 prior=-0.0266 neg_logdet=-2.3949 lr=2.91e-06 step_s=18.25 mem=23.3GB
+epoch=118 done train_bpd=4.5632 val_bpd=8.4772 val_prior=3.8426 val_neg_logdet=-2.3597 train_seconds=1770.3 val_seconds=69.8
+epoch=119/125 step=11450/12125 train_bpd=4.5607 clean_bpd=3.7066 prior=-0.0358 neg_logdet=-2.3979 lr=2.82e-06 step_s=18.28 mem=23.3GB
+epoch=119/125 step=11460/12125 train_bpd=4.5599 clean_bpd=3.6989 prior=-0.0381 neg_logdet=-2.3964 lr=2.74e-06 step_s=18.25 mem=23.3GB
+epoch=119/125 step=11470/12125 train_bpd=4.5563 clean_bpd=3.6997 prior=-0.0412 neg_logdet=-2.3969 lr=2.66e-06 step_s=18.21 mem=23.3GB
+epoch=119/125 step=11480/12125 train_bpd=4.5636 clean_bpd=3.7086 prior=-0.0346 neg_logdet=-2.3962 lr=2.58e-06 step_s=18.25 mem=23.3GB
+epoch=119/125 step=11490/12125 train_bpd=4.5587 clean_bpd=3.6995 prior=-0.0392 neg_logdet=-2.3965 lr=2.50e-06 step_s=18.26 mem=23.3GB
+epoch=119/125 step=11500/12125 train_bpd=4.5606 clean_bpd=3.6916 prior=-0.0380 neg_logdet=-2.3958 lr=2.42e-06 step_s=18.26 mem=23.3GB
+epoch=119/125 step=11510/12125 train_bpd=4.5538 clean_bpd=3.6915 prior=-0.0425 neg_logdet=-2.3981 lr=2.34e-06 step_s=18.24 mem=23.3GB
+epoch=119/125 step=11520/12125 train_bpd=4.5555 clean_bpd=3.6936 prior=-0.0422 neg_logdet=-2.3966 lr=2.27e-06 step_s=18.27 mem=23.3GB
+epoch=119/125 step=11530/12125 train_bpd=4.5649 clean_bpd=3.6969 prior=-0.0342 neg_logdet=-2.3952 lr=2.20e-06 step_s=18.22 mem=23.3GB
+epoch=119/125 step=11540/12125 train_bpd=4.5618 clean_bpd=3.7009 prior=-0.0371 neg_logdet=-2.3954 lr=2.12e-06 step_s=18.25 mem=23.3GB
+epoch=119 done train_bpd=4.5609 val_bpd=8.9912 val_prior=4.3321 val_neg_logdet=-2.3352 train_seconds=1770.2 val_seconds=70.0
+epoch=120/125 step=11550/12125 train_bpd=4.5755 clean_bpd=3.7116 prior=-0.0242 neg_logdet=-2.3947 lr=2.05e-06 step_s=18.30 mem=23.3GB
+epoch=120/125 step=11560/12125 train_bpd=4.5627 clean_bpd=3.6950 prior=-0.0350 neg_logdet=-2.3967 lr=1.98e-06 step_s=18.23 mem=23.3GB
+epoch=120/125 step=11570/12125 train_bpd=4.5469 clean_bpd=3.6998 prior=-0.0484 neg_logdet=-2.3990 lr=1.91e-06 step_s=18.24 mem=23.3GB
+epoch=120/125 step=11580/12125 train_bpd=4.5619 clean_bpd=3.6942 prior=-0.0358 neg_logdet=-2.3966 lr=1.84e-06 step_s=18.25 mem=23.3GB
+epoch=120/125 step=11590/12125 train_bpd=4.5757 clean_bpd=3.6928 prior=-0.0234 neg_logdet=-2.3953 lr=1.78e-06 step_s=18.24 mem=23.3GB
+epoch=120/125 step=11600/12125 train_bpd=4.5678 clean_bpd=3.6788 prior=-0.0300 neg_logdet=-2.3966 lr=1.71e-06 step_s=18.24 mem=23.3GB
+epoch=120/125 step=11610/12125 train_bpd=4.5568 clean_bpd=3.6894 prior=-0.0410 neg_logdet=-2.3965 lr=1.65e-06 step_s=18.29 mem=23.3GB
+epoch=120/125 step=11620/12125 train_bpd=4.5648 clean_bpd=3.6952 prior=-0.0339 neg_logdet=-2.3957 lr=1.58e-06 step_s=18.24 mem=23.3GB
+epoch=120/125 step=11630/12125 train_bpd=4.5626 clean_bpd=3.7125 prior=-0.0345 neg_logdet=-2.3973 lr=1.52e-06 step_s=18.26 mem=23.3GB
+epoch=120/125 step=11640/12125 train_bpd=4.5582 clean_bpd=3.7023 prior=-0.0405 neg_logdet=-2.3957 lr=1.46e-06 step_s=18.23 mem=23.3GB
+epoch=120 done train_bpd=4.5629 val_bpd=8.7139 val_prior=4.0741 val_neg_logdet=-2.3546 train_seconds=1770.4 val_seconds=69.9
+epoch=121/125 step=11650/12125 train_bpd=4.5813 clean_bpd=3.7128 prior=-0.0185 neg_logdet=-2.3946 lr=1.40e-06 step_s=18.30 mem=23.3GB
+epoch=121/125 step=11660/12125 train_bpd=4.5682 clean_bpd=3.6981 prior=-0.0314 neg_logdet=-2.3948 lr=1.34e-06 step_s=18.23 mem=23.3GB
+epoch=121/125 step=11670/12125 train_bpd=4.5633 clean_bpd=3.6872 prior=-0.0352 neg_logdet=-2.3959 lr=1.28e-06 step_s=18.25 mem=23.3GB
+epoch=121/125 step=11680/12125 train_bpd=4.5682 clean_bpd=3.6923 prior=-0.0304 neg_logdet=-2.3958 lr=1.23e-06 step_s=18.23 mem=23.3GB
+epoch=121/125 step=11690/12125 train_bpd=4.5621 clean_bpd=3.7007 prior=-0.0357 neg_logdet=-2.3965 lr=1.17e-06 step_s=18.24 mem=23.3GB
+epoch=121/125 step=11700/12125 train_bpd=4.5596 clean_bpd=3.6824 prior=-0.0382 neg_logdet=-2.3965 lr=1.12e-06 step_s=18.26 mem=23.3GB
+epoch=121/125 step=11710/12125 train_bpd=4.5621 clean_bpd=3.6979 prior=-0.0364 neg_logdet=-2.3958 lr=1.07e-06 step_s=18.25 mem=23.3GB
+epoch=121/125 step=11720/12125 train_bpd=4.5667 clean_bpd=3.6959 prior=-0.0310 neg_logdet=-2.3966 lr=1.02e-06 step_s=18.26 mem=23.3GB
+epoch=121/125 step=11730/12125 train_bpd=4.5647 clean_bpd=3.6826 prior=-0.0334 neg_logdet=-2.3963 lr=9.69e-07 step_s=18.24 mem=23.3GB
+epoch=121 done train_bpd=4.5680 val_bpd=8.8277 val_prior=4.1700 val_neg_logdet=-2.3367 train_seconds=1770.5 val_seconds=69.8
+epoch=122/125 step=11740/12125 train_bpd=4.5663 clean_bpd=3.6893 prior=-0.0308 neg_logdet=-2.3973 lr=9.20e-07 step_s=18.39 mem=23.3GB
+epoch=122/125 step=11750/12125 train_bpd=4.5478 clean_bpd=3.6892 prior=-0.0487 neg_logdet=-2.3979 lr=8.73e-07 step_s=18.24 mem=23.3GB
+epoch=122/125 step=11760/12125 train_bpd=4.5698 clean_bpd=3.7020 prior=-0.0298 neg_logdet=-2.3947 lr=8.27e-07 step_s=18.23 mem=23.3GB
+epoch=122/125 step=11770/12125 train_bpd=4.5642 clean_bpd=3.6871 prior=-0.0350 neg_logdet=-2.3952 lr=7.83e-07 step_s=18.27 mem=23.3GB
+epoch=122/125 step=11780/12125 train_bpd=4.5778 clean_bpd=3.7007 prior=-0.0208 neg_logdet=-2.3957 lr=7.39e-07 step_s=18.22 mem=23.3GB
+epoch=122/125 step=11790/12125 train_bpd=4.5802 clean_bpd=3.6915 prior=-0.0191 neg_logdet=-2.3951 lr=6.97e-07 step_s=18.26 mem=23.3GB
+epoch=122/125 step=11800/12125 train_bpd=4.5757 clean_bpd=3.6985 prior=-0.0231 neg_logdet=-2.3955 lr=6.56e-07 step_s=18.23 mem=23.3GB
+epoch=122/125 step=11810/12125 train_bpd=4.5820 clean_bpd=3.7095 prior=-0.0164 neg_logdet=-2.3959 lr=6.16e-07 step_s=18.24 mem=23.3GB
+epoch=122/125 step=11820/12125 train_bpd=4.5691 clean_bpd=3.6920 prior=-0.0303 neg_logdet=-2.3950 lr=5.78e-07 step_s=18.26 mem=23.3GB
+epoch=122/125 step=11830/12125 train_bpd=4.5677 clean_bpd=3.6963 prior=-0.0297 neg_logdet=-2.3970 lr=5.41e-07 step_s=18.26 mem=23.3GB
+epoch=122 done train_bpd=4.5702 val_bpd=8.2667 val_prior=3.6489 val_neg_logdet=-2.3765 train_seconds=1770.3 val_seconds=69.9
+epoch=123/125 step=11840/12125 train_bpd=4.5378 clean_bpd=3.6816 prior=-0.0589 neg_logdet=-2.3977 lr=5.05e-07 step_s=18.33 mem=23.3GB
+epoch=123/125 step=11850/12125 train_bpd=4.5499 clean_bpd=3.6888 prior=-0.0461 neg_logdet=-2.3984 lr=4.70e-07 step_s=18.25 mem=23.3GB
+epoch=123/125 step=11860/12125 train_bpd=4.5689 clean_bpd=3.6986 prior=-0.0291 neg_logdet=-2.3963 lr=4.36e-07 step_s=18.27 mem=23.3GB
+epoch=123/125 step=11870/12125 train_bpd=4.5694 clean_bpd=3.6886 prior=-0.0286 neg_logdet=-2.3964 lr=4.04e-07 step_s=18.22 mem=23.3GB
+epoch=123/125 step=11880/12125 train_bpd=4.5803 clean_bpd=3.7116 prior=-0.0182 neg_logdet=-2.3958 lr=3.73e-07 step_s=18.25 mem=23.3GB
+epoch=123/125 step=11890/12125 train_bpd=4.5602 clean_bpd=3.6988 prior=-0.0359 neg_logdet=-2.3983 lr=3.43e-07 step_s=18.26 mem=23.3GB
+epoch=123/125 step=11900/12125 train_bpd=4.5764 clean_bpd=3.6988 prior=-0.0214 neg_logdet=-2.3966 lr=3.15e-07 step_s=18.26 mem=23.3GB
+epoch=123/125 step=11910/12125 train_bpd=4.5614 clean_bpd=3.6928 prior=-0.0362 neg_logdet=-2.3967 lr=2.87e-07 step_s=18.24 mem=23.3GB
+epoch=123/125 step=11920/12125 train_bpd=4.5718 clean_bpd=3.6993 prior=-0.0270 neg_logdet=-2.3956 lr=2.61e-07 step_s=18.25 mem=23.3GB
+epoch=123/125 step=11930/12125 train_bpd=4.5528 clean_bpd=3.6954 prior=-0.0449 neg_logdet=-2.3966 lr=2.36e-07 step_s=18.26 mem=23.3GB
+epoch=123 done train_bpd=4.5637 val_bpd=9.6166 val_prior=4.9234 val_neg_logdet=-2.3011 train_seconds=1770.7 val_seconds=69.9
+epoch=124/125 step=11940/12125 train_bpd=4.5611 clean_bpd=3.7000 prior=-0.0368 neg_logdet=-2.3965 lr=2.13e-07 step_s=18.30 mem=23.3GB
+epoch=124/125 step=11950/12125 train_bpd=4.5735 clean_bpd=3.6877 prior=-0.0256 neg_logdet=-2.3952 lr=1.90e-07 step_s=18.27 mem=23.3GB
+epoch=124/125 step=11960/12125 train_bpd=4.5615 clean_bpd=3.6967 prior=-0.0344 neg_logdet=-2.3985 lr=1.69e-07 step_s=18.25 mem=23.3GB
+epoch=124/125 step=11970/12125 train_bpd=4.5538 clean_bpd=3.6980 prior=-0.0427 neg_logdet=-2.3979 lr=1.49e-07 step_s=18.24 mem=23.3GB
+epoch=124/125 step=11980/12125 train_bpd=4.5687 clean_bpd=3.7247 prior=-0.0278 neg_logdet=-2.3979 lr=1.31e-07 step_s=18.28 mem=23.3GB
+epoch=124/125 step=11990/12125 train_bpd=4.5657 clean_bpd=3.7136 prior=-0.0317 neg_logdet=-2.3970 lr=1.13e-07 step_s=18.23 mem=23.3GB
+epoch=124/125 step=12000/12125 train_bpd=4.5543 clean_bpd=3.6972 prior=-0.0427 neg_logdet=-2.3974 lr=9.71e-08 step_s=18.30 mem=23.3GB
+epoch=124/125 step=12010/12125 train_bpd=4.5601 clean_bpd=3.6963 prior=-0.0368 neg_logdet=-2.3974 lr=8.22e-08 step_s=18.23 mem=23.3GB
+epoch=124/125 step=12020/12125 train_bpd=4.5659 clean_bpd=3.7111 prior=-0.0292 neg_logdet=-2.3992 lr=6.85e-08 step_s=18.26 mem=23.3GB
+epoch=124 done train_bpd=4.5631 val_bpd=8.2477 val_prior=3.6386 val_neg_logdet=-2.3852 train_seconds=1771.7 val_seconds=70.0
+epoch=125/125 step=12030/12125 train_bpd=4.5123 clean_bpd=3.6891 prior=-0.0824 neg_logdet=-2.3996 lr=5.61e-08 step_s=18.48 mem=23.3GB
+epoch=125/125 step=12040/12125 train_bpd=4.5821 clean_bpd=3.7013 prior=-0.0187 neg_logdet=-2.3935 lr=4.49e-08 step_s=18.25 mem=23.3GB
+epoch=125/125 step=12050/12125 train_bpd=4.5514 clean_bpd=3.6904 prior=-0.0429 neg_logdet=-2.4001 lr=3.50e-08 step_s=18.24 mem=23.3GB
+epoch=125/125 step=12060/12125 train_bpd=4.5907 clean_bpd=3.7029 prior=-0.0099 neg_logdet=-2.3937 lr=2.63e-08 step_s=18.26 mem=23.3GB
+epoch=125/125 step=12070/12125 train_bpd=4.5708 clean_bpd=3.7149 prior=-0.0270 neg_logdet=-2.3966 lr=1.88e-08 step_s=18.24 mem=23.3GB
+epoch=125/125 step=12080/12125 train_bpd=4.5610 clean_bpd=3.7009 prior=-0.0362 neg_logdet=-2.3972 lr=1.26e-08 step_s=18.26 mem=23.3GB
+epoch=125/125 step=12090/12125 train_bpd=4.5660 clean_bpd=3.6745 prior=-0.0333 neg_logdet=-2.3951 lr=7.61e-09 step_s=18.25 mem=23.3GB
+epoch=125/125 step=12100/12125 train_bpd=4.5656 clean_bpd=3.7012 prior=-0.0325 neg_logdet=-2.3963 lr=3.88e-09 step_s=18.24 mem=23.3GB
+epoch=125/125 step=12110/12125 train_bpd=4.5666 clean_bpd=3.6912 prior=-0.0312 neg_logdet=-2.3965 lr=1.40e-09 step_s=18.24 mem=23.3GB
+epoch=125/125 step=12120/12125 train_bpd=4.5515 clean_bpd=3.6792 prior=-0.0447 neg_logdet=-2.3981 lr=1.55e-10 step_s=18.26 mem=23.3GB
+epoch=125/125 step=12125/12125 train_bpd=4.5571 clean_bpd=3.6685 prior=-0.0416 neg_logdet=-2.3957 lr=0.00e+00 step_s=18.22 mem=23.3GB
+epoch=125 done train_bpd=4.5656 val_bpd=9.0599 val_prior=4.3988 val_neg_logdet=-2.3333 train_seconds=1770.6 val_seconds=69.8
+peak_gpu_memory=23.26 GB
+done best_val_bpd=4.3786

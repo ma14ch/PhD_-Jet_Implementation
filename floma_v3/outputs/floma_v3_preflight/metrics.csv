@@ -1,0 +1,2 @@
+epoch,step,train_bpd,val_bpd,val_prior_bpd,val_neg_logdet_bpd,lr,epoch_seconds,best_val_bpd
+1,1,8.55350947380066,8.554575443267822,1.5602219104766846,0.0,0.0003,19.155022859573364,inf

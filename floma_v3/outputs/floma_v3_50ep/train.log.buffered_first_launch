@@ -1,0 +1,4 @@
+device=cuda:0 amp=True scan=fused noise_max=0.1 clean_prob=0.5
+params: flow=51,599,768 prior=28,230,216 (backbone=21,121,736 local_flow=7,107,456) total=79,829,984
+train images=100000 val images=10000
+steps/epoch=97 x accum=4 effective_batch=1024 epochs=50
