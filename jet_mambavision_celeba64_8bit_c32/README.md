@@ -83,30 +83,30 @@ run finished best_val_bpd=8.3474 (wall 0h00m)
 گرید نمونه و بازسازی epoch 2 سالم است (نه black/NaN) و در
 `outputs/jet_mambavision_celeba64_8bit_c32_smoke/samples/` قرار دارد.
 
-**گیت‌های واچ‌داگ:** T2–T6 (روی root ساختگی، بدون GPU) → **17/17 PASS** روی باکس؛
-T1 (stand-down روی ران زنده) بعد از اینکه ران واقعاً زنده شد معنا دارد.
+**گیت‌های واچ‌داگ:** پس از زنده‌شدن ران، کل هارنس `scripts/test_watchdog_gates.sh`
+(شامل T1 روی ران زنده) → **19/19 PASS** روی باکس.
 
-## ۵. اجرا (هنوز launch نشده)
+## ۵. اجرای زنده
 
-کد و داده روی `jet5090:/home/cs/jet_run/` هستند؛ خودِ ران هنوز شروع نشده. فرمان کامل
-از صفر:
+از 2026-12-26 11:46:02 (وقت باکس) داخل `screen` به نام `celeba64_8bit_c32` روی `cuda:0`
+وارد اجرا شد (`logs/celeba64_8bit_c32.out`). آمار بعد از ~۵۵ گام:
 
-```bash
-ssh jet5090
-cd /home/cs/jet_run
-mkdir -p logs
-screen -dmS celeba64_8bit_c32 bash -lc "cd /home/cs/jet_run && export PYTHONUNBUFFERED=1 && ./venv/bin/python jet_mambavision_celeba64_8bit_c32/train.py --config jet_mambavision_celeba64_8bit_c32/configs/celeba64_8bit_c32_mambavision_200ep.json --device cuda:0 --resume auto >> logs/celeba64_8bit_c32.out 2>&1"
+```text
+step_time=1.57-1.68 s/step   img/s=610-654   gpu=19.56 GiB (RSS process 21.7 GiB)
+ETA ≈ 14h18m برای 200 epoch
 ```
 
-واچ‌داگ (اختیاری، مثل armهای قبل):
+CV: کاربر دیگر باکس (`math`) در آن لحظه ~1–3 GiB از کارت را گرفته بود؛ مجموع مصرف کارت
+~24.7 GiB از 32.6 GiB بود، پس ~8 GiB فضا برای نوسان باقی است. در صورت کشته‌شدن،
+واچ‌داگ از `last.pt` ادامه می‌دهد (و باگ resume هم در همین کد رفع شده است).
 
 ```bash
-ssh jet5090 '(crontab -l 2>/dev/null | grep -v watchdog_celeba64_8bit_c32; echo "*/5 * * * * /home/cs/jet_run/jet_mambavision_celeba64_8bit_c32/scripts/watchdog_celeba64_8bit_c32.sh") | crontab -'
+ssh jet5090 'tail -1 /home/cs/jet_run/outputs/jet_mambavision_celeba64_8bit_c32_200ep/train.log'
+ssh jet5090 'tail -2 /home/cs/jet_run/outputs/jet_mambavision_celeba64_8bit_c32_200ep/metrics.csv'
 ssh jet5090 'touch /home/cs/jet_run/logs/celeba64_8bit_c32.stop'   # خاموش‌کردن واچ‌داگ
+ssh jet5090 'rm    /home/cs/jet_run/logs/celeba64_8bit_c32.stop'   # روشن‌کردن دوباره
 ```
 
-- چک پیشرفت: `ssh jet5090 'tail -1 /home/cs/jet_run/outputs/jet_mambavision_celeba64_8bit_c32_200ep/train.log'`
-- `epochs` را وسط ران عوض نکنید (گارد `total_steps` در resume رد می‌کند).
-- هزینه‌ی گام با ۳۲ coupling روی ۳۲×۳۲ برابر arm `celeba32_c32` است (همان ۲۵۶ توکن؛
-  فقط `patch_dim` از ۱۲ به ۴۸ و `D` از ۳۰۷۲ به ۱۲۲۸۸ رفته) — انتظار ~۱۵–۱۶ ساعت برای
-  ۲۰۰ epoch، با توجه به اشتراک کارت.
+واچ‌داگ در crontab با `*/5` نصب است؛ گیت‌ها همان شش‌تا هستند (flock، فایل توقف،
+رسیدن `metrics.csv` به ۲۰۰، ران زنده/screen، تریمر دیگر، ترمز حلقه‌ی کرش).
+`epochs` را وسط ران عوض نکنید (گارد `total_steps` در resume رد می‌کند).
