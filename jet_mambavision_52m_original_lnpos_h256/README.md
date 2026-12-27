@@ -13,6 +13,10 @@
 > `val_bpd` دورهٔ ۱ = **7.8742** (آرم ۱: 8.4685؛ ViT: 7.6641). دورهٔ ۱۰: **5.7433**
 > (logdet 3.2570، NLL 9.0003) در برابر 6.0863 آرم ۱، 5.9792 وفادار و 4.5161 ViT.
 > خروجی: `outputs/jet_mambavision_52m_original_lnpos_h256_10ep/`.
+> **ران کامل ۲۰۰ دوره‌ای:** `configs/tinyimagenet_mambavision_52m_original_lnpos_h256_200ep.json`
+> (همان hyperparameterها) + `scripts/run_200ep.sh` (screen `h256_200`، لاگ
+> `logs/h256_200.out`، خروجی `outputs/jet_mambavision_52m_original_lnpos_h256_200ep/`؛
+> `resume: auto`).
 > زیر متن اصلیِ آرم ۱ (خودش کپی‌شده از پورت وفادار) را دست‌نخورده نگه داشته‌ایم.
 
 این پوشه یک نسخهٔ **وفادار به پیاده‌سازی مرجع** از backbone
