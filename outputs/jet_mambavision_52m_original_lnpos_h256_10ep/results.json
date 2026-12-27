@@ -1,0 +1,36 @@
+{
+  "status": "stopped",
+  "updated_at": "2026-12-27T06:22:13",
+  "elapsed_seconds": 912.8237829208374,
+  "elapsed": "0h15m",
+  "best_val_bpd": 5.743319492340088,
+  "best_epoch": 10,
+  "global_step": 970,
+  "total_steps": 19400,
+  "epochs_completed": 10,
+  "last_epoch": {
+    "epoch": 10,
+    "global_step": 970,
+    "train_bpd": 5.804524330748725,
+    "val_images": 10000,
+    "val_bpd": 5.743319492340088,
+    "val_nll": 9.000313806152343,
+    "val_logdet": 3.2569942863464356,
+    "val_latent_mean": 0.015146150670616127,
+    "val_latent_energy": 0.9429743540976896,
+    "val_latent_std": 0.9709505385021179,
+    "val_latent_mean_abs": 0.7539015115571333,
+    "val_reconstruction_mse": 1.2039256034768187e-05,
+    "learning_rate": 0.00015,
+    "epoch_seconds": 74.91604399681091
+  },
+  "config": "/home/cs/jet_run/jet_mambavision_52m_original_lnpos_h256/configs/tinyimagenet_mambavision_52m_original_lnpos_h256_10ep.json",
+  "output_dir": "/home/cs/jet_run/outputs/jet_mambavision_52m_original_lnpos_h256_10ep",
+  "checkpoint_dir": "/home/cs/jet_run/checkpoints/jet_mambavision_52m_original_lnpos_h256_10ep",
+  "files": {
+    "train_log": "/home/cs/jet_run/outputs/jet_mambavision_52m_original_lnpos_h256_10ep/train.log",
+    "metrics_jsonl": "/home/cs/jet_run/outputs/jet_mambavision_52m_original_lnpos_h256_10ep/metrics.jsonl",
+    "metrics_csv": "/home/cs/jet_run/outputs/jet_mambavision_52m_original_lnpos_h256_10ep/metrics.csv",
+    "history_json": "/home/cs/jet_run/outputs/jet_mambavision_52m_original_lnpos_h256_10ep/history.json"
+  }
+}
