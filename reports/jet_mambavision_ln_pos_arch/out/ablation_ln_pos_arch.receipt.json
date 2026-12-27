@@ -1,0 +1,251 @@
+{
+ "schema": 1,
+ "tool": "figure-studio",
+ "version": "0.1.0",
+ "name": "ablation_ln_pos_arch",
+ "status": "pass",
+ "medium": "web.interactive",
+ "style": "product-light",
+ "gates": {
+  "struct": "pass",
+  "geom": "pass",
+  "type": "pass",
+  "color": "pass",
+  "medium": "warn",
+  "style": "pass"
+ },
+ "figure": {
+  "width": 3432.59,
+  "height": 539.07,
+  "unit": "px",
+  "widthMm": 908.2,
+  "heightMm": 142.6,
+  "labelSize": 15,
+  "smallestText": 11.67,
+  "density": "normal",
+  "pattern": "pipeline",
+  "flow": "right",
+  "bands": 3,
+  "nodes": 19,
+  "edges": 23,
+  "groups": 2,
+  "notes": 0,
+  "labelUnits": 149,
+  "longestLabel": 13,
+  "requirements": {
+   "total": 3,
+   "shown": 3,
+   "missing": [],
+   "dropped": []
+  }
+ },
+ "layout": {
+  "chosen": "right/w3",
+  "reason": "lowest score of 5 arrangements that fit (legibility 62.23, length 58.97, crossings 24)",
+  "candidates": [
+   {
+    "variant": "right/w3",
+    "labelSize": 15,
+    "density": "normal",
+    "fits": true,
+    "width": 3432.6,
+    "height": 539.1,
+    "score": 191.98,
+    "crossings": 2,
+    "bends": 19,
+    "parts": {
+     "crossings": 24,
+     "bends": 20.9,
+     "length": 58.97,
+     "wrap": 8,
+     "against": 3,
+     "aspect": 14.88,
+     "legibility": 62.23
+    }
+   },
+   {
+    "variant": "down/w1",
+    "labelSize": 15,
+    "density": "normal",
+    "fits": true,
+    "width": 579.3,
+    "height": 2361,
+    "score": 204.44,
+    "crossings": 1,
+    "bends": 13,
+    "parts": {
+     "crossings": 12,
+     "bends": 14.3,
+     "length": 60.09,
+     "turned": 2.5,
+     "aspect": 22.22,
+     "legibility": 82.84,
+     "detour": 0.48,
+     "ownership": 10
+    }
+   },
+   {
+    "variant": "right/w1",
+    "labelSize": 15,
+    "density": "normal",
+    "fits": true,
+    "width": 5111.6,
+    "height": 359.1,
+    "score": 252.11,
+    "crossings": 0,
+    "bends": 24,
+    "parts": {
+     "bends": 26.4,
+     "length": 107.19,
+     "aspect": 26.14,
+     "legibility": 92.38
+    }
+   },
+   {
+    "variant": "right/w2/z",
+    "labelSize": 15,
+    "density": "normal",
+    "fits": true,
+    "width": 4352.7,
+    "height": 462.1,
+    "score": 252.36,
+    "crossings": 0,
+    "bends": 29,
+    "parts": {
+     "bends": 31.9,
+     "length": 108.47,
+     "wrap": 4,
+     "aspect": 20.36,
+     "legibility": 81.63,
+     "detour": 6
+    }
+   },
+   {
+    "variant": "right/w2",
+    "labelSize": 15,
+    "density": "normal",
+    "fits": true,
+    "width": 4352.9,
+    "height": 462.1,
+    "score": 294.16,
+    "crossings": 0,
+    "bends": 33,
+    "parts": {
+     "bends": 36.3,
+     "length": 145.98,
+     "wrap": 4,
+     "against": 3,
+     "aspect": 20.36,
+     "legibility": 81.63,
+     "detour": 2.89
+    }
+   }
+  ],
+  "auto": {
+   "tried": [
+    "ordered by edge weight",
+    "mirrored the tie order",
+    "folded into 2 rows",
+    "folded into 2 rows (Z)",
+    "folded into 3 rows",
+    "turned to flow down"
+   ],
+   "stillOff": [
+    {
+     "code": "screen/first-screen-legibility",
+     "count": 1,
+     "detail": "labels open at 6.6 px, need 11"
+    }
+   ],
+   "summary": "Tried automatically: ordered by edge weight; mirrored the tie order; folded into 2 rows; folded into 2 rows (Z); folded into 3 rows; turned to flow down. Still off after the best of them: screen/first-screen-legibility (labels open at 6.6 px, need 11). Try a layout intent (layout.wrap, near, side, axis.breaks, views) before cutting content."
+  }
+ },
+ "fonts": {
+  "used": [
+   "Arial"
+  ],
+  "outlinedGlyphs": 0,
+  "liveFallbackRuns": 0
+ },
+ "pen": {
+  "tool": "clean",
+  "maxDisplacement": 0,
+  "limit": 0
+ },
+ "mediumNote": {
+  "status": "house",
+  "caveat": null
+ },
+ "checks": {
+  "automated": [
+   "struct",
+   "geom",
+   "type",
+   "color",
+   "medium",
+   "style"
+  ],
+  "visual": "not-reviewed"
+ },
+ "diagnostics": [
+  {
+   "code": "screen/first-screen-legibility",
+   "gate": "medium",
+   "severity": "warn",
+   "subject": "fig",
+   "message": "Opened whole in a 1500 × 800 window, labels read at 6.6 px (under 11). The viewer opens it fitted to the width (6.6 px) at the start of the main line instead.",
+   "evidence": {
+    "width": 3432.59,
+    "height": 539.07,
+    "fit": 0.437,
+    "effectiveLabel": 6.6,
+    "min": 11
+   },
+   "fixes": [
+    {
+     "op": "layout-intent",
+     "hint": "wrap a long chain (\"layout\": { \"wrap\": 2 })"
+    },
+    {
+     "op": "add-views",
+     "hint": "an overview plus one view per area"
+    },
+    {
+     "op": "split-figure"
+    }
+   ]
+  }
+ ],
+ "outputs": {
+  "html": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/reports/jet_mambavision_ln_pos_arch/out/ablation_ln_pos_arch.html",
+  "scene": "/home/ma14ch/Desktop/PhD_-Jet_Implementation/reports/jet_mambavision_ln_pos_arch/out/ablation_ln_pos_arch.scene.json"
+ },
+ "firstScreen": {
+  "window": [
+   1600,
+   1000
+  ],
+  "labelPx": 11,
+  "smallestPx": 8.96,
+  "coverage": 0.42,
+  "visible": 0.62,
+  "figure": [
+   2517,
+   395
+  ],
+  "texts": 38
+ },
+ "exports": [
+  {
+   "format": "html",
+   "bytes": 851519,
+   "engine": true
+  }
+ ],
+ "repository": {
+  "verified": true,
+  "revision": "07934cd4",
+  "sources": 24,
+  "diagnostics": []
+ }
+}

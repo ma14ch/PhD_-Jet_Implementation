@@ -1,0 +1,654 @@
+{
+  "schema": 2,
+  "kind": "pipeline",
+  "title": "Ablation port: LayerNorm + learned pos-emb in JET-MambaVision",
+  "subtitle": "The separating experiment named in the IEEE report · faithful geometry kept · 16 couplings · 51,703,872 params",
+  "caption": "Architecture of the experiment the IEEE report names as not yet run: the faithful MambaVision port of JET with LayerNorm in place of every BatchNorm2d and one learned positional embedding added at the 16×16 stem output. Everything else — widths 26/52/104/208, depths [1,3,4,4], heads [2,4,8,16], MambaVisionMixer geometry (d_state 8, d_conv 3, expand 1), clamped 4×4 and 2×2 windows, the U-Net decoder, the zero-initialised head, the [C,C,C,C,S] coupling cycle and the 200-epoch schedule — is identical to the faithful port whose 200-epoch run is in the report. Measured on CPU (2026-12-27) from jet_mambavision_52m_original: 3,224,836 params per coupling and 14 BatchNorm2d modules per coupling (stem 2, S1 2, S2 6, pre-head 1, decoder 3); LayerNorm2d has the same 2×C γ/β entries as the BatchNorm it replaces, so the norm swap costs 0 parameters. The learned pos-emb is 1×26×16×16 = 6,656 params per coupling: 3,231,492 × 16 = 51,703,872 total (+106,496 over the faithful 51,597,376). Cost ≈5 h on one RTX 5090 at batch 512×2, 200 epochs — extrapolated from the faithful port's measured 4.95 h, not measured for this port. The one open design choice is where the pos-emb sits; this sketch puts it at the stem output, as in the parametric variant jet_mambavision_52m.",
+  "lang": "en",
+  "repository": {
+    "url": "https://github.com/ma14ch/PhD_-Jet_Implementation",
+    "revision": "07934cd4f84dd679343d8fead8c897ef1085b994",
+    "linkMode": "web"
+  },
+  "cards": [
+    {
+      "title": "Only two changes (report §VII-B, §X)",
+      "items": [
+        "Norm: 14 BatchNorm2d → LayerNorm2d per coupling — stem 2 (eps 1e-4), S1 2, S2 6, pre-head 1 (208 ch), decoder 3 (eps 1e-5)",
+        "Positions: + learned pos-emb 1×26×16×16 = 6,656 params/coupling at the 16×16 stem output, placement of jet_mambavision_52m",
+        "Parameter delta: +106,496 over 16 couplings → 51,703,872 total (faithful port 51,597,376); the norm swap is parameter-neutral"
+      ]
+    },
+    {
+      "title": "Held fixed — faithful geometry (3,224,836 params/coupling measured)",
+      "items": [
+        "Widths 26/52/104/208 @ 16²/8²/4²/2²; depths [1,3,4,4] = 1 + 3 ConvBlocks, then 4 + 4 hybrid blocks; MLP ratio 4; window 14/7 clamped to 4/2",
+        "S3–S4 keep 2× MambaVisionMixer (d_state 8, d_conv 3, expand 1, bias=False) + 2× Attention (8 / 16 heads, head_dim 13) per stage; the 16 inner pre-norms are already LayerNorm",
+        "U-Net decoder 312→104→52→26 with skips (nearest-up + concat + conv3×3 + norm + GELU); LayerNorm2d + zero-init 1×1 head; cycle [C,C,C,C,S] = 13 channel + 3 spatial; scale 2σ(s)"
+      ]
+    },
+    {
+      "title": "Coupling details (unchanged from the faithful port)",
+      "items": [
+        "Split: channel layers permute the 48 dims by a seeded permutation → 24+24; spatial layers use checkerboard / vstripes / hstripes (±inv) on 256 patches → 128+128, interleaved",
+        "Affine: b and raw_scale are the two 24-dim halves of the 48-dim head output; x₂ ← (x₂+b)·2σ(s); logdet += log2 σ(s) + 1 per element",
+        "Inverse: x₂ ← x₂/2σ(s) − b; the conditioner is never inverted; merge applies the inverse permutation"
+      ]
+    },
+    {
+      "title": "Run & provenance",
+      "items": [
+        "Tiny-ImageNet-200, 64×64, 8-bit; 100k train / 10k val; 200-epoch cosine, lr 3e-4, 10% warmup, batch 512×2, seed 0",
+        "≈5 h on one RTX 5090 at batch 512×2 — extrapolated from the faithful 200-epoch run (4.95 h, measured); this port has NOT been run",
+        "Measured targets: epoch 200 faithful 3.9929 BPD / logdet 4.9588 vs ViT 3.2049 / 5.8114; epoch-1 logdet 0.0003 vs 0.8918"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "need": "BatchNorm replaced by LayerNorm at every BatchNorm2d site",
+      "by": [
+        "stem",
+        "s1",
+        "s2",
+        "s4",
+        "u3",
+        "u2",
+        "u1"
+      ]
+    },
+    {
+      "need": "learned positional embedding",
+      "by": [
+        "pos"
+      ]
+    },
+    {
+      "need": "SSM geometry identical to the faithful port",
+      "by": [
+        "flow",
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "img",
+      "kind": "data",
+      "label": "Images 64×64",
+      "note": "Tiny-ImageNet, 8-bit",
+      "metrics": {
+        "spec": "Tiny-ImageNet-200, 8-bit pixels, dequantized x = (I+u)/127.5 − 1 with the bin-width term ln(127.5) kept in the loss; 100,000 train / 10,000 val"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/configs/tinyimagenet_mambavision_52m_original_200ep.json",
+          "lines": [
+            53,
+            66
+          ],
+          "symbol": "data"
+        }
+      ]
+    },
+    {
+      "id": "patch",
+      "kind": "module",
+      "label": "Patchify p=4",
+      "note": "256 tokens × 48",
+      "metrics": {
+        "spec": "4×4×3 = 48 dims per token → 256 tokens on a 16×16 grid; identical in both ports"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/jet.py",
+          "lines": [
+            238,
+            253
+          ],
+          "symbol": "patchify"
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "kind": "module",
+      "label": "16 couplings",
+      "note": "13 channel + 3 spatial",
+      "metrics": {
+        "spec": "cycle [C,C,C,C,S] → 13 channel + 3 spatial; each coupling = split → MambaVisionDNN → affine; all heads zero-init ⇒ exact identity at step 0 (logdet 0)"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/jet.py",
+          "lines": [
+            197,
+            236
+          ],
+          "symbol": "blocks"
+        },
+        {
+          "path": "jet_mambavision_52m_original/jet.py",
+          "lines": [
+            274,
+            300
+          ],
+          "symbol": "forward"
+        }
+      ]
+    },
+    {
+      "id": "z",
+      "kind": "artifact",
+      "label": "Latent z (256×48)",
+      "note": "Gaussian prior N(0,I)",
+      "metrics": {
+        "spec": "standard Gaussian prior; no learned prior term"
+      }
+    },
+    {
+      "id": "bpd",
+      "kind": "module",
+      "label": "BPD = NLL(z) − logdet",
+      "note": "ceiling 8 bits/dim",
+      "metrics": {
+        "spec": "16-layer structural ceiling L/2 = 8 bits/dim; the experiment asks whether the 0.85-bit logdet deficit closes when LN and pos-emb are supplied"
+      }
+    },
+    {
+      "id": "split",
+      "kind": "module",
+      "label": "Permute & split",
+      "note": "channel 24+24 · spatial 128+128",
+      "metrics": {
+        "spec": "channel: seeded permutation of the 48 dims → 24+24 over 4 layers; spatial: checkerboard / vstripes / hstripes (±inv) → 128+128 patches over 3 layers, interleaved back to 256 tokens"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/jet.py",
+          "lines": [
+            37,
+            61
+          ],
+          "symbol": "get_channel_coupling"
+        },
+        {
+          "path": "jet_mambavision_52m_original/jet.py",
+          "lines": [
+            63,
+            120
+          ],
+          "symbol": "get_spatial_coupling"
+        },
+        {
+          "path": "jet_mambavision_52m_original/jet.py",
+          "lines": [
+            358,
+            367
+          ],
+          "symbol": "_split_channels"
+        }
+      ]
+    },
+    {
+      "id": "cond",
+      "kind": "data",
+      "label": "x₁ 256×24",
+      "note": "x₂ bypasses",
+      "metrics": {
+        "spec": "the untouched half x₂ skips the conditioner and meets (b, s) at the affine map"
+      }
+    },
+    {
+      "id": "affine",
+      "kind": "module",
+      "label": "x₂ ← (x₂ + b)·2σ(s)",
+      "note": "zero-init ⇒ identity at init",
+      "metrics": {
+        "spec": "b and raw_scale s are the two 24-dim halves of the 48-dim head output; logdet adds log2 σ(s) + 1 per element; zero-initialised head keeps the coupling the identity at step 0"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/jet.py",
+          "lines": [
+            404,
+            423
+          ],
+          "symbol": "_setup"
+        }
+      ]
+    },
+    {
+      "id": "merge",
+      "kind": "module",
+      "label": "Merge",
+      "note": "inverse permutation",
+      "metrics": {
+        "spec": "applies the inverse permutation and reassembles the 256×48 token tensor"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/jet.py",
+          "lines": [
+            368,
+            377
+          ],
+          "symbol": "_merge_channels"
+        }
+      ]
+    },
+    {
+      "id": "stem",
+      "kind": "module",
+      "label": "Stem 24→32→26 · LN",
+      "note": "2 conv 3×3 @16×16 · BN→LN",
+      "metrics": {
+        "spec": "two stride-1 3×3 convs @16×16 + norm + ReLU; faithful has two BatchNorm2d(eps 1e-4); ablation swaps both to LayerNorm2d (parameter-neutral)"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            119,
+            135
+          ],
+          "symbol": "PatchEmbed"
+        }
+      ]
+    },
+    {
+      "id": "pos",
+      "kind": "module",
+      "label": "Learned pos-emb",
+      "focal": true,
+      "note": "1×26×16×16 = 6,656/coupling",
+      "metrics": {
+        "spec": "added to the 16×16 stem output; the faithful port has none (deliberate departure #3); proposed placement and size follow the parametric variant's pos_emb — the one design choice the report leaves open"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            50,
+            54
+          ],
+          "symbol": "pos_emb"
+        },
+        {
+          "path": "jet_mambavision_52m/mambavision.py",
+          "lines": [
+            298,
+            302
+          ],
+          "symbol": "pos_emb"
+        },
+        {
+          "path": "jet_mambavision_52m/mambavision.py",
+          "lines": [
+            344,
+            350
+          ],
+          "symbol": "pos_emb"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "module",
+      "label": "S1 · Conv×1 · LN",
+      "note": "26 ch @16² · 2 BN→LN",
+      "metrics": {
+        "spec": "residual ConvBlock = conv3×3 · BN · GELU · conv3×3 · BN (2 BatchNorm2d sites per block → LayerNorm2d); downsample 26→52 is a bare stride-2 conv"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            149,
+            175
+          ],
+          "symbol": "ConvBlock"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "module",
+      "label": "S2 · Conv×3 · LN",
+      "note": "52 ch @8² · 6 BN→LN",
+      "metrics": {
+        "spec": "3 residual ConvBlocks = 6 BatchNorm2d sites → LayerNorm2d; downsample 52→104 bare stride-2 conv"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            443,
+            470
+          ],
+          "symbol": "levels"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "module",
+      "label": "S3 · Mixer×2 + Attn×2",
+      "note": "104 ch @4² · 8 heads · d_state 8",
+      "metrics": {
+        "spec": "blocks 0–1 MambaVisionMixer (d_state 8, d_conv 3, expand 1, bias=False), blocks 2–3 Attention (8 heads, head_dim 13); window 14 clamped to 4 ⇒ one 4×4 window; inner pre-norms are LayerNorm already (16 per coupling), untouched"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            327,
+            352
+          ],
+          "symbol": "Block"
+        },
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            195,
+            281
+          ],
+          "symbol": "MambaVisionMixer"
+        },
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            382,
+            404
+          ],
+          "symbol": "run_blocks"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "module",
+      "label": "S4 · Mixer×2 + Attn×2 · LN",
+      "note": "208 ch @2² · 16 heads",
+      "metrics": {
+        "spec": "blocks as S3 with 16 heads; window 7 clamped to 2; the pre-head BatchNorm2d(208) becomes LayerNorm2d"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            298,
+            325
+          ],
+          "symbol": "Attention"
+        },
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            466,
+            470
+          ],
+          "symbol": "norm"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "kind": "module",
+      "label": "Up3 ← S3 · LN",
+      "note": "312→104 @4²",
+      "metrics": {
+        "spec": "nearest-upsample + concat skip → 312 ch, conv 3×3 + norm + GELU → 104 @4×4; BatchNorm2d → LayerNorm2d"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            485,
+            491
+          ],
+          "symbol": "_up_block"
+        },
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            519,
+            522
+          ],
+          "symbol": "_up"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "kind": "module",
+      "label": "Up2 ← S2 · LN",
+      "note": "156→52 @8²",
+      "metrics": {
+        "spec": "nearest-upsample + concat skip → 156 ch, conv 3×3 + norm + GELU → 52 @8×8; BatchNorm2d → LayerNorm2d"
+      }
+    },
+    {
+      "id": "u1",
+      "kind": "module",
+      "label": "Up1 ← S1 · LN",
+      "note": "78→26 @16²",
+      "metrics": {
+        "spec": "nearest-upsample + concat skip → 78 ch, conv 3×3 + norm + GELU → 26 @16×16; BatchNorm2d → LayerNorm2d"
+      }
+    },
+    {
+      "id": "head",
+      "kind": "module",
+      "label": "Zero-init head",
+      "note": "LN2d + 1×1 conv 26→48",
+      "metrics": {
+        "spec": "LayerNorm2d(26) + 1×1 conv 26→48, weight and bias zeroed after _init_weights → chunk (bias, raw_scale); keeps identity at init"
+      },
+      "sources": [
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            475,
+            482
+          ],
+          "symbol": "final_proj"
+        },
+        {
+          "path": "jet_mambavision_52m_original/mambavision.py",
+          "lines": [
+            523,
+            538
+          ],
+          "symbol": "forward"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "coupling",
+      "label": "One coupling (×16)",
+      "members": [
+        "split",
+        "cond",
+        "dnnbox",
+        "affine",
+        "merge"
+      ]
+    },
+    {
+      "id": "dnnbox",
+      "label": "MambaVisionDNN · faithful geometry kept",
+      "members": [
+        "stem",
+        "pos",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "u3",
+        "u2",
+        "u1",
+        "head"
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "img",
+      "patch"
+    ],
+    [
+      "patch",
+      "flow",
+      "256×48"
+    ],
+    [
+      "flow",
+      "z"
+    ],
+    [
+      "z",
+      "bpd",
+      "NLL − logdet"
+    ],
+    {
+      "from": "flow",
+      "to": "coupling",
+      "kind": "contains"
+    },
+    [
+      "split",
+      "cond"
+    ],
+    [
+      "cond",
+      "dnnbox",
+      "x₁"
+    ],
+    {
+      "from": "split",
+      "to": "affine",
+      "kind": "skip",
+      "label": "x₂"
+    },
+    [
+      "stem",
+      "pos",
+      "+"
+    ],
+    [
+      "pos",
+      "s1"
+    ],
+    [
+      "s1",
+      "s2"
+    ],
+    [
+      "s2",
+      "s3"
+    ],
+    [
+      "s3",
+      "s4"
+    ],
+    [
+      "s4",
+      "u3"
+    ],
+    {
+      "from": "s3",
+      "to": "u3",
+      "kind": "skip"
+    },
+    {
+      "from": "s2",
+      "to": "u2",
+      "kind": "skip"
+    },
+    {
+      "from": "s1",
+      "to": "u1",
+      "kind": "skip"
+    },
+    [
+      "u3",
+      "u2"
+    ],
+    [
+      "u2",
+      "u1"
+    ],
+    [
+      "u1",
+      "head"
+    ],
+    {
+      "from": "head",
+      "to": "affine",
+      "kind": "feedback",
+      "label": "(b, s)"
+    },
+    [
+      "affine",
+      "merge"
+    ],
+    {
+      "from": "merge",
+      "to": "z",
+      "kind": "async"
+    }
+  ],
+  "mainPath": [
+    "img",
+    "patch",
+    "flow",
+    "z",
+    "bpd"
+  ],
+  "views": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "focus": [
+        "img",
+        "patch",
+        "flow",
+        "z",
+        "bpd"
+      ]
+    },
+    {
+      "id": "coupling",
+      "label": "One coupling",
+      "focus": [
+        "flow",
+        "coupling",
+        "split",
+        "cond",
+        "affine",
+        "merge"
+      ]
+    },
+    {
+      "id": "conditioner",
+      "label": "Conditioner + the two changes",
+      "focus": [
+        "dnnbox",
+        "stem",
+        "pos",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "u3",
+        "u2",
+        "u1",
+        "head"
+      ]
+    }
+  ]
+}

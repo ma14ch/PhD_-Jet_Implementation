@@ -1,0 +1,1408 @@
+{
+ "schema": 2,
+ "medium": "web.interactive",
+ "style": "product-light",
+ "labelSize": 15,
+ "kind": "pipeline",
+ "unit": "px",
+ "width": 3432.59,
+ "height": 539.07,
+ "pattern": "pipeline",
+ "flow": "right",
+ "nodes": [
+  {
+   "id": "stem",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 1348.5,
+   "y": 96,
+   "w": 240.39,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Stem 24→32→26 · LN",
+      "x": 1403.49,
+      "y": 122.11,
+      "width": 154.22
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "2 conv 3×3 @16×16 · BN→LN",
+      "x": 1397.62,
+      "y": 139.9,
+      "width": 165.94
+     }
+    ]
+   }
+  },
+  {
+   "id": "pos",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "focal": true,
+   "x": 1640,
+   "y": 96,
+   "w": 240.39,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Learned pos-emb",
+      "x": 1709.58,
+      "y": 122.11,
+      "width": 125.03
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "1×26×16×16 = 6,656/coupling",
+      "x": 1690.89,
+      "y": 139.9,
+      "width": 162.41
+     }
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 1931.5,
+   "y": 96,
+   "w": 184.15,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "S1 · Conv×1 · LN",
+      "x": 1975.67,
+      "y": 122.11,
+      "width": 119.61
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "26 ch @16² · 2 BN→LN",
+      "x": 1970.86,
+      "y": 139.9,
+      "width": 129.24
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 1931.5,
+   "y": 216,
+   "w": 184.15,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "S2 · Conv×3 · LN",
+      "x": 1975.67,
+      "y": 242.11,
+      "width": 119.61
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "52 ch @8² · 6 BN→LN",
+      "x": 1974.25,
+      "y": 259.9,
+      "width": 122.44
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 1631.5,
+   "y": 216,
+   "w": 240.39,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "S3 · Mixer×2 + Attn×2",
+      "x": 1687.52,
+      "y": 242.11,
+      "width": 152.15
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "104 ch @4² · 8 heads · d_state 8",
+      "x": 1674.16,
+      "y": 259.9,
+      "width": 178.86
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 1323,
+   "y": 216,
+   "w": 240.39,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "S4 · Mixer×2 + Attn×2 · LN",
+      "x": 1362.36,
+      "y": 242.11,
+      "width": 185.48
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "208 ch @2² · 16 heads",
+      "x": 1392.84,
+      "y": 259.9,
+      "width": 124.51
+     }
+    ]
+   }
+  },
+  {
+   "id": "u3",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 1323,
+   "y": 348,
+   "w": 184.15,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Up3 ← S3 · LN",
+      "x": 1375.3,
+      "y": 374.11,
+      "width": 103.35
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "312→104 @4²",
+      "x": 1387.14,
+      "y": 391.9,
+      "width": 79.66
+     }
+    ]
+   }
+  },
+  {
+   "id": "u2",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 1567,
+   "y": 348,
+   "w": 184.15,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Up2 ← S2 · LN",
+      "x": 1619.3,
+      "y": 374.11,
+      "width": 103.35
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "156→52 @8²",
+      "x": 1634.54,
+      "y": 391.9,
+      "width": 72.87
+     }
+    ]
+   }
+  },
+  {
+   "id": "u1",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 1802,
+   "y": 348,
+   "w": 184.15,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Up1 ← S1 · LN",
+      "x": 1854.3,
+      "y": 374.11,
+      "width": 103.35
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "78→26 @16²",
+      "x": 1869.54,
+      "y": 391.9,
+      "width": 72.87
+     }
+    ]
+   }
+  },
+  {
+   "id": "head",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 2037.5,
+   "y": 348,
+   "w": 240.39,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Zero-init head",
+      "x": 2120,
+      "y": 374.11,
+      "width": 99.18
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "LN2d + 1×1 conv 26→48",
+      "x": 2101.65,
+      "y": 391.9,
+      "width": 135.89
+     }
+    ]
+   }
+  },
+  {
+   "id": "split",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 805,
+   "y": 313,
+   "w": 232.93,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Permute & split",
+      "x": 878.35,
+      "y": 339.11,
+      "width": 110.03
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "channel 24+24 · spatial 128+128",
+      "x": 844.36,
+      "y": 356.9,
+      "width": 178.02
+     }
+    ]
+   }
+  },
+  {
+   "id": "cond",
+   "kind": "data",
+   "role": "data",
+   "shape": "rect",
+   "x": 1089,
+   "y": 262,
+   "w": 162.23,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "x₁ 256×24",
+      "x": 1146.49,
+      "y": 288.11,
+      "width": 71.05
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "x₂ bypasses",
+      "x": 1148.46,
+      "y": 305.9,
+      "width": 67.11
+     }
+    ]
+   }
+  },
+  {
+   "id": "affine",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 2357,
+   "y": 313,
+   "w": 232.93,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "x₂ ← (x₂ + b)·2σ(s)",
+      "x": 2418.18,
+      "y": 339.11,
+      "width": 134.37
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "zero-init ⇒ identity at init",
+      "x": 2421.58,
+      "y": 356.9,
+      "width": 127.56
+     }
+    ]
+   }
+  },
+  {
+   "id": "merge",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 2641,
+   "y": 313,
+   "w": 162.23,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Merge",
+      "x": 2711.93,
+      "y": 339.11,
+      "width": 44.18
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "inverse permutation",
+      "x": 2680.36,
+      "y": 356.9,
+      "width": 107.32
+     }
+    ]
+   }
+  },
+  {
+   "id": "img",
+   "kind": "data",
+   "role": "data",
+   "shape": "rect",
+   "x": 12,
+   "y": 313,
+   "w": 212.43,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Images 64×64",
+      "x": 81.12,
+      "y": 339.11,
+      "width": 97.98
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "Tiny-ImageNet, 8-bit",
+      "x": 74.76,
+      "y": 356.9,
+      "width": 110.71
+     }
+    ]
+   }
+  },
+  {
+   "id": "patch",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 283,
+   "y": 313,
+   "w": 143.7,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Patchify p=4",
+      "x": 322.36,
+      "y": 339.11,
+      "width": 88.79
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "256 tokens × 48",
+      "x": 323.09,
+      "y": 356.9,
+      "width": 87.32
+     }
+    ]
+   }
+  },
+  {
+   "id": "flow",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 513.5,
+   "y": 313,
+   "w": 212.43,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "16 couplings",
+      "x": 585.77,
+      "y": 339.11,
+      "width": 91.7
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "13 channel + 3 spatial",
+      "x": 571.99,
+      "y": 356.9,
+      "width": 119.24
+     }
+    ]
+   }
+  },
+  {
+   "id": "z",
+   "kind": "artifact",
+   "role": "artifact",
+   "shape": "rect",
+   "x": 2882.5,
+   "y": 313,
+   "w": 212.43,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "Latent z (256×48)",
+      "x": 2939.97,
+      "y": 339.11,
+      "width": 121.29
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "Gaussian prior N(0,I)",
+      "x": 2943.9,
+      "y": 356.9,
+      "width": 113.42
+     }
+    ]
+   }
+  },
+  {
+   "id": "bpd",
+   "kind": "module",
+   "role": "module",
+   "shape": "rect",
+   "x": 3208.5,
+   "y": 313,
+   "w": 212.43,
+   "h": 58.19,
+   "label": {
+    "role": "label",
+    "size": 15,
+    "lines": [
+     {
+      "text": "BPD = NLL(z) − logdet",
+      "x": 3247.86,
+      "y": 339.11,
+      "width": 157.51
+     }
+    ]
+   },
+   "note": {
+    "role": "note",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "ceiling 8 bits/dim",
+      "x": 3281.45,
+      "y": 356.9,
+      "width": 90.33
+     }
+    ]
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": "coupling",
+   "x": 784.5,
+   "y": 12,
+   "w": 2039.12,
+   "h": 452.06,
+   "depth": 1,
+   "members": [
+    "split",
+    "cond",
+    "affine",
+    "merge",
+    "stem",
+    "pos",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "u3",
+    "u2",
+    "u1",
+    "head"
+   ],
+   "title": {
+    "role": "group",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "One coupling (×16)",
+      "x": 804.94,
+      "y": 38.58,
+      "width": 110.37
+     }
+    ]
+   }
+  },
+  {
+   "id": "dnnbox",
+   "x": 1302.5,
+   "y": 54,
+   "w": 995.78,
+   "h": 372.68,
+   "depth": 2,
+   "members": [
+    "stem",
+    "pos",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "u3",
+    "u2",
+    "u1",
+    "head"
+   ],
+   "title": {
+    "role": "group",
+    "size": 12.22,
+    "lines": [
+     {
+      "text": "MambaVisionDNN · faithful geometry kept",
+      "x": 1322.94,
+      "y": 80.58,
+      "width": 243.8
+     }
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "img--patch-0",
+   "from": "img",
+   "to": "patch",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     224.43,
+     342.09
+    ],
+    [
+     283,
+     342.09
+    ]
+   ],
+   "bends": 0,
+   "label": {
+    "x": 242.88,
+    "y": 335.09,
+    "w": 11.67,
+    "h": 14,
+    "role": "edge",
+    "size": 11.67,
+    "lines": [
+     {
+      "text": "①",
+      "x": 242.88,
+      "y": 346.41,
+      "width": 11.67
+     }
+    ]
+   }
+  },
+  {
+   "id": "patch--flow-1",
+   "from": "patch",
+   "to": "flow",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     426.7,
+     342.09
+    ],
+    [
+     513.5,
+     342.09
+    ]
+   ],
+   "bends": 0,
+   "label": {
+    "x": 438.02,
+    "y": 335.09,
+    "w": 54.16,
+    "h": 14,
+    "role": "edge",
+    "size": 11.67,
+    "lines": [
+     {
+      "text": "② 256×48",
+      "x": 438.02,
+      "y": 346.41,
+      "width": 54.16
+     }
+    ]
+   }
+  },
+  {
+   "id": "flow--z-2",
+   "from": "flow",
+   "to": "z",
+   "kind": "flow",
+   "geometry": "orthogonal",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     725.93,
+     349.59
+    ],
+    [
+     774.5,
+     349.59
+    ],
+    [
+     774.5,
+     474.06
+    ],
+    [
+     2872.5,
+     474.06
+    ],
+    [
+     2872.5,
+     349.59
+    ],
+    [
+     2882.5,
+     349.59
+    ]
+   ],
+   "bends": 4,
+   "label": {
+    "x": 1817.67,
+    "y": 467.06,
+    "w": 11.67,
+    "h": 14,
+    "role": "edge",
+    "size": 11.67,
+    "lines": [
+     {
+      "text": "③",
+      "x": 1817.67,
+      "y": 478.37,
+      "width": 11.67
+     }
+    ]
+   }
+  },
+  {
+   "id": "z--bpd-3",
+   "from": "z",
+   "to": "bpd",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     3094.93,
+     342.09
+    ],
+    [
+     3208.5,
+     342.09
+    ]
+   ],
+   "bends": 0,
+   "label": {
+    "x": 3106.02,
+    "y": 335.09,
+    "w": 81.39,
+    "h": 14,
+    "role": "edge",
+    "size": 11.67,
+    "lines": [
+     {
+      "text": "④ NLL − logdet",
+      "x": 3106.02,
+      "y": 346.41,
+      "width": 81.39
+     }
+    ]
+   }
+  },
+  {
+   "id": "flow--coupling-4",
+   "from": "flow",
+   "to": "coupling",
+   "kind": "contains",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     725.93,
+     337.09
+    ],
+    [
+     784.5,
+     337.09
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "split--cond-5",
+   "from": "split",
+   "to": "cond",
+   "kind": "flow",
+   "geometry": "orthogonal",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     1037.93,
+     337.09
+    ],
+    [
+     1079,
+     337.09
+    ],
+    [
+     1079,
+     291.09
+    ],
+    [
+     1089,
+     291.09
+    ]
+   ],
+   "bends": 2
+  },
+  {
+   "id": "cond--dnnbox-6",
+   "from": "cond",
+   "to": "dnnbox",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     1251.23,
+     291.09
+    ],
+    [
+     1302.5,
+     291.09
+    ]
+   ],
+   "bends": 0,
+   "label": {
+    "x": 1266.1,
+    "y": 284.09,
+    "w": 11.54,
+    "h": 14,
+    "role": "edge",
+    "size": 11.67,
+    "lines": [
+     {
+      "text": "x₁",
+      "x": 1266.1,
+      "y": 295.41,
+      "width": 11.54
+     }
+    ]
+   }
+  },
+  {
+   "id": "split--affine-7",
+   "from": "split",
+   "to": "affine",
+   "kind": "skip",
+   "geometry": "orthogonal",
+   "fromSide": "E",
+   "toSide": "S",
+   "points": [
+    [
+     1037.93,
+     347.09
+    ],
+    [
+     1297.12,
+     347.09
+    ],
+    [
+     1297.12,
+     436.68
+    ],
+    [
+     2473.46,
+     436.68
+    ],
+    [
+     2473.46,
+     371.19
+    ]
+   ],
+   "bends": 3,
+   "label": {
+    "x": 1879.52,
+    "y": 429.68,
+    "w": 11.54,
+    "h": 14,
+    "role": "edge",
+    "size": 11.67,
+    "lines": [
+     {
+      "text": "x₂",
+      "x": 1879.52,
+      "y": 441,
+      "width": 11.54
+     }
+    ]
+   }
+  },
+  {
+   "id": "stem--pos-8",
+   "from": "stem",
+   "to": "pos",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     1588.89,
+     125.09
+    ],
+    [
+     1640,
+     125.09
+    ]
+   ],
+   "bends": 0,
+   "label": {
+    "x": 1606.04,
+    "y": 118.09,
+    "w": 6.81,
+    "h": 14,
+    "role": "edge",
+    "size": 11.67,
+    "lines": [
+     {
+      "text": "+",
+      "x": 1606.04,
+      "y": 129.41,
+      "width": 6.81
+     }
+    ]
+   }
+  },
+  {
+   "id": "pos--s1-9",
+   "from": "pos",
+   "to": "s1",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     1880.39,
+     125.09
+    ],
+    [
+     1931.5,
+     125.09
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "s1--s2-10",
+   "from": "s1",
+   "to": "s2",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "S",
+   "toSide": "N",
+   "points": [
+    [
+     2023.57,
+     154.19
+    ],
+    [
+     2023.57,
+     216
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "s2--s3-11",
+   "from": "s2",
+   "to": "s3",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "W",
+   "toSide": "E",
+   "points": [
+    [
+     1931.5,
+     245.09
+    ],
+    [
+     1871.89,
+     245.09
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "s3--s4-12",
+   "from": "s3",
+   "to": "s4",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "W",
+   "toSide": "E",
+   "points": [
+    [
+     1631.5,
+     245.09
+    ],
+    [
+     1563.39,
+     245.09
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "s4--u3-13",
+   "from": "s4",
+   "to": "u3",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "S",
+   "toSide": "N",
+   "points": [
+    [
+     1415.07,
+     274.19
+    ],
+    [
+     1415.07,
+     348
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "s3--u3-14",
+   "from": "s3",
+   "to": "u3",
+   "kind": "skip",
+   "geometry": "orthogonal",
+   "fromSide": "W",
+   "toSide": "E",
+   "points": [
+    [
+     1631.5,
+     255.09
+    ],
+    [
+     1573.39,
+     255.09
+    ],
+    [
+     1573.39,
+     338
+    ],
+    [
+     1517.15,
+     338
+    ],
+    [
+     1517.15,
+     367.09
+    ],
+    [
+     1507.15,
+     367.09
+    ]
+   ],
+   "bends": 4
+  },
+  {
+   "id": "s2--u2-15",
+   "from": "s2",
+   "to": "u2",
+   "kind": "skip",
+   "geometry": "orthogonal",
+   "fromSide": "S",
+   "toSide": "E",
+   "points": [
+    [
+     2023.57,
+     274.19
+    ],
+    [
+     2023.57,
+     338
+    ],
+    [
+     1761.15,
+     338
+    ],
+    [
+     1761.15,
+     367.09
+    ],
+    [
+     1751.15,
+     367.09
+    ]
+   ],
+   "bends": 3
+  },
+  {
+   "id": "s1--u1-16",
+   "from": "s1",
+   "to": "u1",
+   "kind": "skip",
+   "geometry": "orthogonal",
+   "fromSide": "W",
+   "toSide": "N",
+   "points": [
+    [
+     1931.5,
+     135.09
+    ],
+    [
+     1894.07,
+     135.09
+    ],
+    [
+     1894.07,
+     348
+    ]
+   ],
+   "bends": 1
+  },
+  {
+   "id": "u3--u2-17",
+   "from": "u3",
+   "to": "u2",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     1507.15,
+     377.09
+    ],
+    [
+     1567,
+     377.09
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "u2--u1-18",
+   "from": "u2",
+   "to": "u1",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     1751.15,
+     377.09
+    ],
+    [
+     1802,
+     377.09
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "u1--head-19",
+   "from": "u1",
+   "to": "head",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     1986.15,
+     377.09
+    ],
+    [
+     2037.5,
+     377.09
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "head--affine-20",
+   "from": "head",
+   "to": "affine",
+   "kind": "feedback",
+   "geometry": "orthogonal",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     2277.89,
+     377.09
+    ],
+    [
+     2347,
+     377.09
+    ],
+    [
+     2347,
+     342.09
+    ],
+    [
+     2357,
+     342.09
+    ]
+   ],
+   "bends": 2,
+   "label": {
+    "x": 2299.15,
+    "y": 370.09,
+    "w": 26.58,
+    "h": 14,
+    "role": "edge",
+    "size": 11.67,
+    "lines": [
+     {
+      "text": "(b, s)",
+      "x": 2299.15,
+      "y": 381.41,
+      "width": 26.58
+     }
+    ]
+   }
+  },
+  {
+   "id": "affine--merge-21",
+   "from": "affine",
+   "to": "merge",
+   "kind": "flow",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     2589.93,
+     342.09
+    ],
+    [
+     2641,
+     342.09
+    ]
+   ],
+   "bends": 0
+  },
+  {
+   "id": "merge--z-22",
+   "from": "merge",
+   "to": "z",
+   "kind": "async",
+   "geometry": "straight",
+   "fromSide": "E",
+   "toSide": "W",
+   "points": [
+    [
+     2803.23,
+     342.09
+    ],
+    [
+     2882.5,
+     342.09
+    ]
+   ],
+   "bends": 0
+  }
+ ],
+ "notes": [],
+ "texts": [],
+ "graph": {
+  "nodes": 19,
+  "edges": 23,
+  "views": [
+   "overview",
+   "coupling",
+   "conditioner"
+  ]
+ }
+}
