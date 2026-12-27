@@ -116,7 +116,7 @@ fig, ax = plt.subplots(figsize=(3.45, 2.45))
 ax.plot(col(R2, "epoch"), col(R2, "val_bpd"), color=C_VIT, label="JET-ViT 52M")
 ax.plot(col(R6, "epoch"), col(R6, "val_bpd"), color=C_MV, label="JET-MambaVision 51.6M")
 ax.set_xlabel("epoch"); ax.set_ylabel("validation BPD (bits/dim)")
-ax.set_xlim(0, 200); ax.set_ylim(3.0, 6.6)
+ax.set_xlim(0, 200); ax.set_ylim(3.0, 8.6)
 ax.legend(loc="upper right", handlelength=1.6)
 ax.annotate("3.2049", (200, 3.2049), xytext=(150, 3.35), fontsize=6.5, color=C_VIT,
             arrowprops=dict(arrowstyle="-", lw=0.5, color=C_VIT))
