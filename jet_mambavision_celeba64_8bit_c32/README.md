@@ -86,27 +86,29 @@ run finished best_val_bpd=8.3474 (wall 0h00m)
 **گیت‌های واچ‌داگ:** پس از زنده‌شدن ران، کل هارنس `scripts/test_watchdog_gates.sh`
 (شامل T1 روی ران زنده) → **19/19 PASS** روی باکس.
 
-## ۵. اجرای زنده
+## ۵. نتیجه‌ی نهایی ران (پایان‌یافته)
 
-از 2026-12-26 11:46:02 (وقت باکس) داخل `screen` به نام `celeba64_8bit_c32` روی `cuda:0`
-وارد اجرا شد (`logs/celeba64_8bit_c32.out`). آمار بعد از ~۵۵ گام:
+ران از 2026-12-26 11:46:02 تا 2026-12-27 02:16:59 (وقت باکس) — **200/200 epoch در 14h25m**،
+best **val BPD 3.5638 در epoch 180**، مقدار نهایی epoch 200: `3.5644` (`nll 9.0416`,
+`logdet 5.4772`, `latent_std 1.0001`, `recon_mse 1.7e-5`).
 
-```text
-step_time=1.57-1.68 s/step   img/s=610-654   gpu=19.56 GiB (RSS process 21.7 GiB)
-ETA ≈ 14h18m برای 200 epoch
-```
+مسیر val_bpd نقطه‌های ارزیابی‌شده: ep1 8.3902 → ep10 4.5100 → ep30 3.9739 → ep50 3.7957
+→ ep100 3.6460 → ep150 3.5763 → ep180 **3.5638** → ep200 3.5644.
 
-CV: کاربر دیگر باکس (`math`) در آن لحظه ~1–3 GiB از کارت را گرفته بود؛ مجموع مصرف کارت
-~24.7 GiB از 32.6 GiB بود، پس ~8 GiB فضا برای نوسان باقی است. در صورت کشته‌شدن،
-واچ‌داگ از `last.pt` ادامه می‌دهد (و باگ resume هم در همین کد رفع شده است).
-
-```bash
-ssh jet5090 'tail -1 /home/cs/jet_run/outputs/jet_mambavision_celeba64_8bit_c32_200ep/train.log'
-ssh jet5090 'tail -2 /home/cs/jet_run/outputs/jet_mambavision_celeba64_8bit_c32_200ep/metrics.csv'
-ssh jet5090 'touch /home/cs/jet_run/logs/celeba64_8bit_c32.stop'   # خاموش‌کردن واچ‌داگ
-ssh jet5090 'rm    /home/cs/jet_run/logs/celeba64_8bit_c32.stop'   # روشن‌کردن دوباره
-```
-
-واچ‌داگ در crontab با `*/5` نصب است؛ گیت‌ها همان شش‌تا هستند (flock، فایل توقف،
-رسیدن `metrics.csv` به ۲۰۰، ران زنده/screen، تریمر دیگر، ترمز حلقه‌ی کرش).
-`epochs` را وسط ران عوض نکنید (گارد `total_steps` در resume رد می‌کند).
+- **واچ‌داگ دو بار ران را بازنشانی کرد** (`relaunched … epoch=32` در 14:00 و `epoch=83` در
+  17:45 وقت باکس)؛ در `logs/celeba64_8bit_c32.out` هیچ Traceback نیست، پس کشته‌شدن بیرونی
+  بوده (احتمالاً OOM کارت مشترک). هر دو بار resume تمیز کار کرد و ردیف‌های metrics بدون
+  پرش ادامه یافتند (epoch 1..200 پیوسته).
+- واچ‌داگ در crontab با `*/5` نصب است و پس از رسیدن به 200 خودش stand down کرد.
+  ```bash
+  ssh jet5090 'tail -1 /home/cs/jet_run/outputs/jet_mambavision_celeba64_8bit_c32_200ep/train.log'
+  ssh jet5090 'touch /home/cs/jet_run/logs/celeba64_8bit_c32.stop'
+  ```
+- مقایسه‌ی هم‌بودجه با `celeba32_c32` (همان ۳۲ coupling، همان ۸بیت، همان ۳۱٬۶۰۰ گام):
+  best val BPD از **3.9171 (32×32)** به **3.5638 (64×64)** رسید، ۰٫۳۵۳ بیت بر بُعد بهتر.
+- **نمونه‌ها:** بازسازی‌ها تقریباً بی‌نقص‌اند، اما گریدهای بی‌شرط (seed 0) در epoch 180/200
+  فقط چهره‌های محو/لکه‌دار نشان می‌دهند — از این نظر ضعیف‌تر از نمونه‌های `celeba32_c32`
+  در epoch 200 هستند، هرچند BPD بهتری دارند. گریدهای بزرگ‌شده‌ی ×4 و مقایسه‌ی
+  واقعی/نمونه در `outputs/jet_mambavision_celeba64_8bit_c32_200ep/samples/`:
+  `upscaled_samples_epoch_0200_x4_{nearest,lanczos}.png` و
+  `compare_real_vs_samples_epoch_0200_x4_{nearest,lanczos}.png`.
