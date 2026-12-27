@@ -17,15 +17,16 @@ python /tmp/make_figs.py
 
 The two inputs that must exist before it runs are the runs pulled from the GPU box (see Appendix A of
 the report): `outputs/jet_mambavision_in1k_32_50ep/` and `outputs/jet_mambavision_celeba32_200ep/`.
-The ten-epoch ablation run `outputs/jet_mambavision_52m_original_lnpos_10ep/` also lives in the
-repository; Fig. 2 reads it for the purple curve and its epochs 1–10 inset.
+The ten-epoch ablation runs `outputs/jet_mambavision_52m_original_lnpos_10ep/` and
+`outputs/jet_mambavision_52m_original_lnpos_h256_10ep/` (wide 256 readout) also live in the
+repository; Fig. 2 reads them for the purple and red curves and its epochs 1–10 inset.
 
 ## Figure index
 
 | Figure | File | Built from |
 |---|---|---|
 | Fig. 1 | `fig1_ladder28` | the 28-epoch arms plus the 4-epoch Mamba trace |
-| Fig. 2 | `fig2_curves200` | the two 200-epoch runs plus the 10-epoch LN + pos-emb port; inset zooms epochs 1–10 |
+| Fig. 2 | `fig2_curves200` | the two 200-epoch runs plus the two 10-epoch LN + pos-emb arms (h256 = wide readout); inset zooms epochs 1–10 |
 | Fig. 3 | `fig3_gap` | difference of the same two runs |
 | Fig. 4 | `fig4_decomp` | NLL and log-determinant of the same two runs |
 | Fig. 5 | `fig5_ceiling` | measured log-determinant against the L/2 bound |
@@ -97,6 +98,7 @@ R12 = load("outputs/jet_mambavision_in1k_32_50ep/metrics.csv")
 R13 = load("outputs/jet_mambavision_celeba32_200ep/metrics.csv")
 R14 = load("reports/celeba64_3bit_final/metrics.csv")
 R17 = load("outputs/jet_mambavision_52m_original_lnpos_10ep/metrics.csv")
+R18 = load("outputs/jet_mambavision_52m_original_lnpos_h256_10ep/metrics.csv")
 
 # ---------------------------------------------------------------- F1 ladder 28 ep
 fig, ax = plt.subplots(figsize=(3.45, 2.45))
@@ -120,19 +122,23 @@ ax.plot(col(R2, "epoch"), col(R2, "val_bpd"), color=C_VIT, label="JET-ViT 52M")
 ax.plot(col(R6, "epoch"), col(R6, "val_bpd"), color=C_MV, label="JET-MambaVision 51.6M")
 ax.plot(col(R17, "epoch"), col(R17, "val_bpd"), color=C_MAMBA, ls="--", marker="o", ms=2.4,
         label="MV +LN +pos-emb (10 ep)")
+ax.plot(col(R18, "epoch"), col(R18, "val_bpd"), color=C_MVP, marker="^", ms=2.4,
+        label="MV +LN +pos-emb +h256 (10 ep)")
 ax.set_xlabel("epoch"); ax.set_ylabel("validation BPD (bits/dim)")
 ax.set_xlim(0, 200); ax.set_ylim(3.0, 8.6)
-ax.legend(loc="upper right", handlelength=1.6)
+ax.legend(loc="upper right", handlelength=1.6, labelspacing=0.25)
 ax.annotate("3.2049", (200, 3.2049), xytext=(150, 3.35), fontsize=6.5, color=C_VIT,
             arrowprops=dict(arrowstyle="-", lw=0.5, color=C_VIT))
 ax.annotate("3.9929", (200, 3.9929), xytext=(150, 4.32), fontsize=6.5, color=C_MV,
             arrowprops=dict(arrowstyle="-", lw=0.5, color=C_MV))
-# inset: the first ten epochs, the only range the ablation arm covers
+# inset: the first ten epochs, the only range the ablation arms cover
 axin = ax.inset_axes([0.56, 0.34, 0.41, 0.30])
 axin.plot(col(R2, "epoch")[:10], col(R2, "val_bpd")[:10], color=C_VIT, lw=0.9)
 axin.plot(col(R6, "epoch")[:10], col(R6, "val_bpd")[:10], color=C_MV, lw=0.9)
 axin.plot(col(R17, "epoch"), col(R17, "val_bpd"), color=C_MAMBA, ls="--", lw=0.9,
           marker="o", ms=1.6)
+axin.plot(col(R18, "epoch"), col(R18, "val_bpd"), color=C_MVP, lw=0.9,
+          marker="^", ms=1.6)
 axin.set_xlim(0.5, 10.5); axin.set_ylim(4.3, 8.7)
 axin.set_xticks([1, 5, 10]); axin.set_yticks([5, 6, 7, 8])
 axin.tick_params(labelsize=5.2, length=1.5, pad=1)
