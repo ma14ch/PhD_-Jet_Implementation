@@ -8,116 +8,59 @@
  "style": "product-light",
  "gates": {
   "struct": "pass",
-  "geom": "pass",
+  "geom": "warn",
   "type": "pass",
   "color": "pass",
   "medium": "warn",
   "style": "pass"
  },
  "figure": {
-  "width": 3432.59,
-  "height": 539.07,
+  "width": 583.39,
+  "height": 2470.5,
   "unit": "px",
-  "widthMm": 908.2,
-  "heightMm": 142.6,
+  "widthMm": 154.4,
+  "heightMm": 653.7,
   "labelSize": 15,
   "smallestText": 11.67,
   "density": "normal",
   "pattern": "pipeline",
-  "flow": "right",
-  "bands": 3,
-  "nodes": 19,
-  "edges": 23,
+  "flow": "down",
+  "bands": 1,
+  "nodes": 20,
+  "edges": 24,
   "groups": 2,
   "notes": 0,
-  "labelUnits": 149,
+  "labelUnits": 159,
   "longestLabel": 13,
   "requirements": {
-   "total": 3,
-   "shown": 3,
+   "total": 4,
+   "shown": 4,
    "missing": [],
    "dropped": []
   }
  },
  "layout": {
-  "chosen": "right/w3",
-  "reason": "lowest score of 5 arrangements that fit (legibility 62.23, length 58.97, crossings 24)",
+  "chosen": "down/w1",
+  "reason": "lowest score of 5 arrangements that fit (legibility 86, length 61.92, aspect 22.76)",
   "candidates": [
-   {
-    "variant": "right/w3",
-    "labelSize": 15,
-    "density": "normal",
-    "fits": true,
-    "width": 3432.6,
-    "height": 539.1,
-    "score": 191.98,
-    "crossings": 2,
-    "bends": 19,
-    "parts": {
-     "crossings": 24,
-     "bends": 20.9,
-     "length": 58.97,
-     "wrap": 8,
-     "against": 3,
-     "aspect": 14.88,
-     "legibility": 62.23
-    }
-   },
    {
     "variant": "down/w1",
     "labelSize": 15,
     "density": "normal",
     "fits": true,
-    "width": 579.3,
-    "height": 2361,
-    "score": 204.44,
-    "crossings": 1,
-    "bends": 13,
+    "width": 583.4,
+    "height": 2470.5,
+    "score": 191.38,
+    "crossings": 0,
+    "bends": 15,
     "parts": {
-     "crossings": 12,
-     "bends": 14.3,
-     "length": 60.09,
+     "bends": 16.5,
+     "length": 61.92,
+     "parallel": 1.5,
      "turned": 2.5,
-     "aspect": 22.22,
-     "legibility": 82.84,
-     "detour": 0.48,
-     "ownership": 10
-    }
-   },
-   {
-    "variant": "right/w1",
-    "labelSize": 15,
-    "density": "normal",
-    "fits": true,
-    "width": 5111.6,
-    "height": 359.1,
-    "score": 252.11,
-    "crossings": 0,
-    "bends": 24,
-    "parts": {
-     "bends": 26.4,
-     "length": 107.19,
-     "aspect": 26.14,
-     "legibility": 92.38
-    }
-   },
-   {
-    "variant": "right/w2/z",
-    "labelSize": 15,
-    "density": "normal",
-    "fits": true,
-    "width": 4352.7,
-    "height": 462.1,
-    "score": 252.36,
-    "crossings": 0,
-    "bends": 29,
-    "parts": {
-     "bends": 31.9,
-     "length": 108.47,
-     "wrap": 4,
-     "aspect": 20.36,
-     "legibility": 81.63,
-     "detour": 6
+     "aspect": 22.76,
+     "legibility": 86,
+     "detour": 0.2
     }
    },
    {
@@ -125,19 +68,78 @@
     "labelSize": 15,
     "density": "normal",
     "fits": true,
-    "width": 4352.9,
-    "height": 462.1,
-    "score": 294.16,
-    "crossings": 0,
-    "bends": 33,
+    "width": 3995.6,
+    "height": 419.1,
+    "score": 219.11,
+    "crossings": 1,
+    "bends": 18,
     "parts": {
-     "bends": 36.3,
-     "length": 145.98,
+     "crossings": 12,
+     "bends": 19.8,
+     "length": 80.12,
      "wrap": 4,
+     "against": 7.5,
+     "aspect": 20.53,
+     "legibility": 75.16
+    }
+   },
+   {
+    "variant": "right/w3",
+    "labelSize": 15,
+    "density": "normal",
+    "fits": true,
+    "width": 3634.6,
+    "height": 562.1,
+    "score": 230.33,
+    "crossings": 3,
+    "bends": 26,
+    "parts": {
+     "crossings": 36,
+     "bends": 28.6,
+     "length": 72.3,
+     "wrap": 8,
      "against": 3,
-     "aspect": 20.36,
-     "legibility": 81.63,
-     "detour": 2.89
+     "aspect": 15.09,
+     "legibility": 67.33
+    }
+   },
+   {
+    "variant": "right/w1",
+    "labelSize": 15,
+    "density": "normal",
+    "fits": true,
+    "width": 5394.6,
+    "height": 359.1,
+    "score": 262.56,
+    "crossings": 0,
+    "bends": 24,
+    "parts": {
+     "bends": 26.4,
+     "length": 113.66,
+     "aspect": 26.9,
+     "legibility": 95.61
+    }
+   },
+   {
+    "variant": "right/w2/z",
+    "labelSize": 15,
+    "density": "normal",
+    "fits": true,
+    "width": 3995.6,
+    "height": 419.1,
+    "score": 663.44,
+    "crossings": 4,
+    "bends": 24,
+    "parts": {
+     "crossings": 48,
+     "bends": 26.4,
+     "length": 81.56,
+     "parallel": 406,
+     "wrap": 4,
+     "against": 1.5,
+     "aspect": 20.53,
+     "legibility": 75.16,
+     "detour": 0.29
     }
    }
   ],
@@ -152,12 +154,25 @@
    ],
    "stillOff": [
     {
+     "code": "geom/short-segment",
+     "count": 1
+    },
+    {
+     "code": "geom/near-miss",
+     "count": 1
+    },
+    {
      "code": "screen/first-screen-legibility",
      "count": 1,
-     "detail": "labels open at 6.6 px, need 11"
+     "detail": "labels open at 4.9 px, need 11"
+    },
+    {
+     "code": "screen/first-screen-measured",
+     "count": 1,
+     "detail": "measured at 1600×1000: labels 22.5 px, 21% of the figure in view"
     }
    ],
-   "summary": "Tried automatically: ordered by edge weight; mirrored the tie order; folded into 2 rows; folded into 2 rows (Z); folded into 3 rows; turned to flow down. Still off after the best of them: screen/first-screen-legibility (labels open at 6.6 px, need 11). Try a layout intent (layout.wrap, near, side, axis.breaks, views) before cutting content."
+   "summary": "Tried automatically: ordered by edge weight; mirrored the tie order; folded into 2 rows; folded into 2 rows (Z); folded into 3 rows; turned to flow down. Still off after the best of them: geom/short-segment, geom/near-miss, screen/first-screen-legibility (labels open at 4.9 px, need 11), screen/first-screen-measured (measured at 1600×1000: labels 22.5 px, 21% of the figure in view). Try a layout intent (layout.wrap, near, side, axis.breaks, views) before cutting content."
   }
  },
  "fonts": {
@@ -189,22 +204,138 @@
  },
  "diagnostics": [
   {
+   "code": "geom/short-segment",
+   "gate": "geom",
+   "severity": "warn",
+   "subject": "edge:affine--merge-22",
+   "message": "Edge affine--merge-22 has a 0.3 px jog.",
+   "evidence": {
+    "edge": "affine--merge-22",
+    "length": 0.3
+   },
+   "fixes": [
+    {
+     "op": "reorder"
+    }
+   ]
+  },
+  {
+   "code": "geom/near-miss",
+   "gate": "geom",
+   "severity": "warn",
+   "subject": "fig.nodes",
+   "message": "14 pairs of boxes almost line up.",
+   "evidence": {
+    "pairs": [
+     {
+      "pair": [
+       "stem",
+       "s1"
+      ],
+      "axis": "x",
+      "off": 3.87
+     },
+     {
+      "pair": [
+       "stem",
+       "hproj"
+      ],
+      "axis": "x",
+      "off": 2.5
+     },
+     {
+      "pair": [
+       "stem",
+       "head"
+      ],
+      "axis": "x",
+      "off": 1.37
+     },
+     {
+      "pair": [
+       "pos",
+       "s1"
+      ],
+      "axis": "x",
+      "off": 3.37
+     },
+     {
+      "pair": [
+       "pos",
+       "u1"
+      ],
+      "axis": "x",
+      "off": 4.37
+     },
+     {
+      "pair": [
+       "pos",
+       "hproj"
+      ],
+      "axis": "x",
+      "off": 2
+     }
+    ]
+   },
+   "fixes": [
+    {
+     "op": "shorten",
+     "hint": "make the labels of aligned boxes similar in length"
+    }
+   ]
+  },
+  {
    "code": "screen/first-screen-legibility",
    "gate": "medium",
    "severity": "warn",
    "subject": "fig",
-   "message": "Opened whole in a 1500 × 800 window, labels read at 6.6 px (under 11). The viewer opens it fitted to the width (6.6 px) at the start of the main line instead.",
+   "message": "Opened whole in a 1500 × 800 window, labels read at 4.9 px (under 11). The viewer opens it fitted to the width (15 px) at the start of the main line instead.",
    "evidence": {
-    "width": 3432.59,
-    "height": 539.07,
-    "fit": 0.437,
-    "effectiveLabel": 6.6,
+    "width": 583.39,
+    "height": 2470.5,
+    "fit": 0.324,
+    "effectiveLabel": 4.9,
     "min": 11
    },
    "fixes": [
     {
      "op": "layout-intent",
      "hint": "wrap a long chain (\"layout\": { \"wrap\": 2 })"
+    },
+    {
+     "op": "add-views",
+     "hint": "an overview plus one view per area"
+    },
+    {
+     "op": "split-figure"
+    }
+   ]
+  },
+  {
+   "code": "screen/first-screen-measured",
+   "gate": "medium",
+   "severity": "warn",
+   "subject": "fig",
+   "message": "Opened in a 1600 × 1000 browser window, the viewer opens at a readable size but shows 21% of the figure; the rest needs panning.",
+   "evidence": {
+    "window": [
+     1600,
+     1000
+    ],
+    "labelPx": 22.5,
+    "smallestPx": 18.33,
+    "coverage": 0.46,
+    "visible": 0.21,
+    "figure": [
+     875,
+     3706
+    ],
+    "texts": 40
+   },
+   "fixes": [
+    {
+     "op": "layout-intent",
+     "hint": "wrap a long chain (\"layout\": { \"wrap\": 2 }), \"near\"/\"side\" for far boxes"
     },
     {
      "op": "add-views",
@@ -225,27 +356,27 @@
    1600,
    1000
   ],
-  "labelPx": 11,
-  "smallestPx": 8.96,
-  "coverage": 0.42,
-  "visible": 0.62,
+  "labelPx": 22.5,
+  "smallestPx": 18.33,
+  "coverage": 0.46,
+  "visible": 0.21,
   "figure": [
-   2517,
-   395
+   875,
+   3706
   ],
-  "texts": 38
+  "texts": 40
  },
  "exports": [
   {
    "format": "html",
-   "bytes": 851519,
+   "bytes": 862637,
    "engine": true
   }
  ],
  "repository": {
   "verified": true,
-  "revision": "07934cd4",
-  "sources": 24,
+  "revision": "41f38db3",
+  "sources": 25,
   "diagnostics": []
  }
 }

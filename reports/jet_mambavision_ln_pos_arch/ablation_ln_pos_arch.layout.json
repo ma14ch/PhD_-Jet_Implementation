@@ -1,7 +1,6 @@
 {
  "product-light@web.interactive": {
-  "flow": "right",
-  "wrap": 3,
-  "wrapMode": "s"
+  "flow": "down",
+  "turned": true
  }
 }
